@@ -1,23 +1,23 @@
 # Audit notes and paper alignment
 
-The [claim map](CLAIM_MAP.tsv) and [audit report](AUDIT.md) track the formal statements in `DualSmale/Paper/Statements.lean` against the `v1.00` paper on the dual Smale mean value conjecture.
+The [claim map](CLAIM_MAP.tsv) and [audit report](AUDIT.md) track the formal statements in `DualSmale/Paper/Statements.lean` against the `v1.10` focused edition *The asymptotic dual Smale constant equals 1* and its expanded companion *The asymptotic dual Smale constant equals 1, and other miscellanea* (both dated November 29, 2026).
 
-## Frozen `v1.00` paper versions
+## Frozen `v1.10` paper versions
 
-Line references in [CLAIM_MAP.tsv](CLAIM_MAP.tsv) match the frozen `v1.00` focused edition TeX source, whose mathematical Sections 2–6 are byte-identical in the expanded edition TeX source:
+Line references in [CLAIM_MAP.tsv](CLAIM_MAP.tsv) match the frozen `v1.10` focused edition TeX source; mathematical Sections 2–6 (lines 277–987 of the focused edition TeX and lines 352–1062 of the expanded edition TeX, offset `+75`) are byte-identical across both editions (`88,984` bytes). The additional expanded-edition results (Theorems 1.4–1.6, Sections 7–9) are outside the Lean formalization scope.
 
-- **Focused edition `v1.00` PDF (25 pp., DOI `10.5281/zenodo.24644423`):**
-  - MD5: `8a68e9de20e7bf435a9e82741779fb54`
-  - SHA-256: `3af3d14116495dfe768e627d207c32abee9ed56ef7b9ad2ffc54b2ac046fa4bd`
-- **Focused edition `v1.00` TeX:**
-  - MD5: `57480c1539adbbe5829dc99088303fde`
-  - SHA-256: `c2fbb54fad15bb07e61576689bb226a276191584a6c135ae061350c842f843c5`
-- **Expanded edition `v1.00` PDF (32 pp., DOI `10.5281/zenodo.24644414`):**
-  - MD5: `06a6abe9fdb4cc9cc3c419c033f86775`
-  - SHA-256: `47e54c05bc59aa0494cf63bbdd92315cecca77fb9fc37558a2e98cf704201ed2`
-- **Expanded edition `v1.00` TeX:**
-  - MD5: `34996c8506ff56b5fdecc30a4a9a752d`
-  - SHA-256: `38568562e51ef94ec7380610e8786196278ec76b2fc0cf1c70de52ba2ce7dd3a`
+- **Focused edition `v1.10` PDF (*The asymptotic dual Smale constant equals 1*, 26 pp., concept DOI `10.5281/zenodo.24644423`):**
+  - MD5: `8de5b103df9692dce27b5d969bca0fee`
+  - SHA-256: `cb93a6650a13e1d3418e7046038727d2c2f9faad39d4f295ba0f23a5ebeb0042`
+- **Focused edition `v1.10` TeX:**
+  - MD5: `8b53cbc9afe219c6b6fb5684ed60e663`
+  - SHA-256: `f8d06d90bca7387b3ecdf1489640440e3420447fb83b792236c4bb9819798cdd`
+- **Expanded edition `v1.10` PDF (*The asymptotic dual Smale constant equals 1, and other miscellanea*, 33 pp., concept DOI `10.5281/zenodo.24644414`):**
+  - MD5: `91e8f8a3741bae47a8ccc3ae3852301d`
+  - SHA-256: `56af81ee3c88f93152649305c3daf9c295d8b7b08719ec2a44ef116220eb8987`
+- **Expanded edition `v1.10` TeX:**
+  - MD5: `cf5c6deb0fd72c25737d20112358dc96`
+  - SHA-256: `be2946b7ec25ce53525a99d05c0a40c1c73fe872f2d74bc4c19aee6da4d2083d`
 
 ## Scope summary
 

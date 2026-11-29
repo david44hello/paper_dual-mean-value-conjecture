@@ -1,4 +1,4 @@
-# The dual Smale mean value conjecture
+# The asymptotic dual Smale constant equals 1
 
 The paper's link is on the [front page of this repository](https://github.com/david44hello/paper_dual-mean-value-conjecture).
 
