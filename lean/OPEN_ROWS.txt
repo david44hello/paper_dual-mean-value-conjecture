@@ -1,0 +1,5 @@
+# Currently open rows in DualSmale/Paper/Statements.lean
+# Unconditional full-paper main/section targets (3)
+thm_1_1_large_degree
+thm_1_2_rigidity_full_sequence
+prop_5_1_bounded_spread

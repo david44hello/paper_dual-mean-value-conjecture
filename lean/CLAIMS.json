@@ -1,0 +1,903 @@
+{
+  "version": "1.00",
+  "project": "DualSmale",
+  "namespace": "DualSmale.Paper",
+  "counts": {
+    "PROVED": 48,
+    "PROVED-GIVEN DualSmale.Background.Section2ConformalHeightFact": 3,
+    "OPEN": 3,
+    "NOT-FORMALIZED": 1
+  },
+  "claims": [
+    {
+      "name": "dualSmaleD_attained",
+      "doc": "Well-definedness and maximum attainment of `D(P, a)` for `deg P \u2265 2` and `P'(a) \u2260 0`.",
+      "line": 42,
+      "direct_cited_input": null,
+      "qualified_name": "DualSmale.Paper.dualSmaleD_attained",
+      "file": "DualSmale/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "background_facts": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "affine_invariance",
+      "doc": "Affine invariance: `Q(z) = (P(a + z) - P(a)) / P'(a)` is normalized and `D(P, a) = D(Q, 0)`.",
+      "line": 52,
+      "direct_cited_input": null,
+      "qualified_name": "DualSmale.Paper.affine_invariance",
+      "file": "DualSmale/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "background_facts": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "scale_invariance",
+      "doc": "Radial scale invariance (first inverse units): `\u03c1\u207b\u00b9 P(\u03c1 z)` preserves normalization and `D(P)`.",
+      "line": 59,
+      "direct_cited_input": null,
+      "qualified_name": "DualSmale.Paper.scale_invariance",
+      "file": "DualSmale/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "background_facts": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "extremal_form_iff_coincident_critical",
+      "doc": "Coincident critical points characterize `P(z) = A (z - c)^d + B` (`A \u2260 0`).",
+      "line": 66,
+      "direct_cited_input": null,
+      "qualified_name": "DualSmale.Paper.extremal_form_iff_coincident_critical",
+      "file": "DualSmale/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "background_facts": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "extremal_form_dualSmaleD",
+      "doc": "Exact equality value: `P(z) = A (z - c)^d + B` (`A \u2260 0`) has `D(P, a) = 1 / d`.",
+      "line": 72,
+      "direct_cited_input": null,
+      "qualified_name": "DualSmale.Paper.extremal_form_dualSmaleD",
+      "file": "DualSmale/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "background_facts": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "shiftedPower_witness_and_Dmin_le",
+      "doc": "Shifted-power witness `P(z) = ((1 + z)^d - 1) / d` gives `d * D_min(d) \u2264 1` for all `d \u2265 2`.",
+      "line": 78,
+      "direct_cited_input": null,
+      "qualified_name": "DualSmale.Paper.shiftedPower_witness_and_Dmin_le",
+      "file": "DualSmale/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "background_facts": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "lemma_2_5_rat_pos",
+      "doc": "Lemma 2.5 (`lem:rat-pos`): explicit rational positivity on `(0, 1)`.",
+      "line": 87,
+      "direct_cited_input": null,
+      "qualified_name": "DualSmale.Paper.lemma_2_5_rat_pos",
+      "file": "DualSmale/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "background_facts": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "thm_1_3_comparisonJ_identities",
+      "doc": "Algebraic comparison-domain identities inside Proof of Theorem 1.3: boundary sign of `J(z)` on `i\u211d` and `|z + 1/2| = s`, and `2 J(w) / (s\u00b2 (1 - h)) = H`.",
+      "line": 96,
+      "direct_cited_input": null,
+      "qualified_name": "DualSmale.Paper.thm_1_3_comparisonJ_identities",
+      "file": "DualSmale/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "background_facts": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "height_sum_of_blaschke_product",
+      "doc": "Height-sum algebraic inequality (`eq:height-sum`) used in Proposition 2.4 and Theorem 1.3.",
+      "line": 110,
+      "direct_cited_input": null,
+      "qualified_name": "DualSmale.Paper.height_sum_of_blaschke_product",
+      "file": "DualSmale/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "background_facts": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "prop_2_4_local_mass_of_kernel_and_height",
+      "doc": "Proposition 2.4 (`prop:local-mass`) algebraic & height-sum assembly: from nonnegative heights `x` on `V_\u03b4` obeying Corollary 2.2 (`hkernel`) and the Blaschke height-sum lower bound (`hx_sum`), deduce strict `eq:local-mass` via `|P(c)| > (1 - \u03b4) |v|`.",
+      "line": 123,
+      "direct_cited_input": null,
+      "qualified_name": "DualSmale.Paper.prop_2_4_local_mass_of_kernel_and_height",
+      "file": "DualSmale/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "background_facts": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "prop_2_4_quarter_constant",
+      "doc": "Exact specialization of Proposition 2.4 at `\u03b4 = 1/4` yields `1 / (25 d)`.",
+      "line": 140,
+      "direct_cited_input": null,
+      "qualified_name": "DualSmale.Paper.prop_2_4_quarter_constant",
+      "file": "DualSmale/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "background_facts": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "layerDomain_antitone",
+      "doc": "Monotonicity of nested layer domains `C_{h\u2082} \u2286 C_{h\u2081}` for `0 \u2264 h\u2081 \u2264 h\u2082 < 1`.",
+      "line": 146,
+      "direct_cited_input": null,
+      "qualified_name": "DualSmale.Paper.layerDomain_antitone",
+      "file": "DualSmale/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "background_facts": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "thm_1_3_layer_cake_assembly",
+      "doc": "Theorem 1.3 (`thm:linear`) layer-cake assembly (`eq:layer-bound` and `D(P, 0) > 2 / (5 d)`): from the cumulative mass bound `M(h) > 12/25 (1 - h)` on `(0, 1)`, deduce both `d \u2211_{c \u2208 C_b} |P(c)/c|\u00b2 > 4/25 (1 - b\u00b3)` for every `b \u2208 [0, 1)` and `D(P, 0) > 2 / (5 d)`.",
+      "line": 154,
+      "direct_cited_input": null,
+      "qualified_name": "DualSmale.Paper.thm_1_3_layer_cake_assembly",
+      "file": "DualSmale/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "background_facts": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "prop_2_4_local_mass_given_conformal",
+      "doc": "Proposition 2.4 (`prop:local-mass`) given the Section 2 conformal-height hypothesis, quantified universally over every first singular target `(v, c\u2081)`.",
+      "line": 163,
+      "direct_cited_input": null,
+      "qualified_name": "DualSmale.Paper.prop_2_4_local_mass_given_conformal",
+      "file": "DualSmale/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "background_facts": [
+        "DualSmale.Background.Section2ConformalHeightFact"
+      ],
+      "status": "PROVED-GIVEN DualSmale.Background.Section2ConformalHeightFact"
+    },
+    {
+      "name": "thm_1_3_linear_bound_given_conformal",
+      "doc": "Theorem 1.3 (`thm:linear`) given the Section 2 conformal-height hypothesis: for every `d \u2265 2`, complex polynomial `P` of degree `d`, and regular point `a`, `D(P, a) > 2 / (5 d)`.",
+      "line": 177,
+      "direct_cited_input": null,
+      "qualified_name": "DualSmale.Paper.thm_1_3_linear_bound_given_conformal",
+      "file": "DualSmale/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "background_facts": [
+        "DualSmale.Background.Section2ConformalHeightFact"
+      ],
+      "status": "PROVED-GIVEN DualSmale.Background.Section2ConformalHeightFact"
+    },
+    {
+      "name": "thm_1_3_halfDiscU_sigma_identity",
+      "doc": "Exact pseudohyperbolic distance identity for the half-disc map `U(W) = 1 / W - W / T\u00b2` used in the proof of Theorem 1.3.",
+      "line": 186,
+      "direct_cited_input": null,
+      "qualified_name": "DualSmale.Paper.thm_1_3_halfDiscU_sigma_identity",
+      "file": "DualSmale/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "background_facts": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "lemma_2_3_blaschke_monotone",
+      "doc": "Monotonicity of `p \u21a6 2 p / (1 + p\u00b2)` on `[0, 1]` used in Lemma 2.3.",
+      "line": 196,
+      "direct_cited_input": null,
+      "qualified_name": "DualSmale.Paper.lemma_2_3_blaschke_monotone",
+      "file": "DualSmale/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "background_facts": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "lemma_2_3_blaschke_boundary_modulus_and_deriv",
+      "doc": "Finite Blaschke product unit-circle modulus and boundary derivative sum formula `|B'(\u03b6)| = \u2211 (1 - |a_k|\u00b2) / |\u03b6 - a_k|\u00b2` on `\ud835\udd4b` from Lemma 2.3.",
+      "line": 204,
+      "direct_cited_input": null,
+      "qualified_name": "DualSmale.Paper.lemma_2_3_blaschke_boundary_modulus_and_deriv",
+      "file": "DualSmale/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "background_facts": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "lemma_2_3_blaschke_schwarz_pick_lower",
+      "doc": "Schwarz\u2013Pick lower bound on `g(z) = B(z) / z` in Lemma 2.3: if `g : \ud835\udd3b \u2192 \ud835\udd3b\u0304` is holomorphic with `b = |g(0)| > 2 r / (1 + r\u00b2)` (`0 < r < 1`), then `|g(z)| \u2265 (b - r) / (1 - b r) > 0` on `{|z| \u2264 r}` and `|z g(z)| > r\u00b2` on `{|z| = r}`.",
+      "line": 214,
+      "direct_cited_input": null,
+      "qualified_name": "DualSmale.Paper.lemma_2_3_blaschke_schwarz_pick_lower",
+      "file": "DualSmale/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "background_facts": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "lemniscate_connected",
+      "doc": "Connectedness of polynomial sublevel lemniscates `{|P| < T}` for `T > max_{P'(c)=0} |P(c)|`, proved unconditionally from standard axioms alone.",
+      "line": 227,
+      "direct_cited_input": null,
+      "qualified_name": "DualSmale.Paper.lemniscate_connected",
+      "file": "DualSmale/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "background_facts": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "prop_3_2_continuum_markov",
+      "doc": "Proposition 3.2 (`prop:radial-interp`, `eq:cont-markov`): continuum Markov inequality for every complex polynomial `Q` of degree `d` on a compact connected set `K \u2282 \u2102` with `diam K > 0`.",
+      "line": 235,
+      "direct_cited_input": null,
+      "qualified_name": "DualSmale.Paper.prop_3_2_continuum_markov",
+      "file": "DualSmale/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "background_facts": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "prop_3_1_scale_ratio_of_chebyshev_and_Mhalf",
+      "doc": "Proposition 3.1 (`prop:lemniscate-scale`) second-display algebraic deduction: from `X \u2265 (R G / 4)^n / 2` and `M(1/2) > 6/25` (plus `\u03c1 \u2264 D * R`), deduce `1 / (4 K^(25 X\u00b2)) \u2264 d \u03c1 / R \u2264 X` with `K = 4 (2 X)^(1/n)`.",
+      "line": 245,
+      "direct_cited_input": null,
+      "qualified_name": "DualSmale.Paper.prop_3_1_scale_ratio_of_chebyshev_and_Mhalf",
+      "file": "DualSmale/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "background_facts": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "prop_3_1_chebyshev_minimal_deviation",
+      "doc": "Chebyshev minimal-deviation theorem on `[0, R]` for monic real polynomials of degree `d \u2265 1`.",
+      "line": 257,
+      "direct_cited_input": null,
+      "qualified_name": "DualSmale.Paper.prop_3_1_chebyshev_minimal_deviation",
+      "file": "DualSmale/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "background_facts": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "prop_3_1_chebyshev_first_display",
+      "doc": "Proposition 3.1 (`prop:lemniscate-scale`) first display `X \u2265 (R G / 4)^n / 2` proved unconditionally via Chebyshev projection and `lemniscate_connected`.",
+      "line": 264,
+      "direct_cited_input": null,
+      "qualified_name": "DualSmale.Paper.prop_3_1_chebyshev_first_display",
+      "file": "DualSmale/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "background_facts": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "prop_3_1_lemniscate_scale_given_conformal",
+      "doc": "Full Proposition 3.1 (`prop:lemniscate-scale`, both displays of `eq:RG-scale`) given `Section2ConformalHeightFact` (with lemniscate connectedness proved unconditionally).",
+      "line": 271,
+      "direct_cited_input": null,
+      "qualified_name": "DualSmale.Paper.prop_3_1_lemniscate_scale_given_conformal",
+      "file": "DualSmale/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "background_facts": [
+        "DualSmale.Background.Section2ConformalHeightFact"
+      ],
+      "status": "PROVED-GIVEN DualSmale.Background.Section2ConformalHeightFact"
+    },
+    {
+      "name": "prop_3_2_arcosh_and_chebyshev_bounds",
+      "doc": "Elementary `arcosh` and hyperbolic growth inequalities used in Proposition 3.2.",
+      "line": 285,
+      "direct_cited_input": null,
+      "qualified_name": "DualSmale.Paper.prop_3_2_arcosh_and_chebyshev_bounds",
+      "file": "DualSmale/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "background_facts": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "prop_3_2_sqrt_counting_of_radial_tail",
+      "doc": "Proposition 3.2(a) square-root critical-copy counting bound `#\\{j : |c_j| \u2264 r\\} \u2264 C \u221a(d r)` deduced from `eq:radial-tail`, Koebe's lower bound `|c_j| \u2265 1/4`, and `R \u224d d`.",
+      "line": 293,
+      "direct_cited_input": null,
+      "qualified_name": "DualSmale.Paper.prop_3_2_sqrt_counting_of_radial_tail",
+      "file": "DualSmale/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "background_facts": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "prop_3_2_radial_tail",
+      "doc": "Proposition 3.2 (`prop:radial-interp`, `eq:radial-tail`): radial Lagrange interpolation, Cauchy estimate, and Jensen's formula yield the full tail bound unconditionally.",
+      "line": 308,
+      "direct_cited_input": null,
+      "qualified_name": "DualSmale.Paper.prop_3_2_radial_tail",
+      "file": "DualSmale/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "background_facts": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "prop_3_2_uniform_integrability_tail",
+      "doc": "Proposition 3.2(b) uniform integrability tail bound on `n\u207b\u00b9 \u2211_{y_j \u2264 t} (-log y_j)` deduced from `eq:radial-tail`.",
+      "line": 321,
+      "direct_cited_input": null,
+      "qualified_name": "DualSmale.Paper.prop_3_2_uniform_integrability_tail",
+      "file": "DualSmale/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "background_facts": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "lemma_4_1_cauchy_schwarz_angles",
+      "doc": "Harmonic-mean Cauchy\u2013Schwarz angular bound `k\u00b2 \u2264 \u2211 2\u03c0 / \u03b8_i` in Lemma 4.1(b).",
+      "line": 341,
+      "direct_cited_input": null,
+      "qualified_name": "DualSmale.Paper.lemma_4_1_cauchy_schwarz_angles",
+      "file": "DualSmale/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "background_facts": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "lemma_4_1_multiphase_ode_growth",
+      "doc": "Multiphase Dirichlet-energy ODE growth `\u220f I_i(r\u2082) / I_i(r\u2081) \u2265 (r\u2082 / r\u2081)^(k\u00b2)` in Lemma 4.1(b).",
+      "line": 347,
+      "direct_cited_input": null,
+      "qualified_name": "DualSmale.Paper.lemma_4_1_multiphase_ode_growth",
+      "file": "DualSmale/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "background_facts": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "lemma_4_1_acf_mean_square_ode",
+      "doc": "Two-phase ACF mean-square integral lower bound `m\u2081(R) + m\u2082(R) \u2265 \u03c0 R\u00b2 g\u2081 g\u2082` in Lemma 4.1(c).",
+      "line": 359,
+      "direct_cited_input": null,
+      "qualified_name": "DualSmale.Paper.lemma_4_1_acf_mean_square_ode",
+      "file": "DualSmale/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "background_facts": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "prop_5_1_extremal_reciprocal_gain",
+      "doc": "Extremal reciprocal modulus gain `|\u03b1_j| \u2265 1 + c_M v` in Proposition 5.1.",
+      "line": 375,
+      "direct_cited_input": null,
+      "qualified_name": "DualSmale.Paper.prop_5_1_extremal_reciprocal_gain",
+      "file": "DualSmale/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "background_facts": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "prop_5_1_log_factor_and_exact_J",
+      "doc": "Quadratic log factor upper bound `log |1 - t w| \u2264 -t Re w + t\u00b2 |w|\u00b2 / 2` and exact comparison integral `\u222b\u2080\u00b9 (1 - t \u03b2)^(d - 1) dt = (1 - (1 - \u03b2)^d) / (d \u03b2)` in Proposition 5.1.",
+      "line": 386,
+      "direct_cited_input": null,
+      "qualified_name": "DualSmale.Paper.prop_5_1_log_factor_and_exact_J",
+      "file": "DualSmale/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "background_facts": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "prop_5_1_finite_degree_strictness",
+      "doc": "Full finite-degree Proposition 5.1 (`prop:bounded-spread`) perturbation strictness: for every `M \u2265 1`, there exist `v\u2080 > 0` and `d\u2080 \u2265 2` such that every normalized polynomial `P` of degree `d \u2265 d\u2080` whose mean-normalized reciprocal critical points `\u03b1_l` satisfy `|\u03b1_l| \u2264 M` and `0 < v = n\u207b\u00b9 \u2211 |\u03b1_l - 1|\u00b2 \u2264 v\u2080` strictly satisfies `d * D(P) > 1`.",
+      "line": 397,
+      "direct_cited_input": null,
+      "qualified_name": "DualSmale.Paper.prop_5_1_finite_degree_strictness",
+      "file": "DualSmale/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "background_facts": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "thm_1_2_asymptotic_constant_of_liminf",
+      "doc": "Theorem 1.2 Part 1 assembly: combining the shifted-power upper bound `d * D_min(d) \u2264 1` with `liminf d * D_min(d) \u2265 1` gives `lim_{d \u2192 \u221e} d * D_min(d) = 1`.",
+      "line": 412,
+      "direct_cited_input": null,
+      "qualified_name": "DualSmale.Paper.thm_1_2_asymptotic_constant_of_liminf",
+      "file": "DualSmale/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "background_facts": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "thm_1_2_angular_rigidity_unit_circle",
+      "doc": "Theorem 1.2(b) Step 1 unit-circle angular rigidity: any normalized positive linear functional on `\ud835\udd4b` with `|\u222b_\ud835\udd4b u\u207b\u00b9 d\u03c3(u)| \u2265 1` has `|\u222b_\ud835\udd4b u\u207b\u00b9 d\u03c3(u)| = 1` and concentrates at a single point `u\u2080 \u2208 \ud835\udd4b` (`\u222b_\ud835\udd4b |u - u\u2080|\u00b2 d\u03c3(u) = 0`).",
+      "line": 420,
+      "direct_cited_input": null,
+      "qualified_name": "DualSmale.Paper.thm_1_2_angular_rigidity_unit_circle",
+      "file": "DualSmale/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "background_facts": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "prop_6_1_beta_integral",
+      "doc": "Exact Beta integral `\u222b\u2080\u00b9 (1 - z)^N z^s dz = s! / \u220f_{j=0}^s (N + j + 1)` in Proposition 6.1.",
+      "line": 433,
+      "direct_cited_input": null,
+      "qualified_name": "DualSmale.Paper.prop_6_1_beta_integral",
+      "file": "DualSmale/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "background_facts": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "lemma_6_5_barrier_dominance",
+      "doc": "Harmonic barrier dominance `\u03c1\u00b2 Re(1 / (w - 2\u03c0 i m)) \u2265 Re w` on `|w - 2\u03c0 i m| \u2264 \u03c1` in Lemma 6.5(b).",
+      "line": 439,
+      "direct_cited_input": null,
+      "qualified_name": "DualSmale.Paper.lemma_6_5_barrier_dominance",
+      "file": "DualSmale/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "background_facts": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "lemma_6_2_counting_Lambda_bound",
+      "doc": "Logarithmic inner-site counting bound `\u039b(\u03c1) \u2264 2 k + k log(1 + \u03c1 N / (c k\u00b2))` in Section 6.2.",
+      "line": 447,
+      "direct_cited_input": null,
+      "qualified_name": "DualSmale.Paper.lemma_6_2_counting_Lambda_bound",
+      "file": "DualSmale/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "background_facts": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "prop_6_1_inner_real_gain_algebra",
+      "doc": "Proposition 6.1 inner-population real-part gain (`eq:inner-real-gain`): combining the small-site logarithmic lower bound with `Re \u03b3_j < 3/4` on nonsmall inner sites.",
+      "line": 457,
+      "direct_cited_input": null,
+      "qualified_name": "DualSmale.Paper.prop_6_1_inner_real_gain_algebra",
+      "file": "DualSmale/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "background_facts": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "prop_6_1_beta_series_identity_and_bound",
+      "doc": "Proposition 6.1 Beta-series expansion of `\u222b\u2080\u00b9 (1 - z)^N \u220f (1 - \u03b3_i z) dz` and the elementary symmetric bound `s! |e_s(\u03b3)| \u2264 (\u2211 |\u03b3_i|)^s`.",
+      "line": 476,
+      "direct_cited_input": null,
+      "qualified_name": "DualSmale.Paper.prop_6_1_beta_series_identity_and_bound",
+      "file": "DualSmale/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "background_facts": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "lemma_6_5_eta_vanishing",
+      "doc": "Lemma 6.5(b) barrier slope error vanishing `\u03b7_V = o(k / N)`.",
+      "line": 488,
+      "direct_cited_input": null,
+      "qualified_name": "DualSmale.Paper.lemma_6_5_eta_vanishing",
+      "file": "DualSmale/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "background_facts": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "prop_6_1_full_contradiction_assembly",
+      "doc": "Proposition 6.1 full contradiction assembly: combining `eq:inner-real-gain`, `T\u00b2 \u2264 k (V + k / a\u00b2)`, and the Beta-series secant lower bound contradicts weak failure `d |I| \u2264 1` when `k = o(log(c N r))`.",
+      "line": 502,
+      "direct_cited_input": null,
+      "qualified_name": "DualSmale.Paper.prop_6_1_full_contradiction_assembly",
+      "file": "DualSmale/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "background_facts": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "thm_1_1_fourier_upper_bound_assembly",
+      "doc": "Theorem 1.1 Section 6.3 Fourier upper-bound assembly: combining `u\u2081\u00b2 + u\u2082\u00b2 \u2264 (R cos \u03d1 - L)\u00b2` with term bounds (i)\u2013(iv) yields `\u222b\u2080^{2\u03c0} (u\u2081\u00b2 + u\u2082\u00b2) d\u03d1 \u2264 \u03c0 R\u00b2 (1 + (3/2 + C \u03f1\u2081 + \u03b5) k / N)`.",
+      "line": 528,
+      "direct_cited_input": null,
+      "qualified_name": "DualSmale.Paper.thm_1_1_fourier_upper_bound_assembly",
+      "file": "DualSmale/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "background_facts": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "thm_1_1_final_contradiction_core",
+      "doc": "Final two-phase contradiction core in the proof of Theorem 1.1: comparing `1 + (3/2 + C \u03f1\u2081 + o(1)) k / N` against `(1 - o(k/N)) (N + k + 1)\u00b2 / (N + 1 + |v_c|)\u00b2`.",
+      "line": 563,
+      "direct_cited_input": null,
+      "qualified_name": "DualSmale.Paper.thm_1_1_final_contradiction_core",
+      "file": "DualSmale/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "background_facts": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "thm_1_1_large_degree",
+      "doc": "Theorem 1.1 (`thm:large`): Large-degree resolution of the dual Smale mean value conjecture, with both directions of the equality characterization.",
+      "line": 585,
+      "direct_cited_input": null,
+      "qualified_name": "DualSmale.Paper.thm_1_1_large_degree",
+      "file": "DualSmale/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext",
+        "sorryAx"
+      ],
+      "checks": [],
+      "background_facts": [],
+      "status": "OPEN"
+    },
+    {
+      "name": "thm_1_2_asymptotic_constant",
+      "doc": "Theorem 1.2 (`thm:asymp`), Part 1: Sharp asymptotic constant `lim_{d \u2192 \u221e} d * D_min(d) = 1`.",
+      "line": 593,
+      "direct_cited_input": null,
+      "qualified_name": "DualSmale.Paper.thm_1_2_asymptotic_constant",
+      "file": "DualSmale/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "background_facts": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "thm_1_2_rigidity_full_sequence",
+      "doc": "Theorem 1.2 (`thm:asymp`), Part 2 (full-sequence rigidity with all derivatives): along any normalized first-inverse-unit sequence with `d * D(P_d) \u2192 1`, (a) `P_d(z) - A_d (1 - exp(-z / A_d)) \u2192 0` locally uniformly on `\u2102` with all derivatives, and `min_{P_d'(c) = 0} |c| \u2192 \u221e`; (b) along the full sequence, the empirical variance of `c / d` tends to `0` and the modulus of its centroid tends to `1`.",
+      "line": 603,
+      "direct_cited_input": null,
+      "qualified_name": "DualSmale.Paper.thm_1_2_rigidity_full_sequence",
+      "file": "DualSmale/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext",
+        "sorryAx"
+      ],
+      "checks": [],
+      "background_facts": [],
+      "status": "OPEN"
+    },
+    {
+      "name": "thm_1_2_rigidity_weak_subsequence",
+      "doc": "Theorem 1.2 (`thm:asymp`), Part 2(b) weak-convergence subsequence rigidity: along any strictly increasing subsequence `d_k` on which `A_{d_k} \u2192 A \u2208 \ud835\udd4b` and the empirical joint law of `(c / d_k, P_{d_k}(c))` converges weakly to a linear functional `\u03bc` (on continuous bounded functions), `\u03bc` is the point mass `\u03b4_{(u\u2080, A)}` for some `u\u2080 \u2208 \ud835\udd4b`.",
+      "line": 620,
+      "direct_cited_input": null,
+      "qualified_name": "DualSmale.Paper.thm_1_2_rigidity_weak_subsequence",
+      "file": "DualSmale/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "background_facts": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "thm_1_3_linear_bound",
+      "doc": "Theorem 1.3 (`thm:linear`): Unconditional all-degree linear bound `D(P, a) > 2 / (5 d)` for every `d \u2265 2`, every complex polynomial `P` of degree `d`, and every `a` with `P'(a) \u2260 0`, proved from Lean's three standard axioms alone.",
+      "line": 643,
+      "direct_cited_input": null,
+      "qualified_name": "DualSmale.Paper.thm_1_3_linear_bound",
+      "file": "DualSmale/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "background_facts": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "prop_2_4_local_mass",
+      "doc": "Proposition 2.4 (`prop:local-mass`): Unconditional localized target-disc mass lower bound (and its `\u03b4 = 1/4` specialization `> 1 / (25 d)`), proved from Lean's three standard axioms alone.",
+      "line": 650,
+      "direct_cited_input": null,
+      "qualified_name": "DualSmale.Paper.prop_2_4_local_mass",
+      "file": "DualSmale/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "background_facts": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "prop_3_1_lemniscate_scale",
+      "doc": "Proposition 3.1 (`prop:lemniscate-scale`): Unconditional macroscopic scale control (both displays of `eq:RG-scale`), proved from Lean's three standard axioms alone.",
+      "line": 661,
+      "direct_cited_input": null,
+      "qualified_name": "DualSmale.Paper.prop_3_1_lemniscate_scale",
+      "file": "DualSmale/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "background_facts": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "prop_5_1_bounded_spread",
+      "doc": "Proposition 5.1 (`prop:bounded-spread`): Bounded-spread strictness.",
+      "line": 673,
+      "direct_cited_input": null,
+      "qualified_name": "DualSmale.Paper.prop_5_1_bounded_spread",
+      "file": "DualSmale/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext",
+        "sorryAx"
+      ],
+      "checks": [],
+      "background_facts": [],
+      "status": "OPEN"
+    }
+  ],
+  "computer_checks": [],
+  "background_facts": [
+    {
+      "name": "DualSmale.Background.Section2ConformalHeightFact",
+      "doc": "NAMED HYPOTHESIS, NOT AN AXIOM. Classical planar potential theory and conformal uniformization for Section 2 (existence of the maximal local inverse branch and a first singular target, mixed Grunsky Dirichlet-area estimate, Green normal-derivative limit via Schwarz reflection, sharp finite Blaschke critical-product bound, Riemann mapping of simply connected preimage components, and Julia's lemma / Schwarz\u2013Pick on the right half-plane). Provides (1) existence of a first inverse branch `(f, \u03c1)` and first singular target `(v, c\u2081)` for every normalized polynomial `P` of degree `d \u2265 2`, and (2) for every such `(f, \u03c1, v, c\u2081)`, positive half-plane heights `x` and Blaschke-product radii `u` on `V_\u03b4` (`\u03b4 \u2208 (0, 1)`) and on `C_h` (`h \u2208 (0, 1)`) obeying Corollary 2.2, Schwarz\u2013Pick, Julia's lower bound on `X`, and Lemma 2.3's critical-product inequality. All algebraic height-sum deductions, Lemma 2.5 rational positivity, comparison-map identities, nestedness of `C_h`, layer-cake integration, `1 / (25 d)`, and `D(P, a) > 2 / (5 d)` are proved unconditionally in Lean from this hypothesis.",
+      "kind": "background",
+      "status": "NOT-FORMALIZED"
+    }
+  ],
+  "not_formalized": [
+    {
+      "name": "N1",
+      "kind": "library",
+      "reason": "Remaining open full-paper targets (`thm_1_1_large_degree`, `thm_1_2_rigidity_full_sequence`, `prop_5_1_bounded_spread`) and intermediate Section 3.3--6.2 lemmas not separately declared as paper-matched rows in `Statements.lean`: Section 2 conformal-height machinery (Lemma 2.1, Corollary 2.2, Lemma 2.3), unconditional `prop_2_4_local_mass`, `prop_3_1_lemniscate_scale`, `thm_1_3_linear_bound`, `thm_1_2_asymptotic_constant`, and `thm_1_2_rigidity_weak_subsequence` are proved unconditionally in `Statements.lean`; additional supporting analytic machinery for Sections 3.3--6.2 (filled lemniscates, planar multiphase ACF, Schlicht/Koebe bounds, coalescence/tract covering, and Section 6.2 harmonic barriers) is proved in compiled supporting modules under `DualSmale/Proofs/` but is not independently matched row-by-row to paper statements in `Statements.lean`.",
+      "status": "NOT-FORMALIZED"
+    }
+  ]
+}
