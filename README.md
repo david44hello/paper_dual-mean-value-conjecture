@@ -1,5 +1,7 @@
 # The asymptotic dual Smale constant equals 1
 
+The paper: https://doi.org/10.5281/zenodo.24644423 · [Expanded companion](https://doi.org/10.5281/zenodo.24644414)
+
 What is in this repository:
 
 - [lean/](lean/) - the Lean 4 formalization of the paper (focused edition *The asymptotic dual Smale constant equals 1* and expanded companion *The asymptotic dual Smale constant equals 1, and other miscellanea*). Its README says what is proved, what it takes as given, and how to verify it.
