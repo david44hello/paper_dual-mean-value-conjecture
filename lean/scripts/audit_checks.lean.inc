@@ -2,6 +2,7 @@
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 Inspect elaborated signatures, including project definition aliases and structure fields.
 No proof bodies are searched and no check is assumed. -/
+public meta section
 namespace DualSmaleAudit
 open Lean Elab Command
 
@@ -53,3 +54,4 @@ def inspect (name : Name) (label : String) : CommandElabM Unit := do
     | _ => ""
   logInfo m!"GKDIRECT|{label}|{direct}|END"
 end DualSmaleAudit
+end

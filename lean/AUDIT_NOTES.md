@@ -19,6 +19,8 @@ Line references in [CLAIM_MAP.tsv](CLAIM_MAP.tsv) match the frozen `v1.10` focus
   - MD5: `cf5c6deb0fd72c25737d20112358dc96`
   - SHA-256: `be2946b7ec25ce53525a99d05c0a40c1c73fe872f2d74bc4c19aee6da4d2083d`
 
+Note on final Zenodo-posted `v1.10` PDFs: the publicly posted editions on Zenodo — Focused (`10.5281/zenodo.24644424`, concept `10.5281/zenodo.24644423`, 26 pp., TeX MD5 `75370698c7dc9e162937d49bc63c8c40`, PDF MD5 `ee5277b34c05799c9da54f564e404c5b`) and Expanded (`10.5281/zenodo.24644415`, concept `10.5281/zenodo.24644414`, 33 pp., TeX MD5 `5b5ec033589305db23c8327e7ef03d9b`, PDF MD5 `b64d15ffab39242022a26e7708c511fc`) — update the pre-star `v1.10` renders listed above only in the Figure 1(a) TikZ green-star color (`starK`) and Panel (a) vertical spacing; all text, theorem statements, proofs, equations, and links are byte-identical, and both still link to paper tag `v1.10`.
+
 ## Scope summary
 
 - **48 `PROVED` declarations:** proved in Lean 4 from Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`) alone, with zero project axioms and zero background hypotheses. This includes unconditional proofs of `thm_1_3_linear_bound` (Theorem 1.3), `prop_2_4_local_mass` (Proposition 2.4), `prop_3_1_lemniscate_scale` (Proposition 3.1), `thm_1_2_asymptotic_constant` (Theorem 1.2 Part 1), and `thm_1_2_rigidity_weak_subsequence` (Theorem 1.2(b) empirical-law concentration along weakly convergent subsequences).

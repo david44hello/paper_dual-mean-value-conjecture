@@ -1,0 +1,124 @@
+version: v0.4
+project:
+  name: The asymptotic dual Smale constant equals 1
+  description: >-
+    For a complex polynomial P of degree d ≥ 2 and a regular point a with P'(a) ≠ 0, let
+    D(P, a) = max_{P'(c) = 0} |(P(c) - P(a)) / ((c - a) P'(a))| and let D_min(d) be its infimum
+    over degree-d polynomials. This formalization proves unconditionally in Lean 4 that D(P, a)
+    is attained as a finite maximum, establishes the all-degree linear lower bound D(P, a) > 2/(5d)
+    for every d ≥ 2 (Theorem 1.3), proves the sharp asymptotic constant lim_{d → ∞} d D_min(d) = 1
+    (Theorem 1.2, Part 1), and proves the empirical-law point-mass concentration conclusion of
+    Theorem 1.2(b) along weakly convergent subsequences under the stated hypotheses. The paper's
+    large-degree Theorem 1.1, full-sequence rigidity (Theorem 1.2(a) and full-sequence
+    variance/centroid), and asymptotic Proposition 5.1 are NOT proved in Lean and are excluded from
+    the compared targets.
+  authors:
+  - Dave Goel
+  license: Apache-2.0
+  responsible_maintainers:
+  - Dave Goel
+classification:
+  arxiv:
+  - math.CV
+  - math.CA
+  msc2020:
+  - 30C10
+  - 30C15
+  - 30C35
+  - 30C80
+sources:
+- title: The asymptotic dual Smale constant equals 1
+  authors:
+  - Dave Goel
+  id: 10.5281/zenodo.24644424
+  type: paper
+  location: https://doi.org/10.5281/zenodo.24644424
+  relationship: formalizes
+- title: The asymptotic dual Smale constant equals 1, and other miscellanea
+  authors:
+  - Dave Goel
+  id: 10.5281/zenodo.24644415
+  type: paper
+  location: https://doi.org/10.5281/zenodo.24644415
+  relationship: background
+status:
+  scope: >-
+    Proves four unconditional declarations in Lean 4.35.0 from the three standard axioms alone
+    (propext, Classical.choice, Quot.sound) with zero sorry in all compared targets and zero
+    background hypotheses: dualSmaleD_attained (well-definedness and maximum attainment of D(P, a)),
+    thm_1_3_linear_bound (Theorem 1.3: D(P, a) > 2/(5d) for all d ≥ 2), thm_1_2_asymptotic_constant
+    (Theorem 1.2 Part 1: lim_{d → ∞} d D_min(d) = 1), and thm_1_2_rigidity_weak_subsequence
+    (Theorem 1.2(b): weak-subsequence point-mass concentration μ = δ_{(u₀, A)}). Explicitly NOT
+    proved in Lean (and excluded from comparator.json): Theorem 1.1 (thm_1_1_large_degree),
+    full-sequence rigidity (thm_1_2_rigidity_full_sequence: Theorem 1.2(a) and full-sequence
+    variance/centroid), and asymptotic Proposition 5.1 (prop_5_1_bounded_spread), which remain as
+    the 3 sorry declarations in DualSmale/Paper/Statements.lean (hence sorry_count: 3 across the
+    development, with 0 sorry in definitions and 0 sorry in any compared target or DualSmale/Proofs/).
+    All 48 proved declarations in the library (including the unconditional forms of Theorem 1.3,
+    Proposition 2.4, and Proposition 3.1, where DualSmale.Background.Section2ConformalHeightFact is
+    discharged unconditionally in DualSmale/Proofs/Section2Discharge.lean) use standard axioms
+    alone. Posted v1.10 editions: Focused 26-page PDF (10.5281/zenodo.24644424, concept
+    10.5281/zenodo.24644423, TeX MD5 75370698c7dc9e162937d49bc63c8c40, PDF MD5
+    ee5277b34c05799c9da54f564e404c5b; Theorems 1.2-1.3 on p. 3) and Expanded 33-page PDF
+    (10.5281/zenodo.24644415, concept 10.5281/zenodo.24644414, TeX MD5
+    5b5ec033589305db23c8327e7ef03d9b, PDF MD5 b64d15ffab39242022a26e7708c511fc; Theorem 1.2 on
+    p. 3, Theorem 1.3 on p. 4). Note on PDF fingerprints: the original pre-posting v1.10 table in
+    lean/AUDIT_NOTES.md records the pre-star renders (Focused TeX 8b53cbc9..., PDF 8de5b103...;
+    Expanded TeX cf5c6deb..., PDF 91e8f8a3...); source diff confirms the posted v1.10 TeX files
+    update only the Figure 1(a) TikZ green-star color and vertical spacing, with all text,
+    statements, proofs, equations, and links byte-identical.
+  sorry_count: 3
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    tool_setup: AI agents wrote Lean and carried out machine checks under the author's direction.
+fidelity:
+  divergences: >-
+    Only the results named on page 1 as verified in Lean are in scope: Theorem 1.3, the sharp
+    asymptotic constant of Theorem 1.2, and the empirical-law concentration clause of Theorem 1.2(b)
+    along weakly convergent subsequences (expressed via continuous bounded test functions φ on
+    ℂ × ℂ). Theorem 1.1, full-sequence rigidity (Theorem 1.2(a) and full-sequence variance/centroid),
+    and asymptotic Proposition 5.1 are not proved in Lean and are omitted from comparator.json.
+review:
+  status: agent-reviewed
+  reviewers:
+  - Google Gemini
+  notes: >-
+    Independent verification matched all compared declarations against both posted v1.10 Zenodo
+    PDFs (Focused 10.5281/zenodo.24644424 MD5 ee5277b34c05799c9da54f564e404c5b, Expanded
+    10.5281/zenodo.24644415 MD5 b64d15ffab39242022a26e7708c511fc), cold-built the Lean 4.35.0
+    library, verified the 51-target paper comparator and the 4-target Palomar registry comparator
+    (standard, paranoid across all 6 kernels, nanoda 0.4.32, and negative control), and verified
+    the kernel-replay export.
+alignment:
+  namespace: DualSmale.Paper
+  statements:
+  - source: Section 1 (Introduction, p. 1, well-definedness of D(P, a))
+    lean: DualSmale.Paper.dualSmaleD_attained
+    module: RegistryChallenge
+    status: proved
+    note: Finiteness and nonemptiness of critical points, separation from regular point a, and
+      attainment of D(P, a) as a maximum over critical points.
+  - source: Theorem 1.3 (Focused p. 3; Expanded p. 4)
+    lean: DualSmale.Paper.thm_1_3_linear_bound
+    module: RegistryChallenge
+    status: proved
+    note: Unconditional all-degree linear bound D(P, a) > 2/(5d) for every degree d ≥ 2, complex
+      polynomial P of degree d, and regular point a with P'(a) ≠ 0.
+  - source: Theorem 1.2, Part 1 (Focused p. 3; Expanded p. 3)
+    lean: DualSmale.Paper.thm_1_2_asymptotic_constant
+    module: RegistryChallenge
+    status: proved
+    note: Sharp asymptotic constant lim_{d → ∞} d D_min(d) = 1.
+  - source: Theorem 1.2(b) along weakly convergent subsequences (Focused p. 3; Expanded p. 3)
+    lean: DualSmale.Paper.thm_1_2_rigidity_weak_subsequence
+    module: RegistryChallenge
+    status: proved
+    note: Along any strictly increasing subsequence where A_{d_k} → A and the empirical joint law
+      of (c / d_k, P_{d_k}(c)) converges weakly to μ, μ is the point mass δ_{(u₀, A)} for some
+      u₀ ∈ 𝕋.

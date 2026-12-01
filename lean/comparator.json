@@ -1,0 +1,17 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "theorem_names": [
+    "DualSmale.Paper.dualSmaleD_attained",
+    "DualSmale.Paper.thm_1_3_linear_bound",
+    "DualSmale.Paper.thm_1_2_asymptotic_constant",
+    "DualSmale.Paper.thm_1_2_rigidity_weak_subsequence"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
