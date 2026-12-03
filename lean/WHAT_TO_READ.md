@@ -1,6 +1,6 @@
 # Reading guide for DualSmaleLean
 
-This library formalizes results for *The asymptotic dual Smale constant equals 1* (and its expanded companion *The asymptotic dual Smale constant equals 1, and other miscellanea*) on the dual Smale mean value conjecture for complex polynomials of degree `d >= 2`. Core definitions live in [DualSmale/Defs/Basic.lean](DualSmale/Defs/Basic.lean) and [DualSmale/Defs/RatPos.lean](DualSmale/Defs/RatPos.lean); every paper claim is declared in [DualSmale/Paper/Statements.lean](DualSmale/Paper/Statements.lean).
+This library formalizes results for *The asymptotic dual Smale constant equals 1* (and its expanded companion *Expanded Version of "The asymptotic dual Smale constant equals 1"*) on the dual Smale mean value conjecture for complex polynomials of degree `d >= 2`. Core definitions live in [DualSmale/Defs/Basic.lean](DualSmale/Defs/Basic.lean) and [DualSmale/Defs/RatPos.lean](DualSmale/Defs/RatPos.lean); every paper claim is declared in [DualSmale/Paper/Statements.lean](DualSmale/Paper/Statements.lean).
 
 ## Results and assumptions
 
