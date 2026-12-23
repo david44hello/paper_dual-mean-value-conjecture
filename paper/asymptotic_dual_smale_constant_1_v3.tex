@@ -1,0 +1,1043 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb,amsmath,booktabs,array,placeins}
+\usepackage[margin=1in]{geometry}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,patterns,calc,decorations.markings,shapes.geometric}
+\definecolor{holdsK}{RGB}{34,158,76}
+\definecolor{prevK}{RGB}{116,192,134}
+\definecolor{arcCol}{RGB}{138,79,158}
+\definecolor{starK}{RGB}{65,250,95}
+\definecolor{unknownK}{gray}{0.80}
+\definecolor{failsK}{RGB}{205,60,55}
+\definecolor{phasePos}{RGB}{46,134,193}
+\definecolor{phaseNeg}{RGB}{217,118,52}
+\definecolor{sectorBg}{RGB}{214,234,248}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black]{hyperref}
+\usepackage{enumitem}
+\hypersetup{pdftitle={The asymptotic dual Smale constant equals 1},pdfauthor={Dave Goel}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{conjecture*}{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\HH}{\mathbb{H}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\arcosh}{\operatorname{arcosh}}
+\newcommand{\avg}{\operatorname{avg}}
+\newcommand{\RePart}{\operatorname{Re}}
+\newcommand{\ImPart}{\operatorname{Im}}
+
+\title[The asymptotic dual Smale constant equals 1]{The asymptotic dual Smale constant equals 1}
+\author{Dave Goel}
+\begin{document}
+
+\maketitle
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://github.com/david44hello/paper_dual-mean-value-conjecture/tree/main/timestamps}{timestamp proofs} on GitHub):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-11-29, 19:39 UTC} --- v1.10: \href{https://doi.org/10.5281/zenodo.24644424}{doi:10.5281/zenodo.24644424} (latest \href{https://doi.org/10.5281/zenodo.24644423}{24644423}) $\cdot$ \href{https://github.com/david44hello/paper_dual-mean-value-conjecture/tree/v1.10}{GitHub v1.10} $\cdot$ \href{https://hexagonmath.org/2611.01386}{Hexagon 2611.01386}
+\item \textbf{2026-12-03, 18:33 UTC} --- v1.63: \href{https://doi.org/10.5281/zenodo.24792879}{doi:10.5281/zenodo.24792879} $\cdot$ \href{https://github.com/david44hello/paper_dual-mean-value-conjecture/tree/v1.63}{GitHub v1.63}
+\item \textbf{2026-12-22, 20:47 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25542509}{doi:10.5281/zenodo.25542509} $\cdot$ \href{https://github.com/david44hello/paper_dual-mean-value-conjecture/tree/v2}{GitHub v2}
+\item \textbf{2026-12-23, 02:35 UTC} --- v3: \href{https://doi.org/10.5281/zenodo.25549399}{doi:10.5281/zenodo.25549399} $\cdot$ \href{https://github.com/david44hello/paper_dual-mean-value-conjecture/tree/v3}{GitHub v3}
+\end{itemize}
+Expanded version, with further results~\cite{Gexp}: \url{https://hexagonmath.org/2611.01385}}
+\footnotetext[2]{\raggedright Lean~4 source: \url{https://github.com/david44hello/paper_dual-mean-value-conjecture/tree/v1.11/lean} (checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32; Palomar entry \texttt{PALOMAR-2026-12-03-000012} v1 at \url{https://palomar-registry.org/entry?id=PALOMAR-2026-12-03-000012&version=1} registers 4 selected statements, for Theorem 1.3, the limit and the subsequence statement of part (b) in Theorem 1.2, and the attained maximum in the definition of D(P,a), on tag \url{https://github.com/david44hello/paper_dual-mean-value-conjecture/tree/v1.11/lean} ). 47 of 51 checked statements are proved unconditionally (including Theorem~1.3, the limit and the subsequence statement of part~(b) in Theorem~1.2, Propositions~2.4 and~3.1, single proof steps, and three variants whose one input is proved in the same Lean files), and 4 (one step in the proof of Lemma~6.5, the counting bound of Section~6.2, and the last two steps toward Theorem~1.1 in Section~6.3) are proved from earlier estimates of Section~6 that this paper proves by hand, passed as theorem inputs (not formalized in Lean, and not custom Lean axioms). Theorem~1.1, Propositions~3.3, 4.2--4.4, 5.1, and~6.1, Lemmas~4.1 and~6.2--6.5, and the convergence of the full sequence in Theorem~1.2 are not formalized as stated.}
+\setcounter{footnote}{2}
+
+\begin{center}
+\small \href{https://doi.org/10.5281/zenodo.24644424}{November 27, 2026}\textsuperscript{\normalfont 1} \textperiodcentered{} \href{https://mathpreprints.org/VPHPP.KPFAJ}{mathpreprints.org/VPHPP.KPFAJ}
+\end{center}
+
+\begin{abstract}
+The dual Smale mean value conjecture, posed independently by T.~W.~Ng (2007) and by V.~N.~Dubinin and T.~Sugawa (2009), states that every complex polynomial $P$ of degree $d\ge 2$ has, at each regular point $a$, a critical point $c$ with $|P(c)-P(a)|\ge |c-a|\,|P'(a)|/d$. Previously it was proved in the published literature only for $d\le 7$, and general lower bounds fell short by a factor of order~$d$. We prove the conjecture in every sufficiently large degree, with strict inequality unless all critical points coincide (the degree threshold is not effective). We also show that the asymptotic dual Smale constant equals~$1$, together with a rigidity theorem for asymptotically extremal polynomials, and we prove a lower bound within a factor $5/2$ of the conjecture in every degree.\footnotemark[2]
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+In 1981, Stephen Smale~\cite{Smale1981} introduced the \emph{mean value problem} while studying the complexity of Newton's method: for a complex polynomial $P$ of degree $d\ge 2$ and a \emph{regular point} $a\in\C$ (meaning $P'(a)\ne 0$), he asked how large $\min_{P'(c)=0}|(P(c)-P(a))/((c-a)P'(a))|$ can be, proved an upper bound of~$4$, and conjectured that~$4$ could be replaced by $1-1/d$ (or~$1$). Smale included this question as Addendum~1 (outside the main list) to the second version of his landmark list \emph{Mathematical problems for the next century}~\cite[p.~21]{Smale1998} (see also~\cite{Smale2000}), and it has inspired decades of work in complex analysis and potential theory (see~\cite{RahmanSchmeisser,SheilSmall}). In 2026 the conjectured bound~$1$ was shown to fail in high degree, with a Lean-checked proof~\cite{LeanMVP} and a preprint~\cite{AdamczewskiColbrook}; a preprint~\cite{JatarNgSmale2026} raised the lower bound for the best constant, and the present author's preprint~\cite{GoelSmale4} shows that the optimal universal constant is~$4$.
+
+Replacing the minimum by the maximum yields the affine-invariant dual quantity
+\[
+D(P,a):=\max_{P'(c)=0}\left|\frac{P(c)-P(a)}{(c-a)\,P'(a)}\right|.
+\]
+\begin{conjecture*}[Dual mean value conjecture; Ng~\cite{Ng2007}, Dubinin--Sugawa~\cite{DubininSugawa2009}]
+For every complex polynomial $P$ of degree $d\ge 2$ and every regular point $a\in\C$ with $P'(a)\ne 0$,
+\begin{equation}\label{eq:conj}
+D(P,a)\ge \frac{1}{d}.
+\end{equation}
+\end{conjecture*}
+Equality holds in~\eqref{eq:conj} if all $d-1$ critical points coincide, i.e., $P(z)=A(z-c)^d+B$ ($A\ne 0$); the sharp form of the conjecture asserts that there are no other equality cases. For these polynomials the normalized representative $P(z)=((1+z)^d-1)/d$ has $c=-1$ and $|P(c)/c|=1/d$. Replacing $P(z)$ by $(P(a+z)-P(a))/P'(a)$ reduces to $P(0)=0$ and $P'(0)=1$, where we write $D(P):=D(P,0)=\max_{P'(c)=0}|P(c)/c|$. We set $D_{\min}(d):=\inf\{D(P,a):\deg P=d,\ P'(a)\ne 0\}$, write $L^*:=\lim_{d\to\infty} d\,D_{\min}(d)$ for the \emph{asymptotic dual Smale constant} (proved to exist and equal~$1$ in Theorem~\ref{thm:asymp}), and write $c^*:=\inf_{d\ge 2} d\,D_{\min}(d)$ for the all-degree infimum.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1.0cm,y=1.0cm,font=\small]
+\fill[prevK,draw=black!60] (-4.6,9.02) rectangle (-4.25,9.25);
+\node[anchor=west,font=\scriptsize] at (-4.20,9.135) {earlier published proof};
+\fill[holdsK] (-0.75,9.02) rectangle (-0.40,9.25);
+\fill[pattern=north east lines,pattern color=black!75!holdsK,draw=black!60] (-0.75,9.02) rectangle (-0.40,9.25);
+\node[anchor=west,font=\scriptsize] at (-0.35,9.135) {proved in this paper};
+\fill[failsK,draw=black!60] (2.85,9.02) rectangle (3.20,9.25);
+\node[anchor=west,font=\scriptsize] at (3.25,9.135) {ruled out};
+\fill[unknownK,draw=black!60] (4.95,9.02) rectangle (5.30,9.25);
+\node[anchor=west,font=\scriptsize] at (5.35,9.135) {open / no published proof};
+
+\node[anchor=west,font=\bfseries\small] at (-5.55,8.52) {(a) Asymptotic dual Smale constant $L^*=\lim_{d\to\infty} d\,D_{\min}(d)$};
+
+\fill[unknownK] (0,7.72) rectangle (5.80,8.12);
+\fill[failsK] (5.80,7.72) rectangle (8.70,8.12);
+\draw (0,7.72) rectangle (8.70,8.12);
+\node[left,inner sep=7pt,font=\footnotesize] at (0,7.92) {Before \cite{Besevic2026bounds,Dubinin2010,JatarNg2026}};
+\node[font=\footnotesize] at (2.90,7.92) {$0\le\liminf\le\limsup\le 1$ (limit open)};
+\node[text=white,font=\footnotesize] at (7.35,7.92) {$>1$ ruled out};
+
+\fill[failsK] (0,7.00) rectangle (5.80,7.40);
+\fill[failsK] (5.80,7.00) rectangle (8.70,7.40);
+\draw (0,7.00) rectangle (8.70,7.40);
+\node[left,inner sep=7pt,font=\footnotesize] at (0,7.20) {After (Thm.~\ref{thm:asymp})};
+\node[text=white,font=\footnotesize] at (2.82,7.20) {$<1$ ruled out};
+\node[text=white,font=\footnotesize] at (7.45,7.20) {$>1$ ruled out};
+
+\draw[line width=1.6pt] (0,6.76) -- (0,8.20);
+\draw[line width=1.6pt] (5.80,6.76) -- (5.80,8.20);
+\node[star,star points=5,star point ratio=2.05,fill=white,draw=white,line width=1.8pt,minimum size=22pt,inner sep=0pt] at (5.80,7.20) {};
+\node[star,star points=5,star point ratio=2.05,fill=starK,draw=black!85,line width=0.85pt,minimum size=22pt,inner sep=0pt] at (5.80,7.20) {};
+\draw (0,6.76) -- (8.70,6.76);
+\draw (0,6.82) -- (0,6.70) node[below] {\footnotesize $0$};
+\draw (5.80,6.82) -- (5.80,6.70) node[below,align=center,font=\footnotesize\bfseries,text=holdsK!65!black] {$1$\\[-1pt]($L^*=1$, exact)};
+\draw (8.70,6.82) -- (8.70,6.70) node[below] {\footnotesize $1.5$};
+
+\node[anchor=west,font=\bfseries\small] at (-5.55,5.55) {(b) Conjecture $D(P,a)\ge 1/d$ by degree $d$};
+
+\fill[prevK] (0,4.75) rectangle (1.35,5.15);
+\fill[unknownK] (1.35,4.75) -- (8.36,4.75) -- (8.70,4.95) -- (8.36,5.15) -- (1.35,5.15) -- cycle;
+\draw (0,4.75) -- (8.36,4.75) -- (8.70,4.95) -- (8.36,5.15) -- (0,5.15) -- cycle;
+\node[left,inner sep=7pt,font=\footnotesize] at (0,4.95) {Tischler \cite{Tischler1989}; Dubinin--Sugawa \cite{DubininSugawa2009}};
+\node[font=\footnotesize\bfseries] at (0.675,4.95) {$d\le 4$};
+\node[font=\footnotesize] at (4.88,4.95) {open for all $d\ge 5$};
+
+\fill[prevK] (0,4.10) rectangle (2.45,4.50);
+\fill[unknownK] (2.45,4.10) -- (8.36,4.10) -- (8.70,4.30) -- (8.36,4.50) -- (2.45,4.50) -- cycle;
+\draw (0,4.10) -- (8.36,4.10) -- (8.70,4.30) -- (8.36,4.50) -- (0,4.50) -- cycle;
+\node[left,inner sep=7pt,font=\footnotesize] at (0,4.30) {Hinkkanen--Kayumov--Khammatova \cite{HKK2019,HKK2025}};
+\node[font=\footnotesize\bfseries] at (1.225,4.30) {$2\le d\le 7$};
+\node[font=\footnotesize] at (5.48,4.30) {no published proof for $d\ge 8$};
+
+\fill[prevK] (0,3.45) rectangle (2.45,3.85);
+\fill[unknownK] (2.45,3.45) rectangle (4.85,3.85);
+\fill[holdsK] (4.85,3.45) -- (8.36,3.45) -- (8.70,3.65) -- (8.36,3.85) -- (4.85,3.85) -- cycle;
+\fill[pattern=north east lines,pattern color=black!75!holdsK] (4.85,3.45) -- (8.36,3.45) -- (8.70,3.65) -- (8.36,3.85) -- (4.85,3.85) -- cycle;
+\draw (0,3.45) -- (8.36,3.45) -- (8.70,3.65) -- (8.36,3.85) -- (0,3.85) -- cycle;
+\node[left,inner sep=7pt,font=\footnotesize] at (0,3.65) {After (Thm.~\ref{thm:large})};
+\node[font=\footnotesize\bfseries] at (1.225,3.65) {$d\le 7$};
+\node[font=\footnotesize] at (3.65,3.65) {$8\le d<d_0$};
+\node[text=black,font=\footnotesize\bfseries,fill=white,inner sep=1.2pt] at (6.68,3.65) {proved};
+
+\draw[line width=1.6pt] (2.45,3.25) -- (2.45,4.58);
+\draw[line width=1.6pt] (4.85,3.25) -- (4.85,3.92);
+\draw (0,3.25) -- (3.52,3.25);
+\draw (3.47,3.15) -- (3.57,3.35);
+\draw (3.60,3.15) -- (3.70,3.35);
+\draw[-{Stealth[length=2.2mm]}] (3.65,3.25) -- (8.80,3.25);
+\node[below] at (0,3.22) {\footnotesize $2$};
+\node[below] at (1.35,3.22) {\footnotesize $4$};
+\node[below] at (2.45,3.22) {\footnotesize $7$};
+\node[below] at (4.85,3.22) {\footnotesize $d_0$};
+\node[below,font=\footnotesize] at (6.75,3.22) {degree $d$};
+
+\node[anchor=west,font=\bfseries\small] at (-5.55,2.25) {(c) All-degree infimum $c^*=\inf_{d\ge 2} d\,D_{\min}(d)$};
+
+\fill[unknownK] (0,1.45) rectangle (5.80,1.85);
+\fill[failsK] (5.80,1.45) rectangle (8.70,1.85);
+\draw (0,1.45) rectangle (8.70,1.85);
+\node[left,inner sep=7pt,font=\footnotesize] at (0,1.65) {Before \cite{Besevic2026bounds,Dubinin2010,JatarNg2026}};
+\node[font=\footnotesize] at (2.90,1.65) {$0\le c^*\le 1$ (only order $1/d^2$ known)};
+\node[text=white,font=\footnotesize] at (7.35,1.65) {$>1$ ruled out};
+
+\fill[failsK] (0,0.80) rectangle (2.32,1.20);
+\fill[unknownK] (2.32,0.80) rectangle (5.80,1.20);
+\fill[failsK] (5.80,0.80) rectangle (8.70,1.20);
+\draw (0,0.80) rectangle (8.70,1.20);
+\node[left,inner sep=7pt,font=\footnotesize] at (0,1.00) {After (Thm.~\ref{thm:linear})};
+\node[text=white,font=\scriptsize] at (1.16,1.00) {$<2/5$ ruled out};
+\node[font=\footnotesize] at (4.06,1.00) {$2/5\le c^*\le 1$};
+\node[text=white,font=\footnotesize] at (7.35,1.00) {$>1$ ruled out};
+
+\draw[line width=1.6pt] (0,0.60) -- (0,1.93);
+\draw[line width=1.6pt] (2.32,0.60) -- (2.32,1.27);
+\draw[line width=1.6pt] (5.80,0.60) -- (5.80,1.93);
+\draw (0,0.60) -- (8.70,0.60);
+\draw (0,0.66) -- (0,0.54) node[below] {\footnotesize $0$};
+\draw (2.32,0.66) -- (2.32,0.54) node[below] {\footnotesize $2/5$};
+\draw (5.80,0.66) -- (5.80,0.54) node[below] {\footnotesize $1$};
+\draw (8.70,0.66) -- (8.70,0.54) node[below] {\footnotesize $1.5$};
+\end{tikzpicture}
+\caption{The problem before and after this paper. In~(a) (to scale), red marks ruled-out values and gray marks uncertainty for $L^*=\lim_{d\to\infty} d\,D_{\min}(d)$: Theorem~\ref{thm:asymp} pins $L^*$ to~$1$ (green star), leaving no gray. In~(b) (not to scale, as $d_0$ is ineffective; each row shows all degrees settled up to that work), light green marks earlier published degrees ($d\le 7$), hatched dark green marks $d\ge d_0$ proved by Theorem~\ref{thm:large}, and gray marks degrees with no published proof or still open; for $d=8,9,10$, which stay gray, concurrent preprints of Be\v{s}evi\'c~\cite{Besevic2026deg,Besevic2026degII,Besevic2026degIII,Besevic2026degIV,Besevic2026degV,Besevic2026degVI} report computer-assisted and Lean~4 proofs. In~(c) (to scale), Theorem~\ref{thm:linear} excludes $[0,2/5)$ for $c^*=\inf_{d\ge 2} d\,D_{\min}(d)$.}
+\label{fig:before-after}
+\end{figure}
+
+Two basic barriers remained for the dual conjecture~\eqref{eq:conj}. First, for arbitrary degree $d$, every known lower bound decayed strictly faster than $1/d$. Dubinin and Sugawa~\cite{DubininSugawa2009} proved $D(P)\ge 1/(d\,4^d)$ (improved to $>4^{-d}$ by Ng and Zhang~\cite{NgZhang2016}), and Dubinin~\cite{Dubinin2010} achieved the first polynomial bound $D(P)\ge 1/d^2$ (see also~\cite{Dubinin2019} for the outermost lemniscate). Jatar and Ng~\cite{JatarNg2026} (version~1) refined this to $(d-1/2)^{1/d}/d^2$, which their later version~2 strengthens to $3.54/(d+1)^2$; concurrent work of Be\v{s}evi\'c~\cite{Besevic2026bounds} gives $1/(d^2\cos^2(\pi/(2d)))$. None was better than order $1/d^2$, so all missed the conjectured $1/d$ scaling by at least a factor of order~$d$. Second, for general polynomials the sharp bound~\eqref{eq:conj} was proved only degree by degree. In the published literature, the cases $d\le 4$ followed from Tischler's strong inequality~\cite{Tischler1989} (the case $d=4$ is attributed there to J.-C.~Sikorav), and conservative polynomials are covered by a corollary in the same paper, whose parent theorem Tischler attributes to Yoccoz (both as reported in~\cite{DubininSugawa2009}); Tischler's strong form fails for $d\ge 5$~\cite{Tyson2005}. Hinkkanen, Kayumov, and Khammatova proved $d=5,6$~\cite{HKK2019} and $d=7$~\cite{HKK2025}. Special classes are also known, such as odd polynomials (Tang's preprint~\cite{Tang2025}), single-ray critical points~\cite{KayumovKhammatova2026}, and supporting-half-plane critical configurations in a concurrent preprint of Be\v{s}evi\'c~\cite{Besevic2026struct}. In concurrent preprints, Be\v{s}evi\'c~\cite{Besevic2026deg,Besevic2026degII,Besevic2026degIII,Besevic2026degIV,Besevic2026degV,Besevic2026degVI} reports computer-assisted and Lean~4 proofs for $d=8,9,10$, leaving every degree $d\ge 11$ open.
+
+By contrast with the failure of Smale's original upper-bound conjecture in high degree, we prove that the dual conjecture~\eqref{eq:conj} is \emph{true} for every sufficiently large degree, establish $L^*=1$ together with rigidity of asymptotically extremal sequences, and prove $c^*\ge 2/5$, closing the factor-of-$d$ scaling gap (Figure~\ref{fig:before-after} and Table~\ref{tab:before-after}).
+
+\begin{theorem}[Large-degree resolution]\label{thm:large}
+There exists an integer $d_0$ such that for every degree $d\ge d_0$, every complex polynomial $P$ of degree $d$, and every regular point $a\in\C$ with $P'(a)\ne 0$,
+\[
+D(P,a)\ge \frac{1}{d},
+\]
+with equality if and only if $P(z)=A(z-c)^d+B$ for some $A\in\C\setminus\{0\}$ and $B,c\in\C$.
+\end{theorem}
+
+In particular, $D_{\min}(d)=1/d$ for every $d\ge d_0$. The threshold $d_0$ is ineffective because the argument proceeds by compactness along a hypothetical sequence of counterexamples.
+
+Before stating our rigidity result we fix notation used throughout. Let $\D=\{|z|<1\}$, $\T=\{|z|=1\}$, and $\HH=\{\RePart z>0\}$. Critical points of a polynomial $P$ of degree $d\ge 2$ are counted with multiplicity in $P'$; we call these $n:=d-1$ roots (with multiplicity) \emph{critical copies}, and write $|c|$ for the \emph{critical distance} of $c$ from~$0$. When $P(0)=0$ and $P'(0)=1$, the local inverse branch $f=P^{-1}$ with $f(0)=0$ has a finite maximal radius of convergence $\rho>0$, called the \emph{first inverse radius}. By properness of $P$, every singular boundary point $v$ of $f$ on $\{|w|=\rho\}$ is a \emph{first singular target}: the radial lift $t\mapsto f(tv)$ ($0\le t<1$) converges to a critical point $c_1$ of $P$ with $P(c_1)=v$. Rescaling $P(z)\mapsto \rho^{-1}P(\rho z)$ preserves $P(0)=0$, $P'(0)=1$, and $D(P)$, while setting $\rho=1$; we call this \emph{first inverse units}. We write $\log^+ x=\max(0,\log x)$ and $\log^- x=\max(0,-\log x)$; for a real quantity $x$, we write $x_+=x^+=\max(x,0)$ and $x^-=\max(-x,0)$ (in $\delta_\pm$ and $\ell_\pm$ the sign is only a label).
+
+\begin{theorem}[Sharp asymptotic constant and rigidity]\label{thm:asymp}
+Let $D_{\min}(d):=\inf\{D(P,a):\deg P=d,\ P'(a)\ne 0\}$. Then
+\[
+\lim_{d\to\infty} d\,D_{\min}(d)=1.
+\]
+Moreover, let $P_d$ be any sequence of polynomials of degree $d\to\infty$ in first inverse units ($P_d(0)=0$, $P_d'(0)=1$, $\rho_d=1$) with $d\,D(P_d)\to 1$. Then:
+\begin{enumerate}
+\item[(a)] for every choice of first singular targets $A_d\in\T$,
+\[
+P_d(z)-A_d\bigl(1-e^{-z/A_d}\bigr)\to 0
+\]
+locally uniformly on $\C$ with all derivatives (so every individual critical distance $|c|$ tends to $\infty$);
+\item[(b)] along every subsequence on which $A_d\to A\in\T$ and the empirical joint law of $(c/d,P_d(c))$ over the $d-1$ critical copies converges weakly to a probability measure $\mu$, we have $\mu=\delta_{(u_0,A)}$ for some $u_0\in\T$; in particular, along the full sequence, the empirical variance of $c/d$ tends to~$0$ and the modulus of its centroid tends to~$1$.
+\end{enumerate}
+\end{theorem}
+
+The limit $\lim_{d\to\infty} d\,D_{\min}(d)=1$ also follows from Theorem~\ref{thm:large}; we state it here because it is proved first and is used in the proof of Theorem~\ref{thm:large}. For example, rescaling the equality extremal $((1+z)^d-1)/d$ to first inverse units ($\rho=1$) produces $(1+z/d)^d-1\to e^z-1$, which is the case $A=-1$ of Theorem~\ref{thm:asymp}(a). Our starting point is an all-degree lower bound of order $1/d$.
+
+\begin{theorem}[Unconditional all-degree linear bound]\label{thm:linear}
+For every integer $d\ge 2$, every complex polynomial $P$ of degree $d$, and every regular point $a\in\C$ with $P'(a)\ne 0$,
+\[
+D(P,a)>\frac{2}{5d}.
+\]
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.5cm}>{\raggedright\arraybackslash}p{5.1cm}>{\raggedright\arraybackslash}p{5.2cm}@{}}
+\toprule
+\textbf{Question on $D(P,a)$} & \textbf{Best earlier result} & \textbf{This paper} \\
+\midrule
+Asymptotic constant $L^*=\lim d\,D_{\min}(d)$ & $0\le\liminf\le\limsup\le 1$ (neither $\liminf>0$ nor existence of the limit was known) & $=1$, with rigidity (Theorem~\ref{thm:asymp}) \\
+\addlinespace[6pt]
+Bound $D(P,a)\ge 1/d$ & $d\le 7$ published \cite{Tischler1989,DubininSugawa2009,HKK2019,HKK2025} (concurrent preprints $d=8,9,10$ \cite{Besevic2026deg,Besevic2026degII,Besevic2026degIII,Besevic2026degIV,Besevic2026degV,Besevic2026degVI}); open for all $d\ge 11$ & All $d\ge d_0$ ($d_0$ not effective); hence $D_{\min}(d)=1/d$ there; strict unless all critical points coincide (Theorem~\ref{thm:large}) \\
+\addlinespace[6pt]
+All-degree lower bound ($d\ge 2$) & $(d-\tfrac12)^{1/d}/d^2$ \cite{JatarNg2026} (v1), $1/(d^2\cos^2\tfrac{\pi}{2d})$ \cite{Besevic2026bounds} (after $1/d^2$ \cite{Dubinin2010}) & $>2/(5d)$; hence $c^*\ge 2/5$ (Theorem~\ref{thm:linear}) \\
+\bottomrule
+\end{tabular}
+\smallskip
+\caption{Comparison with the best earlier results for the dual Smale mean value conjecture. A later version of~\cite{JatarNg2026} strengthens its bound to $3.54/(d+1)^2$.}
+\label{tab:before-after}
+\end{table}
+
+\subsection*{Overview of the proof}
+The proof proceeds in five stages (Figure~\ref{fig:roadmap}):
+\begin{enumerate}
+\item \textbf{Two-sided Green bound and all-degree rate (Section~\ref{sec:linear}).} A mixed Grunsky area estimate for disjoint conformal maps yields the product bound $P_i(b,\xi)P_o(b,\infty)\le \mbox{$|b-\xi|^{-2}$}$ for the inward and outward Green normal derivatives on any real-analytic Jordan curve, translating critical heights in a tangent target disc into lower bounds for $|P(c)/c|^2$. Combining this with a sharp hyperbolic-derivative inequality for finite Blaschke products, half-disc uniformization, an explicit degree-$17$ positivity lemma, and layer-cake integration proves Theorem~\ref{thm:linear} and a local quarter-disc mass bound $1/(25d)$.
+\item \textbf{Macroscopic critical geometry (Section~\ref{sec:macro}).} Under bounded $dD$, Chebyshev projection on the connected lemniscate $\{|P|\le M\}$ (with $M:=\max_c|P(c)|$) forces the farthest critical radius $R$ to satisfy $R\asymp d\rho$. Radial Lagrange interpolation along a path to a farthest critical point then gives, in first inverse units ($\rho=1$), the square-root counting bound $\#\{|c|\le r\}\le C\sqrt{dr}$. In the units $\max_c|c|=1$ it also identifies the macroscopic Green limit of $\{|P|\le B/d\}$ for each large fixed~$B$.
+\item \textbf{Coalescence of first targets and the logarithmic tract (Section~\ref{sec:tract}).} Applying the local mass bound along radii forces nontangential escape of the limiting inverse $f$ at every boundary singularity. A three-phase Dirichlet-energy comparison (a many-phase form~\cite{CTV2005} of the Alt--Caffarelli--Friedman monotonicity formula, hereafter ACF) proves that separated first targets cannot coexist at bounded $dD$. Consequently the local uniform limit $F$ on its convergence component $\Omega\ni 0$ covers $\C\setminus\{0,A\}$ and has a logarithmic tract $F(\Psi(s))=A(1-e^{-s})$.
+\item \textbf{Sharp asymptotic constant and rigidity (Section~\ref{sec:asymp}).} Carath\'eodory kernel convergence inside the tract, Harnack transport to the boundary, and the two-sided Green bound prove $\liminf dD\ge 1$. Along a sequence with $d\,D\to 1$, after passing to a subsequence, two-phase ACF monotonicity then forces macroscopic concentration at one point $(u_0,A)$, and saturation of the physical-scale ACF energy forces $F(z)=A(1-e^{-z/A})$ on all of $\C$, proving Theorem~\ref{thm:asymp}. A perturbation estimate then shows that, in large degree, $d\,D(P)>1$ when the critical points $c_j$ do not all coincide and the radial spread $\max_j|c_j|/\min_j|c_j|$ is bounded by a fixed constant.
+\item \textbf{Excluding the remaining potential counterexamples (Section~\ref{sec:large}).} Suppose that for arbitrarily large $d$ some polynomial $P$ has $d\,D(P)\le 1$ with noncoincident critical points. Return-contour estimates show that the number $k$ of inner critical copies ($|c|<\eta d$ in first inverse units, for a small fixed $\eta$) tends to $\infty$; let $N:=d-1-k$. We pass to an outer-normalized logarithmic coordinate and shield the inner sites with a positive harmonic barrier. ACF monotonicity then bounds a circle mean below by $1+(2-o(1))k/N$ (after division by a common factor), whereas a first-Fourier-coefficient estimate bounds it above by $1+(3/2+C\varrho_1+o(1))k/N$, where $\varrho_1>0$ is a constant that we may take as small as we like. This is impossible, proving Theorem~\ref{thm:large}.
+\end{enumerate}
+
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners=3pt, align=center, font=\footnotesize, minimum height=0.86cm, inner xsep=5.5pt, inner ysep=3.5pt, fill=sectorBg},
+  finalbox/.style={draw, double, double distance=1.2pt, rounded corners=3pt, align=center, font=\footnotesize\bfseries, minimum height=0.86cm, inner xsep=5.5pt, inner ysep=3.5pt, fill=holdsK!45},
+  arr/.style={-{Stealth[length=2.2mm]}, thick}
+]
+\node[box] (s2) at (0,2.45) {\textbf{\S\ref{sec:linear}: Grunsky \& Blaschke}\\$D>\tfrac{2}{5d}$ (Thm.~\ref{thm:linear})\\local mass $\tfrac{1}{25d}$};
+\node[box] (s4) at (5.35,2.45) {\textbf{\S\ref{sec:tract}: 3-Phase \& Tract}\\unique first target $A$\\log tract $F(\Psi)=A(1-e^{-s})$};
+\node[box] (s5) at (11.2,2.45) {\textbf{\S\ref{sec:asymp}: Sharp Limit \& ACF}\\$\lim dD_{\min}=1$ (Thm.~\ref{thm:asymp})\\$P_d\to A(1-e^{-z/A})$};
+\node[box] (s3) at (3.0,0) {\textbf{\S\ref{sec:macro}: Lemniscate}\\$R\asymp d\rho$, $\#\{|c|\le r\}\le C\sqrt{dr}$\\Green limit $H^+$};
+\node[finalbox] (s6) at (8.2,0) {\textbf{\S\ref{sec:large}: ACF + Barrier $V$}\\$k\to\infty$ sites;\, upper $<$ lower\\$(\tfrac{3}{2}k/N < 2k/N)\;\Rightarrow\;$Thm.~\ref{thm:large}};
+
+\draw[arr] (s2.south) |- (s3.west);
+\draw[arr] (s2.east) -- (s4.west);
+\draw[arr] (s3.north) -- ++(0,0.50) -| (s4.south);
+\draw[arr] (s2.north) -- ++(0,0.38) -| (s5.north);
+\draw[arr] (s4.east) -- (s5.west);
+\draw[arr] (s3.east) -- (s6.west);
+\draw[arr] (s5.south) |- (s6.east);
+\end{tikzpicture}
+\caption{Logical architecture of the five-stage proof (Sections~\ref{sec:linear}--\ref{sec:large}). The counting bound in the Section~\ref{sec:macro} box is for $\rho=1$. The statements in the \S\ref{sec:macro} and \S\ref{sec:tract} boxes assume that $d\,D$ stays bounded; the limit of $P_d$ in the \S\ref{sec:asymp} box is in first inverse units and assumes $d\,D(P_d)\to 1$ and first singular targets $A_d\to A$. In the \S\ref{sec:large} box, in first inverse units, $k$ counts the inner critical points ($|c|<\eta d$ for a fixed small $\eta$, with multiplicity), $N=d-1-k$ counts the remaining ones, and $V$ is the positive harmonic barrier of Section~\ref{sec:large}; error terms are omitted. Each box is only a summary; the full normalizations and hypotheses are given in the text.}
+\label{fig:roadmap}
+\end{figure}
+\FloatBarrier
+
+\section{Two-sided Green estimate and the all-degree linear bound}\label{sec:linear}
+
+\subsection{A two-sided Green estimate for disjoint conformal discs}
+
+Let $\Omega\subset\C$ be the interior of a real-analytic Jordan curve $\Gamma$, and let $\Omega^*$ be its exterior on the Riemann sphere. For $\xi\in\Omega$, let $G_\Omega(\cdot,\xi)$ be the positive logarithmic Green function of $\Omega$ with pole at $\xi$ ($G_\Omega(z,\xi)=\log|z-\xi|^{-1}+O(1)$ as $z\to\xi$), and let $G_{\Omega^*}(\cdot,\infty)$ be the exterior Green function with pole at $\infty$ ($G_{\Omega^*}(z,\infty)=\log|z|+O(1)$). At $b\in\Gamma$, write $P_i(b,\xi):=\partial_{n_i}G_\Omega(b,\xi)$ and $P_o(b,\infty):=\partial_{n_o}G_{\Omega^*}(b,\infty)$ for the magnitudes of the inward and outward normal derivatives (so on $\D$ with $\xi=0$, $P_i=P_o=1$).
+
+\begin{lemma}[Two-sided Green bound]\label{lem:grunsky}
+For every real-analytic Jordan domain $\Omega$, every $\xi\in\Omega$, and every $b\in\partial\Omega$,
+\[
+P_i(b,\xi)\,P_o(b,\infty)\le \frac{1}{|b-\xi|^2}.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\varphi:\D\to\Omega$ be conformal with $\varphi(0)=\xi$, and let $\psi:\D\to\Omega^*$ be conformal with $\psi(0)=\infty$. Fix $W\in\Omega^*$ and expand for $|z|<1$:
+\[
+-\log\frac{W-\varphi(z)}{W-\xi}=\sum_{n=1}^\infty p_n(W)\,\frac{z^n}{n},
+\]
+taking the branch vanishing at $z=0$. Each $p_n(W)$ is a polynomial in $(W-\xi)^{-1}$ vanishing at $\infty$. On $\D$, for $|z|<|\zeta|<1$,
+\[
+-\log\frac{\varphi(\zeta)-\varphi(z)}{\varphi(\zeta)-\xi}=-\log\Bigl(1-\frac{z}{\zeta}\Bigr)-\log\frac{(\varphi(\zeta)-\varphi(z))/(\zeta-z)}{(\varphi(\zeta)-\xi)/\zeta},
+\]
+where the second logarithm is holomorphic on $\D\times\D$; hence $p_n(\varphi(\zeta))=\zeta^{-n}+h_n(\zeta)$ with $h_n$ holomorphic on $\D$.
+
+Fix $z\in\D$ and put $S_N(W):=\sum_{n=1}^N p_n(W)\,z^n/n$. On $|\zeta|=t<1$, the Laurent expansion of $S_N\circ\varphi$ has negative-power coefficients $c_{-n}=z^n/n$ ($1\le n\le N$) and nonnegative-power coefficients $c_l$. Since $S_N$ is holomorphic outside $\varphi(\{|\zeta|\le t\})$ and vanishes at $\infty$, Green's formula (integrating clockwise around the boundary) gives
+\[
+\frac{1}{\pi}\int_{\C\setminus\varphi(\{|\zeta|\le t\})}|S_N'(W)|^2\,dA(W)
+=\sum_{n=1}^N n|c_{-n}|^2 t^{-2n}-\sum_{l=1}^\infty l|c_l|^2 t^{2l}
+\le \sum_{n=1}^N \frac{|z|^{2n}}{n}\,t^{-2n}.
+\]
+Since $\Omega^*\subset\C\setminus\varphi(\{|\zeta|\le t\})$, letting $t\uparrow 1$ and using conformal invariance of the Dirichlet integral yields $\frac{1}{\pi}\int_\D|(S_N\circ\psi)'|^2\,dA\le \sum_{n=1}^N |z|^{2n}/n$. Because $(S_N\circ\psi)(0)=0$, Cauchy--Schwarz on its Taylor series at $v\in\D$ gives
+\[
+|S_N(\psi(v))|\le\sqrt{\Bigl(\sum_{n=1}^N \frac{|z|^{2n}}{n}\Bigr)\log\frac{1}{1-|v|^2}}.
+\]
+Letting $N\to\infty$ gives the mixed Grunsky inequality
+\[
+\left|\log\frac{\psi(v)-\varphi(z)}{\psi(v)-\xi}\right|\le\sqrt{\log\frac{1}{1-|z|^2}\,\log\frac{1}{1-|v|^2}}\le\frac{1}{2}\log\frac{1}{(1-|z|^2)(1-|v|^2)},
+\]
+whence $|\psi(v)-\varphi(z)|/|\psi(v)-\xi|\ge\sqrt{(1-|z|^2)(1-|v|^2)}$. Both $\varphi$ and $\psi$ extend conformally across $\T$ because $\partial\Omega$ is real-analytic. Choose $e_i,e_o\in\T$ with $\varphi(e_i)=\psi(e_o)=b$, and set $z=e_i(1-\varepsilon/|\varphi'(e_i)|)$, $v=e_o(1-\varepsilon/|\psi'(e_o)|)$ as $\varepsilon\downarrow 0$. Then $|\psi(v)-\varphi(z)|/|\psi(v)-\xi|\le (2\varepsilon+o(\varepsilon))/|b-\xi|$, while the right-hand side is $2\varepsilon/\sqrt{|\varphi'(e_i)|\,|\psi'(e_o)|}+o(\varepsilon)$. Thus $|b-\xi|^2\le|\varphi'(e_i)|\,|\psi'(e_o)|$. Since $G_\Omega(\varphi(z),\xi)=-\log|z|$ and $G_{\Omega^*}(\psi(v),\infty)=-\log|v|$, we have $P_i(b,\xi)=1/|\varphi'(e_i)|$ and $P_o(b,\infty)=1/|\psi'(e_o)|$, proving the lemma.
+\end{proof}
+
+\subsection{Tangent-disc heights and the sharp Blaschke critical-product bound}
+
+Now normalize $P(0)=0$, $P'(0)=1$, and let $v$ be any first singular target of $P^{-1}$ with $\rho:=|v|$ and critical endpoint $c_1$. For any $s>1/2$, consider the open tangent disc $\Delta_s:=\{w\in\C:|w-sv|<s\rho\}$ (which has $0\in\partial\Delta_s$ and contains the segment $(0,v]$), and let $U_s$ be the connected component of $P^{-1}(\Delta_s)$ having $0$ on its boundary. Since $P$ is a polynomial, $U_s$ is simply connected (by the maximum principle) and $P:U_s\to\Delta_s$ is proper of some degree $m\in[2,d]$, containing $c_1$. The map
+\[
+W(z):=\frac{sv}{P(z)}-\frac{1}{2}
+\]
+maps $U_s$ properly onto $\HH$, with a simple pole at $z=0$. Choose a conformal map $\xi:U_s\to\HH$ sending $0$ to $\infty$ with the normalization $W(z)/\xi(z)\to 1$ as $z\to 0$ (so $\xi(z)=sv/z+O(1)$ as $z\to 0$). For each $z\in U_s$, write $x(z):=\RePart\xi(z)>0$.
+
+\begin{corollary}[Kernel-to-secant bound]\label{cor:kernel}
+For every $s>1/2$ and every $z\in U_s$,
+\[
+\frac{\rho^2}{|z|^2}\ge\frac{2\,x(z)}{d\,s^2},
+\qquad\text{and hence}\qquad
+\left|\frac{P(z)}{z}\right|^2\ge\frac{2\,x(z)}{d}\left|\frac{P(z)}{s\rho}\right|^2.
+\]
+\end{corollary}
+
+\begin{proof}
+Near $z=0$, $P$ is conformal on a small disc $B(0,\delta_0)$. For regular levels $r\uparrow s\rho$ of $|P-sv|$, let $b_r:=P^{-1}((s\rho-r)v/\rho)\in B(0,\delta_0)$ (via the local inverse near~$0$), so that $|P(b_r)-sv|=r$ and $(P(b_r)-sv)/r=-v/\rho$, and let $U^{(r)}$ be the component of $\{|P-sv|<r\}$ adjoining $b_r$. Then $U^{(r)}$ is a real-analytic Jordan domain, $U^{(r)}\uparrow U_s$, and $b_r\to 0$ with $|P'(b_r)|\to 1$. Outside $U^{(r)}$, the subharmonic function $\log(|P-sv|/r)-d\,G_{(U^{(r)})^*}(\cdot,\infty)$ vanishes on $\partial U^{(r)}$ and is bounded above at $\infty$, so it is $\le 0$ everywhere; comparing outward normal derivatives at $b_r$ gives $P_o^{(r)}(b_r,\infty)\ge |P'(b_r)|/(dr)$. By Lemma~\ref{lem:grunsky},
+\[
+P_i^{(r)}(b_r,z)\,\frac{|P'(b_r)|}{dr}\le\frac{1}{|b_r-z|^2}.
+\]
+Fix a small half-disc $D_\varepsilon=\{\zeta\in\D:|\zeta+v/\rho|<\varepsilon\}$ whose image under $w_r(\zeta):=P^{-1}(sv+r\zeta)$ stays in a neighborhood $B(0,\delta_1)\subset B(0,\delta_0)$ disjoint from~$z$ for $r$ near $s\rho$. Since $U^{(r)}\subset U_s$, domain monotonicity gives $0\le g_r(\zeta):=G_{U^{(r)}}(w_r(\zeta),z)\le G_{U_s}(w_r(\zeta),z)\le\sup_{U_s\cap B(0,\delta_1)}G_{U_s}(\cdot,z)<\infty$ uniformly on $D_\varepsilon$, and $g_r=0$ on $\partial D_\varepsilon\cap\T$. For each fixed $\zeta\in D_\varepsilon$, $w_r(\zeta)\to w_{s\rho}(\zeta)\in U_s\setminus\{z\}$ while $G_{U^{(r)}}(\cdot,z)\uparrow G_{U_s}(\cdot,z)$ locally uniformly on $U_s\setminus\{z\}$, so $g_r(\zeta)\to g_{s\rho}(\zeta)$. Extending $g_r$ by odd Schwarz reflection across $\T$ yields uniformly bounded harmonic functions converging pointwise on $\{|\zeta+v/\rho|<\varepsilon\}$, hence with all derivatives on compact subsets; by the chain rule, $\frac{r}{|P'(b_r)|}P_i^{(r)}(b_r,z)=\partial_{n_\zeta}g_r(-v/\rho)\to\partial_{n_\zeta}g_{s\rho}(-v/\rho)=s\rho\,P_i(0,z)$, so $P_i^{(r)}(b_r,z)\to P_i(0,z)$. On $\HH$, $G_\HH(\xi,\xi(z))=\log|(\xi+\overline{\xi(z)})/(\xi-\xi(z))|=2x(z)\RePart(1/\xi)+O(|\xi|^{-2})$ as $\xi\to\infty$; since the inward normal to $U_s$ at~$0$ is $v/\rho$ and $\xi(u)\sim sv/u$ as $u\to 0$, we obtain $P_i(0,z)=2x(z)/(s\rho)$. Letting $r\uparrow s\rho$ yields $2x(z)/(d s^2\rho^2)\le 1/|z|^2$, proving both inequalities.
+\end{proof}
+
+\begin{lemma}[Sharp Blaschke critical-product bound]\label{lem:blaschke}
+Let $B:\D\to\D$ be a finite Blaschke product of degree $\ge 2$, and let $C$ be a finite Blaschke product whose zeros in $\D$ are precisely the critical points of $B$ with multiplicity. Write $\beta(z):=(1-|z|^2)|B'(z)|/(1-|B(z)|^2)$. Then
+\begin{equation}\label{eq:blaschke}
+\beta(z)\ge\frac{2|C(z)|}{1+|C(z)|^2}\qquad(z\in\D).
+\end{equation}
+In particular, if $B(0)=0$ and the local inverse of $B$ at $0$ continues along $[0,\sigma)$ to a critical point over $\sigma\in(0,1)$, then the critical copies $u_j$ of $B$ in $\D$ satisfy
+\begin{equation}\label{eq:blaschke-prod}
+\prod_j |u_j|^2\le \sigma.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Set $h:=2|C|/(1+|C|^2)$ and $u:=\log\beta-\log h$. Because $B'/C$ is holomorphic and nonvanishing on $\D$, $u$ extends smoothly across the critical points of $B$. Writing $B(z)=\lambda\prod_{k=1}^m (z-a_k)/(1-\overline{a}_k z)$ ($|\lambda|=1$, $|a_k|<1$), for every $\zeta\in\T$ we have $|B'(\zeta)|=\sum_{k=1}^m (1-|a_k|^2)/|\zeta-a_k|^2>0$, and expanding $1-|B(z)|^2$ in elementary factors gives $(1-|B(z)|^2)/(1-|z|^2)\to|B'(\zeta)|$ as $z\to\zeta$; hence both $\beta$ and $h$ extend continuously to $1$ on $\T$. Away from the zeros of $C$, direct computation of the Laplacian of $\log(1-|z|^2)$ and $\log(1-|B|^2)$ gives
+\[
+\Delta\log\beta=\frac{4(\beta^2-1)}{(1-|z|^2)^2},
+\qquad
+\Delta\log h=-\frac{4|C'|^2}{(1+|C|^2)^2}\ge\frac{4(h^2-1)}{(1-|z|^2)^2},
+\]
+where the inequality uses Schwarz--Pick $|C'|\le(1-|C|^2)/(1-|z|^2)$ and $1-h^2=(1-|C|^2)^2/(1+|C|^2)^2$. Subtracting yields $\Delta u\le 4(\beta^2-h^2)/(1-|z|^2)^2$, which extends continuously across the zeros of $C$. On $\{u<0\}$ we have $\beta<h$, so $u$ is superharmonic there with boundary limit $0$; the minimum principle forces $u\ge 0$ everywhere, proving~\eqref{eq:blaschke}.
+
+For~\eqref{eq:blaschke-prod}, put $b:=|B'(0)|$ and $r:=\sqrt{\sigma}$. We claim $b\le 2r/(1+r^2)$. Indeed, $g(z):=B(z)/z$ maps $\D$ into $\overline{\D}$ with $|g(0)|=b$. If $b>2r/(1+r^2)$, then Schwarz--Pick makes $g$ zero-free on $\{|z|\le r\}$ with $|g(z)|\ge (b-r)/(1-br)$ on $\{|z|=r\}$, whence $|B(z)|\ge r(b-r)/(1-br)>\sigma$ on $\{|z|=r\}$; by Rouch\'e's theorem, $B$ takes every value in $\{|w|\le\sigma\}$ (and a slightly larger disc) once and simply in $\{|z|<r\}$, continuing the inverse past $\sigma$, a contradiction. By~\eqref{eq:blaschke} at $z=0$, $2p/(1+p^2)\le b\le 2r/(1+r^2)$ where $p=|C(0)|=\prod_j|u_j|$, so $p\le r=\sqrt{\sigma}$.
+\end{proof}
+
+\begin{proposition}[Localized first-hit mass]\label{prop:local-mass}
+Let $P(0)=0$, $P'(0)=1$, and let $v$ be a first singular target with $\rho=|v|$ and critical endpoint $c_1$. For any $\delta\in(0,1)$, let $V_\delta$ be the component of $\{|P-v|<\delta\rho\}$ containing $c_1$. Counting critical copies with multiplicity in $P'$,
+\begin{equation}\label{eq:local-mass}
+\sum_{c\in V_\delta}\left|\frac{P(c)}{c}\right|^2>\frac{4\delta(1-\delta)^2}{3(1+\delta)(4-\delta)\,d}.
+\end{equation}
+In particular, at $\delta=1/4$, $\sum_{c\in V_{1/4}}|P(c)/c|^2>1/(25d)$.
+\end{proposition}
+
+\begin{proof}
+Set $s:=(1+\delta)/2$ and $t:=s-1/2=\delta/2$. Then $\{|w-v|<\delta\rho\}\subset\Delta_s$, so $V_\delta\subset U_s$. In the $\xi$-coordinate, the marked inverse $F:=\xi\circ W^{-1}$ of $W\circ\xi^{-1}$ is defined on $\{\RePart w>t\}$ (since then $P=sv/(w+1/2)$ lies in $\{|P|<\rho\}\cap\Delta_s$) and maps it into $\HH$ with $F(w)=w+O(1)$ as $w\to+\infty$. Applying Schwarz--Pick to $z\mapsto F(t+z)$ on $\HH$ with a second point tending to $+\infty$ gives $\RePart F(w)\ge\RePart w-t$. For $\sigma=1/4$, the marked preimage of $(1-\sigma\delta)v$ has $W$-value $w_*=s/(1-\sigma\delta)-1/2$ and $\HH$-coordinate $\xi_*:=F(w_*)$, whose height $X:=\RePart\xi_*$ obeys $X\ge w_*-t=s\sigma\delta/(1-\sigma\delta)=s\delta/(4-\delta)$.
+
+Since $V_\delta$ is simply connected and $P:V_\delta\to\{|w-v|<\delta\rho\}$ is proper, let $\phi:\D\to V_\delta$ be conformal with $\phi(0)$ equal to this marked preimage. Post-composing $(P\circ\phi/v-1)/\delta$ with the automorphism $q\mapsto (q+\sigma)/(1+\sigma q)$ gives a finite Blaschke product $B$ with $B(0)=0$ whose radial inverse hits a critical point at $\sigma=1/4$. Let $u_j$ be the critical copies of $B$ in $\D$ and $x_j:=x(\phi(u_j))$ their heights in $U_s$. By Lemma~\ref{lem:blaschke}, $\prod_j|u_j|\le\sqrt{\sigma}=1/2$. On the other hand, Schwarz--Pick for $\xi\circ\phi:\D\to\HH$ gives
+\[
+|u_j|\ge\left|\frac{\xi(\phi(u_j))-\xi_*}{\xi(\phi(u_j))+\overline{\xi_*}}\right|\ge\frac{|X-x_j|}{X+x_j}.
+\]
+Put $Y:=\sum_j x_j/X$. If $Y<1$, then $\prod_j(1-x_j/X)/(1+x_j/X)\ge (1-Y)/(1+Y)$ (by superadditivity of $\operatorname{artanh}$ on $[0,1)$), so $(1-Y)/(1+Y)\le\sqrt{\sigma}$ and hence
+\begin{equation}\label{eq:height-sum}
+\sum_{c\in V_\delta} x_c\ge X\,\frac{1-\sqrt{\sigma}}{1+\sqrt{\sigma}}.
+\end{equation}
+For $Y\ge 1$, \eqref{eq:height-sum} is trivial. With $\sigma=1/4$, $(1-\sqrt{\sigma})/(1+\sqrt{\sigma})=1/3$, so $\sum_{V_\delta}x_c\ge s\delta/[3(4-\delta)]$. On $V_\delta$ we have $|P(c)|>(1-\delta)\rho$, so summing Corollary~\ref{cor:kernel} gives
+\[
+\sum_{c\in V_\delta}\left|\frac{P(c)}{c}\right|^2>\frac{2}{d}\cdot\frac{(1-\delta)^2}{s^2}\cdot\frac{s\delta}{3(4-\delta)}=\frac{4\delta(1-\delta)^2}{3(1+\delta)(4-\delta)\,d},
+\]
+which equals $1/(25d)$ at $\delta=1/4$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:linear}}
+
+To boost the constant from $1/5$ to $2/5$ (Proposition~\ref{prop:local-mass} alone gives $D(P)>1/(5d)$, as at most $d-1$ critical copies share the mass $1/(25d)$), we replace the inner disc by a half-disc in the $W$-plane, sharpen the lower bound for $X$ with a rational comparison domain, and integrate over the modulus cutoff $h$ (Figure~\ref{fig:halfdisk}). We isolate the elementary rational positivity check as a standalone lemma.
+
+\begin{lemma}[Explicit rational positivity]\label{lem:rat-pos}
+For $x\in(0,1)$, set $A:=8-3x^2$, $s:=A/8$, $t:=s-1/2$, $T:=s/x^2-1/2$, $w:=s/x-1/2$,
+\[
+\sigma:=\frac{w-t}{w+t}\cdot\frac{T^2+tw}{T^2-tw},
+\qquad
+H:=\frac{2}{s x(1+x)}\Bigl(1+\frac{t}{w+1/3}\Bigr).
+\]
+Then $0<\sigma<1$, $H>1$, and
+\begin{equation}\label{eq:H-claim}
+H\,\frac{1-\sqrt{\sigma}}{1+\sqrt{\sigma}}>\frac{12}{25}\qquad(0<x<1).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Direct substitution gives $0<t<w<T$, so $0<\sigma<1$, and $s\le 1$, $x(1+x)<2$ give $H>1$. Clearing fractions, $H=n_h/d_h$ and $\sigma=n_s/d_s$, where
+\begin{align*}
+n_h&=16[3A(1+x)-16x], & d_h&=A x(1+x)(3A-4x),\\
+b&=(A-4x^2)^2, & e&=(A-4)(A-4x)x^3,\\
+n_s&=A(1-x)(b+e), & d_s&=[A(1+x)-8x](b-e),
+\end{align*}
+with $d_h,d_s>0$ on $(0,1)$. Since $H>1>12/25$, \eqref{eq:H-claim} is equivalent to $(25n_h-12d_h)^2 d_s-n_s(25n_h+12d_h)^2>0$. Factoring out $32\,x A(1-x)$ (strictly positive on $(0,1)$) yields $32\,x A(1-x)\,n(x)$, where $n(x)$ is a primitive degree-$17$ polynomial with positive constant term. Under $x=y/(1+y)$ ($y>0$), the polynomial $(1+y)^{17}n(y/(1+y))$ has exact integer coefficients (from $y^0$ to $y^{17}$):
+\begin{align*}
+&7372800,\; 137625600,\; 1120735232,\; 5311864832,\; 16340546048,\; 34169743360,\\
+&48985449152,\; 46608536192,\; 26046649808,\; 4353192768,\; -3506415528,\; -623233648,\\
+&2320073300,\; 1944574760,\; 713222245,\; 138205862,\; 13259420,\; 441800.
+\end{align*}
+Only degrees $10$ and $11$ are negative. For $0<y\le 1$, the degree-$9$ term dominates both negative terms: $4353192768\,y^9>(3506415528+623233648)\,y^{10}$. For $y\ge 1$, degrees $12$ and $13$ dominate both: $2320073300\,y^{12}+1944574760\,y^{13}>3506415528\,y^{10}+623233648\,y^{11}$ (since $4264648060>4129649176$ and $y^{13}\ge y^{12}\ge y^{11}\ge y^{10}$). Hence $n(x)>0$ on $(0,1)$, and therefore $(25n_h-12d_h)^2 d_s-n_s(25n_h+12d_h)^2=32\,x A(1-x)\,n(x)>0$ throughout $(0,1)$, proving~\eqref{eq:H-claim}.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.96,font=\small]
+\begin{scope}[xshift=-4.6cm]
+\fill[sectorBg] (1.1,0) circle (1.1);
+\begin{scope}
+  \clip (1.1,0) circle (1.1);
+  \fill[holdsK!25] (-0.2,-1.3) rectangle (2.4,1.3);
+  \fill[white] (0,0) circle (0.75);
+\end{scope}
+\draw[thick] (1.1,0) circle (1.1);
+\draw[dashed] (0,0) circle (1.35);
+\draw[thick,phaseNeg] (0,0) circle (0.75);
+\draw[line width=1.4pt,phasePos,-{Stealth[length=2mm]}] (1.00,0) -- (1.35,0);
+\fill (0,0) circle (1.5pt) node[below left] {$0$};
+\fill (1.00,0) circle (1.5pt) node[below=2pt] {\footnotesize $xv$};
+\fill (1.35,0) circle (1.8pt) node[above right] {$v$};
+\node[anchor=west] (pch) at (2.05,1.08) {\footnotesize $P(C_h)$};
+\draw[-{Stealth[length=1.8mm]},thin] (pch.south west) -- (1.68,0.48);
+\node[align=center] at (0.75,-2.05) {\footnotesize $P$-plane:\\[-1pt]\footnotesize $|P-s_h v|<s_h\rho$, $|P|>h\rho$};
+\end{scope}
+\draw[->,thick] (-1.95,0) -- (0.55,0) node[midway,above] {\footnotesize $W=\frac{s_h v}{P}-\frac12$};
+\begin{scope}[xshift=2.3cm]
+\fill[holdsK!25] (0,-1.45) arc (-90:90:1.45) -- cycle;
+\draw[thick] (0,-1.65) -- (0,1.65);
+\draw[thick,arcCol] (0,-1.45) arc (-90:90:1.45);
+\draw[dashed] (-0.45,0) circle (0.9);
+\draw[line width=1.4pt,phasePos,-{Stealth[length=2mm]}] (0.95,0) -- (0.45,0);
+\fill (0.45,0) circle (1.8pt) node[below right=1.5pt,inner sep=1pt] {\footnotesize $t$};
+\fill (0.95,0) circle (1.6pt) node[above=3pt,inner sep=1pt] {\footnotesize $w$};
+\fill (1.45,0) circle (1.4pt) node[right] {\footnotesize $T$};
+\node[align=center] at (0.9,-2.05) {\footnotesize $W$-plane:\\[-1pt]\footnotesize half-disc $\{\RePart W>0,\,|W|<T\}$};
+\end{scope}
+\end{tikzpicture}
+\caption{Geometry of Theorem~\ref{thm:linear} in the $P$- and $W$-planes. The green region $\{|P-s_h v|<s_h\rho,\,|P|>h\rho\}$ contains the preimage of the right half-disc $\{\RePart W>0,\,|W|<T\}$; the dashed circles mark $\{|P|=\rho\}$ (left) and its image $\{|W+\tfrac12|=s_h\}$ (right), the orange circle is $\{|P|=h\rho\}$, the purple arc $\{|W|=T\}$ bounds the half-disc and is not the image of that circle, and the blue arrow shows the radial segment from $xv$ ($x=\sqrt{h}$) to the first singular target $v$ (mapped from $w$ to $t$ in $W$). The two panels are schematic; $h$, $s_h$, $t$, $T$ and $w$ are as in the proof of Theorem~\ref{thm:linear}.}
+\label{fig:halfdisk}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{thm:linear}]
+Normalize $P(0)=0$, $P'(0)=1$, choose a first singular target $v$ with $\rho=|v|$ and endpoint $c_1$, and for $0\le h<1$ set $s_h:=1-3h/8$. Let $C_h$ be the component containing $c_1$ of $\{|P-s_h v|<s_h\rho,\ |P|>h\rho\}$. We prove the stronger layer bound
+\begin{equation}\label{eq:layer-bound}
+d\sum_{c\in C_h}\left|\frac{P(c)}{c}\right|^2>\frac{4}{25}(1-h^3)\qquad(0\le h<1).
+\end{equation}
+At $h=0$, $C_0$ contains $N\le d-1$ critical copies, so~\eqref{eq:layer-bound} yields $D(P)>2/(5\sqrt{dN})>2/(5d)$.
+
+Fix $0<h<1$ and set $x:=\sqrt{h}\in(0,1)$, $s:=s_h$, $t:=s-1/2$, $T:=s/h-1/2$, and $w:=s/x-1/2$. In the right-half-plane coordinate $\xi$ of $U_s$, $W=sv/P-1/2$ maps $U_s$ properly onto $\HH$ with $W(\xi)=\xi+O(1)$ at $\infty$. Let $V\subset U_s$ be the preimage component of the half-disc $\{\RePart W>0,\ |W|<T\}$ containing $c_1$, which lies over $W=t$. On this half-disc $|W+1/2|<T+1/2=s/h$, so $|P|>h\rho$ and hence $V\subset C_h$. The radial lift from $P=xv$ to $P=v$ runs along $[t,w]$ in $V$, which is simply connected and maps properly onto the half-disc.
+
+The conformal map $U(W):=1/W-W/T^2$ maps the half-disc onto $\HH$, sending $t<w$ to $U(t)>U(w)>0$, whose pseudohyperbolic distance in $\HH$ is the $\sigma$ of Lemma~\ref{lem:rat-pos}. Uniformizing $V$ from $\D$ with $0$ at the marked preimage of $w$ (whose height in $U_s$ is $X$), Lemma~\ref{lem:blaschke} and the Schwarz--Pick argument of~\eqref{eq:height-sum} give
+\begin{equation}\label{eq:Vh-sum}
+\sum_{c\in V}x_c\ge X\,\frac{1-\sqrt{\sigma}}{1+\sqrt{\sigma}}.
+\end{equation}
+
+To bound $X$ from below, note that in the $\xi$-coordinate, the marked inverse $F:=\xi\circ W^{-1}$ maps $\Omega_s:=\{\RePart z>0,\ |z+1/2|>s\}$ into $\HH$ with $F(z)=z+O(1)$ at $+\infty$. Set $J(z):=z-t(t+1/3)/(z+1/3)$. The quadratic inverse $G$ of $J$ selected by $G(u)=u+O(1/u)$ at $+\infty$ is holomorphic on $\HH$ (its branch points lie on $\RePart u=-1/3$). On the imaginary axis, $\RePart J(iy)=-t(t+1/3)/(3(y^2+1/9))<0$; on the arc $|z+1/2|=s$ with $z_1=\RePart z\in[0,t]$, we have $|z|^2=t^2+t-z_1$ and therefore
+\[
+\left|z+\frac{1}{3}\right|^2\RePart J(z)=(z_1-t)\Bigl(\frac{t-z_1}{3}+\frac{1}{9}\Bigr)\le 0.
+\]
+Hence $G(\HH)\subset\Omega_s$ by connectedness (as $G(u)\in\Omega_s$ for large $u>0$ and $J(\partial\Omega_s)\subset\{\RePart u\le 0\}$), so $F\circ G:\HH\to\HH$ has unit slope at $+\infty$. By Julia's lemma, $\RePart F(G(u))\ge\RePart u$; evaluating at $u=J(w)>0$ gives $X\ge J(w)=(w-t)(1+t/(w+1/3))$.
+
+Combining Corollary~\ref{cor:kernel}, \eqref{eq:Vh-sum}, and Lemma~\ref{lem:rat-pos} (noting $2J(w)/[s^2(1-h)]=H$) shows that the cumulative reciprocal-square mass $M(h):=d\sum_{c\in C_h}\rho^2/|c|^2$ satisfies
+\begin{equation}\label{eq:Mh}
+M(h)>\frac{12}{25}(1-h)\qquad(0<h<1).
+\end{equation}
+The domains $C_h$ are decreasingly nested as $h$ increases (the tangent discs shrink about $0$, the lower cutoff $h\rho$ rises, and all contain $c_1$). Therefore, for any $0\le b<1$, each copy $c\in C_b$ contributes to $M(h)$ on a subinterval of $[b,|P(c)|/\rho)$, so
+\[
+d\sum_{c\in C_b}\left|\frac{P(c)}{c}\right|^2\ge b^2 M(b)+\int_b^1 2h\,M(h)\,dh>\frac{12}{25}\Bigl(b^2(1-b)+\int_b^1 2h(1-h)\,dh\Bigr)=\frac{4}{25}(1-b^3),
+\]
+proving~\eqref{eq:layer-bound} and Theorem~\ref{thm:linear}.
+\end{proof}
+
+\section{Macroscopic critical-point geometry and the filled lemniscate}\label{sec:macro}
+
+Throughout this section we normalize $P(0)=0$ and $P'(0)=1$, and write $n:=d-1$, $R:=\max_j|c_j|$, $M:=\max_j|P(c_j)|$, $X:=dD(P)$, and $G:=(\prod_{j=1}^n |c_j|^{-1})^{1/n}$.
+
+\begin{proposition}[Lemniscate projection and farthest-radius scale]\label{prop:lemniscate-scale}
+For every degree $d\ge 2$, with $K:=4(2X)^{1/n}$,
+\begin{equation}\label{eq:RG-scale}
+X\ge\frac{(RG/4)^n}{2}\qquad\text{and}\qquad \frac{1}{4 K^{25 X^2}}\le\frac{d\rho}{R}\le X.
+\end{equation}
+In particular, in first inverse units ($\rho=1$) along any sequence with $X=dD$ bounded, $R\asymp d$.
+\end{proposition}
+
+\begin{proof}
+For any $T>M$, every component of $\{|P|<T\}$ is bounded, simply connected, and maps properly onto $\{|w|<T\}$ with degree equal to its number of zeros and critical-copy count equal to that degree minus one. Summing over all components gives $n=d-(\text{number of components})$, so $\{|P|<T\}$ is connected and contains a path from $0$ to a farthest critical point $c_{\max}$ with $|c_{\max}|=R$. Rotate so that $c_{\max}=R>0$, project all $d$ zeros $\zeta_k$ of $P$ onto $\R$, and set $Q(x):=\prod_{k=1}^d(x-\RePart\zeta_k)$. For every $x\in[0,R]$ there is $z$ on the path with $\RePart z=x$, so $|Q(x)|\le\prod|z-\zeta_k|=(d/G^n)|P(z)|<(d/G^n)T$ (since the leading coefficient of $P$ has modulus $G^n/d$). By Chebyshev's minimal-deviation theorem on $[0,R]$, $\max_{[0,R]}|Q|\ge 2(R/4)^d$. Letting $T\downarrow M$ and using $M\le XR/d$ gives $X\ge (RG/4)^n/2$, so $RG\le K$.
+
+For the second inequality in~\eqref{eq:RG-scale}, put $x_j:=d\rho/|c_j|$ and $x_{\min}:=d\rho/R$. Any first singular endpoint $c_1$ has $\rho=|P(c_1)|\le D|c_1|\le DR$, so $x_{\min}\le X$. For the lower bound, \eqref{eq:Mh} at $h=1/2$ gives $d\sum_{c\in C_{1/2}}\rho^2/|c|^2>6/25$. Every $c\in C_{1/2}$ has $\rho/2<|P(c)|\le D|c|$, hence $x_c<2X$. Let $f$ be the fraction of all $n$ copies with $1/4<x_j<2X$. Using $d\sum\rho^2/|c|^2=d^{-1}\sum x_c^2$, we get $6/25<(n/d)(1/16+4X^2 f)$, forcing $f>1/(25X^2)$. If $x_{\min}<1/4$, these copies contribute at least $f\log(1/(4x_{\min}))$ to $n^{-1}\sum\log(x_j/x_{\min})=\log(RG)\le\log K$, giving $x_{\min}\ge 1/(4K^{25X^2})$; if $x_{\min}\ge 1/4$, this holds since $K\ge 1$.
+\end{proof}
+
+Inequality~\eqref{eq:cont-markov} below is a weaker form of a known Markov-type inequality. For every continuum $E\subset\C$ and every polynomial $Q$ of degree at most~$d$, Eremenko~\cite{Eremenko2007}, sharpening Pommerenke~\cite{Pommerenke1959}, proved $\operatorname{cap}(E)\max_E|Q'|\le 2^{1/d-1}d^2\max_E|Q|$; hence $\max_E|Q'|\le 2^{1/d+1}d^2\max_E|Q|/\diam E$ when $\diam E>0$. We include a short proof of the weaker form.
+
+\begin{proposition}[Radial Lagrange interpolation and square-root counting]\label{prop:radial-interp}
+Write $y_j:=|c_j|/R$. For every $s>0$,
+\begin{equation}\label{eq:radial-tail}
+\sum_{j=1}^n\log^+\frac{s}{y_j}\le\log\frac{X}{ds}+d\,\arcosh(1+4s)\le\log\frac{X}{ds}+d\sqrt{8s}.
+\end{equation}
+Consequently, for every continuum $E\subset\C$ with $\diam E>0$ and every polynomial $Q$ of degree at most~$d$,
+\begin{equation}\label{eq:cont-markov}
+\max_{x\in E}|Q'(x)|\le \frac{2\cosh(2)\,d^2}{\diam E}\max_{z\in E}|Q(z)|.
+\end{equation}
+Moreover, if $X=dD$ stays bounded, then:
+\begin{enumerate}
+\item[(a)] in first inverse units ($\rho=1$), there is $C=C(X)$ such that $\#\{j:|c_j|\le r\}\le C\sqrt{dr}$ for every $r>0$;
+\item[(b)] (scale-invariantly, with no unit normalization required) the empirical logarithms $\log(|c_j|/R)$ are uniformly integrable, and if the empirical measures $\sigma_d$ of $c_j/R$ converge weakly to $\sigma$, then $\sigma(\{|z|\le t\})\le 4\sqrt{t}/\log 2$ for all $t>0$ and $n^{-1}\sum\log(|c_j|/R)\to\int\log|z|\,d\sigma(z)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For $T>M$, pick a path in $\{|P|<T\}$ from $0$ to a farthest critical point of modulus $R$, and let $T_d$ denote the degree-$d$ Chebyshev polynomial ($T_d(x)=\cosh(d\arcosh x)$ for $x\ge 1$). Choose nodes $z_j$ on the path with $|z_j|=t_j:=R(1-\cos(j\pi/d))/2$ ($0\le j\le d$). By Lagrange interpolation and the reverse triangle inequality, for $|z|\le u$,
+\[
+|P(z)|\le T\sum_{j=0}^d\prod_{k\ne j}\frac{u+t_k}{|t_j-t_k|}=T\,T_d\Bigl(1+\frac{2u}{R}\Bigr),
+\]
+where the identity follows by evaluating the Lagrange basis of $T_d(1-2x/R)$ at $x=-u$ (its values at $t_j$ are $(-1)^j$). Letting $T\downarrow M$ and applying Cauchy's estimate on the disc of radius $sR$ centered at any $z$ with $|z|=sR$ gives $|P'(z)|\le M T_d(1+4s)/(sR)\le X T_d(1+4s)/(ds)$. Averaging $\log|P'|$ over $\{|z|=sR\}$ yields $\sum_{j=1}^n\log^+(s/y_j)$ by Jensen's formula and $P'(0)=1$. Since $T_d(x)\le\exp(d\arcosh x)$ and $\arcosh(1+4s)\le\sqrt{8s}$, this proves~\eqref{eq:radial-tail}.
+
+For~\eqref{eq:cont-markov}, given $x\in E$, pick $y\in E$ with $|y-x|\ge(\diam E)/2$, translate $x$ to $0$, and by connectedness of $E$ choose nodes $z_j\in E$ with $|z_j-x|=t_j$ (with $R_E:=|y-x|$ in place of $R$) and repeat the same radial Lagrange interpolation to get $|Q(z)|\le\|Q\|_E\,T_d(1+2|z-x|/|y-x|)$; Cauchy's estimate on $|z-x|=|y-x|/d^2$ gives $|Q'(x)|\le\|Q\|_E\,T_d(1+2/d^2)\,d^2/|y-x|\le 2\cosh(2)\,d^2\|Q\|_E/\diam E$ (using $\arcosh(1+2/d^2)\le 2/d$).
+
+For~(a), put $s=2r/R$ in~\eqref{eq:radial-tail}: for $r\ge 1$, every copy with $|c_j|\le r$ contributes at least $\log 2$, while $R\asymp d$ (Proposition~\ref{prop:lemniscate-scale}) bounds $\log(X/(ds))\le C$ and $d\sqrt{8s}\le C\sqrt{dr}$. By Koebe's quarter theorem applied to the normalized inverse $f:\D\to\C$, every critical point satisfies $|c_j|\ge 1/4$, so for $r<1/4$ the count is $0$, and for $1/4\le r<1$ it is bounded by the $r=1$ count $\le C\sqrt{d}\le 2C\sqrt{dr}$. For~(b), applying~\eqref{eq:radial-tail} at $s=2t$ gives $\limsup n^{-1}\#\{y_j\le t\}\le 4\sqrt{t}/\log 2$; hence $\sigma(\{|z|<t'\})\le\liminf\sigma_d(\{|z|<t'\})\le 4\sqrt{t'}/\log 2$ for every $t'>t$, and letting $t'\downarrow t$ yields $\sigma(\{|z|\le t\})\le 4\sqrt{t}/\log 2$. On $\{y_j\le t\}$, $n^{-1}\sum_{y_j\le t}(-\log y_j)=n^{-1}\sum\log^+(t/y_j)+\log(1/t)\,n^{-1}\#\{y_j\le t\}$, whose $\limsup$ is at most $\sqrt{8t}+(4/\log 2)\sqrt{t}\log(1/t)\to 0$ as $t\downarrow 0$, proving uniform integrability and convergence of the log potential at~$0$.
+\end{proof}
+
+\begin{proposition}[Filled lemniscate and exterior Green limit]\label{prop:filled-lemniscate}
+Normalize $P_d(0)=0$, $P_d'(0)=1$, and $\max_c|c|=1$. Suppose $d\to\infty$, $dD(P_d)\le Q$, and the empirical measure $\sigma_d$ of the $d-1$ critical copies converges weakly to $\sigma$. Put $V(z):=\int\log|z-u|\,d\sigma(u)$, $\ell:=V(0)$, and $H(z):=V(z)-\ell$. Then for every fixed $B>Q$ and $\tau_d:=B/d$, the functions $g_d:=d^{-1}\log^+(|P_d|/\tau_d)$ converge locally uniformly on $\C$ to $H^+$.
+\end{proposition}
+
+\begin{proof}
+Set $K_d:=\{|P_d|\le \tau_d\}$; by Proposition~\ref{prop:lemniscate-scale} each $K_d$ is connected and contains $0$ and a point of modulus $1$. Let $\ell_d:=\int\log|u|\,d\sigma_d(u)\to\ell$ (Proposition~\ref{prop:radial-interp}(b)). The leading coefficient of $P_d$ has modulus $e^{-(d-1)\ell_d}/d\ge 1/d$. Applying Chebyshev projection along a path between any two points of $K_d$ at distance $S$ gives $\tau_d\ge(2/d)(S/4)^d$, so $\diam K_d\le 4(B/2)^{1/d}$. For any $x\in K_d$, one of $0$ or the unit-modulus point lies at distance $\ge 1/2$ from $x$; radial Lagrange interpolation from $x$ yields $g_d(z)\le\sqrt{8\,\dist(z,K_d)}$ uniformly on $\C$.
+
+Pass to a Hausdorff-convergent subsequence $K_d\to K$. Off $K$, $g_d$ is positive harmonic and locally bounded, hence converges locally uniformly along a further subsequence to a continuous function $g$ on $\C$ that vanishes on $K$ and is harmonic off $K$ (so $g=0$ on every bounded complementary component of $K$). Since all zeros of $P_d$ lie in $K_d$, $g(z)=\log|z|-\ell+O(1/|z|)$ as $z\to\infty$, so $g$ is the Green function of the unbounded complementary component $\Omega_\infty$ of $K$. On compact subsets of $\Omega_\infty$, $2\partial g_d=P_d'/(dP_d)\to 2\partial g\ne 0$ (since all critical points lie in $K_d$, by Hurwitz and growth at $\infty$), whence $(d-1)^{-1}\log|P_d'|\to g$. Since $(d-1)^{-1}\log|P_d'(z)|=\int\log|z-u|\,d\sigma_d(u)-\ell_d$, weak convergence gives $g=H$ on $\Omega_\infty$. On the filled hull $\widehat{K}=\C\setminus\Omega_\infty$, averaging $\log|P_d'|$ over $|y-z|=s$ (via $\avg_{|y-z|=s}\log|y-u|=\log\max(s,|z-u|)$) and applying Cauchy's estimate on $B(y,s)$ (which gives $|P_d'(y)|\le(\tau_d/s)\exp(d\max_{|w-z|\le 2s}g_d(w))$) yields $\int\log\max(s,|z-u|)\,d\sigma(u)\le\ell+\max_{|w-z|\le 2s}g(w)$; letting $s\downarrow 0$ gives $H\le 0$ on $\widehat{K}$. Thus $g=H^+$ everywhere, independent of the subsequence, giving full-sequence convergence.
+\end{proof}
+
+\section{Coalescence of first targets and the logarithmic tract}\label{sec:tract}
+
+\subsection{Multiphase Dirichlet-energy monotonicity}
+
+From now on we write $F_d$ for the polynomial in first inverse units. We collect the planar monotonicity inequalities of Alt--Caffarelli--Friedman (ACF) type~\cite{ACF1984} that we use, in one lemma. Part~(b) is the planar case of the many-phase monotonicity formula of Conti, Terracini, and Verzini~\cite{CTV2005}, stated here on a range of radii on which every phase already has positive energy (the phases need not meet the center); we include the short proof. For a nonnegative, continuous, locally Lipschitz subharmonic function $w$ on a disc $B_r=B(z_0,r)$, write $I_w(r):=\int_{B_r}|\nabla w|^2\,dA$.
+
+\begin{lemma}[Planar multiphase monotonicity]\label{lem:multiphase}
+Let $w_1,\dots,w_k\ge 0$ ($k\ge 2$) be continuous, locally Lipschitz, subharmonic functions on $B(z_0,R)$ with pairwise disjoint positive sets ($w_i w_j=0$ for $i\ne j$).
+\begin{enumerate}
+\item[(a)] \emph{Flux and cutoff bounds.} For a.e.\ $r\in(0,R)$, $I_{w_i}(r)\le\int_{\partial B_r}w_i\,\partial_r w_i\,ds=\frac{r}{2}m_i'(r)$ where $m_i(r):=\int_0^{2\pi}w_i(z_0+re^{i\vartheta})^2\,d\vartheta$. For $r\le R/2$, $I_{w_i}(r)\le C\avg_{B_{2r}}w_i^2$ with an absolute constant $C$. Moreover, if $w_1(y)\ge a>0$ for some $y\in B_{r/4}$ and $w_2$ is positive somewhere in $B_{r/4}$, then $I_{w_1}(r)\ge c\,a^2$ with an absolute constant $c>0$.
+\item[(b)] \emph{Multiphase growth.} If $[r_1,r_2]\subset(0,R)$ and $I_{w_i}(r_1)>0$ for every $i$, and $\theta_i(r)$ denotes the angular length of $\{w_i>0\}$ on $\partial B_r$, then $r I_{w_i}'(r)/I_{w_i}(r)\ge 2\pi/\theta_i(r)$ for a.e.\ $r$, and consequently
+\[
+\frac{d}{dr}\log\prod_{i=1}^k I_{w_i}(r)\ge\frac{k^2}{r}\qquad\text{for a.e.\ }r\in[r_1,r_2],
+\qquad
+\prod_{i=1}^k\frac{I_{w_i}(r_2)}{I_{w_i}(r_1)}\ge\Bigl(\frac{r_2}{r_1}\Bigr)^{k^2}.
+\]
+\item[(c)] \emph{ACF mean-square bound ($k=2$).} If $k=2$ and near $z_0$ we have $w_i=(h_i)_+$ where $h_1,h_2$ are harmonic with $h_i(z_0)=0$ and nonzero gradients at $z_0$ in opposite directions, with $\{w_1>0\}$ and $\{w_2>0\}$ on opposite sides of a smooth curve through $z_0$, then $I_{w_1}(r)I_{w_2}(r)/r^4$ is nondecreasing on $(0,R)$ with limit $(\pi/2)^2|\nabla h_1(z_0)|^2|\nabla h_2(z_0)|^2$ as $r\downarrow 0$, and for every $r\in(0,R)$ (and at $r=R$ if $w_1,w_2$ extend continuously to $\overline{B(z_0,R)}$),
+\[
+\int_0^{2\pi}\bigl(w_1^2+w_2^2\bigr)(z_0+re^{i\vartheta})\,d\vartheta\ge \pi r^2|\nabla h_1(z_0)|\,|\nabla h_2(z_0)|.
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Since $w\ge 0$ is subharmonic and locally Lipschitz, $\Delta(w^2)\ge 2|\nabla w|^2$ distributionally, giving $I_w(r)\le\int_{\partial B_r}w\partial_r w\,ds=\frac{r}{2}m'(r)$ by Green's formula and $I_w(r)\le C\avg_{B_{2r}}w^2$ by testing against a smooth radial cutoff supported in $B_{2r}$. If $w_1(y)\ge a$ and $w_2$ is positive at some point in $B_{r/4}$, the submean property for $w_1^2$ gives $\avg_{B_{r/2}}w_1^2\ge c_1 a^2$, so every circle mean of $w_1^2$ on $[r/2,r]$ is $\ge c_1 a^2$; by the maximum principle $w_2$ attains a positive value on every circle $\partial B_s$ ($s\in[r/2,r]$), so $w_1$ vanishes at some point on $\partial B_s$, and the angular Poincar\'e inequality $\int_{\partial B_s}w_1^2\le 4s^2\int_{\partial B_s}|\nabla_{\mathrm{tan}}w_1|^2$ integrated over $[r/2,r]$ gives $I_{w_1}(r)\ge c a^2$.
+
+(b) Since $k\ge 2$ and $I_{w_j}(r_1)>0$ for $j\ne i$, the maximum principle forces $w_j>0$ somewhere on $\partial B_r$, so $w_i$ vanishes at some point of $\partial B_r$ and every component of $\{w_i>0\}\cap\partial B_r$ is a proper open arc with zero endpoints. On each such arc of angular length $\alpha\le\theta_i(r)$, Wirtinger's inequality gives $\int w_i^2\le(\alpha r/\pi)^2\int|\nabla_{\mathrm{tan}}w_i|^2$. By Cauchy--Schwarz and $2ab\le a^2+b^2$,
+\[
+I_{w_i}(r)\le\int_{\partial B_r}w_i|\partial_r w_i|\le\frac{\theta_i(r)r}{2\pi}\int_{\partial B_r}\bigl(|\partial_r w_i|^2+|\nabla_{\mathrm{tan}}w_i|^2\bigr)=\frac{\theta_i(r)r}{2\pi}I_{w_i}'(r).
+\]
+Since $\sum_{i=1}^k\theta_i(r)\le 2\pi$, Cauchy--Schwarz gives $\sum_{i=1}^k 2\pi/\theta_i(r)\ge k^2$, yielding~(b).
+
+(c) Near $z_0$, $w_i(z_0+re^{i\vartheta})=r|\nabla h_i(z_0)|(\cos(\vartheta-\vartheta_i))_++O(r^2)$, so $I_{w_i}(r)=(\pi/2)|\nabla h_i(z_0)|^2 r^2+O(r^3)$. By~(b) with $k=2$, $I_{w_1}(r)I_{w_2}(r)/r^4$ increases from $(\pi/2)^2|\nabla h_1(z_0)|^2|\nabla h_2(z_0)|^2$. Thus $(r/2)(m_1+m_2)'(r)\ge I_{w_1}(r)+I_{w_2}(r)\ge 2\sqrt{I_{w_1}(r)I_{w_2}(r)}\ge \pi r^2|\nabla h_1(z_0)||\nabla h_2(z_0)|$. Dividing by $r/2$ and integrating over $[0,r]$ gives~(c).
+\end{proof}
+
+\subsection{Nontangential escape and three-phase target coalescence}
+
+Work now in first inverse units ($\rho_d=1$, $F_d(0)=0$, $F_d'(0)=1$) with $dD(F_d)\le J<\infty$. Let $f_d:\D\to\C$ be the normalized univalent inverse branch ($f_d(0)=0$, $f_d'(0)=1$). Passing to a subsequence (by compactness of normalized univalent functions and Proposition~\ref{prop:lemniscate-scale}), we have $f_d\to f$ locally uniformly on $\D$, and the joint empirical law of $(u,v)=(c/d,F_d(c))$ converges weakly to a compactly supported probability measure $\mu$. Let $S\subset\T$ be the compact set of boundary points across which $f$ admits no local conformal continuation.
+
+\begin{proposition}[Nontangential escape at boundary singularities]\label{prop:escape}
+For every $A\in S$, $f(z)\to\infty$ as $z\to A$ in every fixed Stolz cone. In particular, $S$ is nonempty (every Hausdorff limit point of first singular targets of $f_d$ lies in $S$).
+\end{proposition}
+
+\begin{proof}
+Fix $A\in S$ and $t\in(0,1)$; set $w:=tA$, $\tau:=1-t$, and $b_d:=f_d(w)$. The Taylor radius $r_d$ of the inverse of $F_d$ at $w$ through $b_d$ satisfies $r_d\ge\tau$; we claim $r_d\to\tau$. Otherwise along a subsequence the inverse continues univalently to $B(w,\tau+\varepsilon)$, and schlicht compactness produces a conformal continuation of $f$ across $A$, contradicting $A\in S$. Let $v_d$ be any first singular target of this recentered inverse ($|v_d-w|=r_d$). Since $f_d$ is analytic on $\D$, $v_d\notin\D$, so $r_d\to\tau$ forces $v_d\to A$.
+
+Apply Proposition~\ref{prop:local-mass} ($\delta=1/4$) at the shifted mark $b_d$ (with derivative $1/f_d'(w)$):
+\[
+\frac{1}{25d}<\sum_{|F_d(c)-v_d|<r_d/4}\frac{|F_d(c)-w|^2\,|f_d'(w)|^2}{|c-b_d|^2}.
+\]
+On this target disc $|F_d(c)|\ge 1-\tau/4-o(1)$, so $|c|/d\ge (1-\tau/4)/(2J)$ stays bounded away from $0$, while $b_d/d\to 0$ and $f_d'(w)\to f'(tA)$. Passing to the weak limit $\mu$ gives
+\[
+\frac{1}{25}\le |f'(tA)|^2\int_{|v-A|\le\tau/4}|v-tA|^2|u|^{-2}\,d\mu(u,v)\le |f'(tA)|^2\cdot\Bigl(\frac{5\tau}{4}\Bigr)^2\cdot\Bigl(\frac{J}{1-\tau/4}\Bigr)^2.
+\]
+Hence $\tau|f'(tA)|\ge 3/(25J)$ for all $t\in(0,1)$. In any fixed Stolz cone ending at $A$, Koebe's distortion theorem compares $(1-|z|^2)|f'(z)|$ from below to a positive multiple of $(1-t^2)|f'(tA)|$, and Koebe's quarter theorem then keeps $f(z)$ at a uniformly positive distance from $\partial f(\D)$. Thus no subsequence of $f(z)$ can converge to a finite point (which would lie in $f(\D)$, contradicting $|z|\to 1$), so $f(z)\to\infty$. Conversely, every limit of first singular targets of $f_d$ satisfies the same estimate along $[0,A)$, hence lies in $S$.
+\end{proof}
+
+\begin{proposition}[Three-phase coalescence of first targets]\label{prop:coalescence}
+Keep first inverse units with $dD(F_d)\le J$. Suppose $b_1,b_2$ are two, not necessarily distinct, regular points with $|b_i|$ and $|w_i|$ (where $w_i:=F_d(b_i)$) bounded and $|F_d'(b_i)|,t_i$ bounded above and away from $0$, such that the local inverse branch $\varphi_i$ of $F_d$ sending $w_i$ to $b_i$ is univalent on $B(w_i,t_i)$. Let $v_i\in\partial B(w_i,t_i)$ satisfy $|v_i|\ge a>0$ and $|v_1-v_2|\ge\delta>0$, with radial lift endpoints $z_i:=\lim_{t\uparrow 1}\varphi_i(w_i+t(v_i-w_i))$. Then for all sufficiently large $d$,
+\begin{equation}\label{eq:short-endpoint}
+\min(|z_1|,|z_2|)\le C\sqrt{d}\,(\log d)^5,
+\end{equation}
+where $C$ depends only on $J,a,\delta$ and the uniform bounds on $b_i,w_i,F_d'(b_i),t_i$. Consequently, if both $v_i$ are first singular targets of the germs $\varphi_i$ at $w_i$, they must coalesce ($|v_1-v_2|\to 0$); in particular $|S|=1$.
+\end{proposition}
+
+\begin{proof}
+Set $Q:=F_d'$ and $R:=\min(ad/[100(J+1)],|z_1|/8,|z_2|/8)$; we show $R\le C\sqrt{d}(\log d)^5$ (we may assume $R\to\infty$). On $B_{2R}$ (writing $B_r:=B(0,r)$) every critical point satisfies $|F_d(c)|\le a/50$, and $|z_1|,|z_2|\ge 8R$.
+
+We construct three disjoint subharmonic phases on $B_{2R}$. Write $\xi_i:=(F_d-w_i)/t_i$ and $e_i:=(v_i-w_i)/t_i\in\T$. Fix a large threshold $T>0$ (chosen below). On the $i$-th inverse sheet $\varphi_i(B(w_i,t_i))$, set $H_i:=[\RePart((e_i+\xi_i)/(e_i-\xi_i))-T]_+$ and extend by $0$ elsewhere; by properness of the polynomial $F_d$ and Carath\'eodory's theorem (the boundary of the algebraic domain $\varphi_i(B(w_i,t_i))$ is locally connected), $\varphi_i$ extends continuously to $\overline{B(w_i,t_i)}$ with unique boundary point $z_i$ over $v_i$, and since $z_i$ lies outside $B_{2R}$, $H_i$ is continuous, locally Lipschitz, and subharmonic on $B_{2R}$. Put
+\[
+\Phi:=\log^+\bigl|(2/a^4)\,Q(F_d-v_1)^2(F_d-v_2)^2\bigr|.
+\]
+Then $\Phi(0)\ge\log 2$. On the $i$-th sheet, Koebe distortion gives $|Q|\le 8|Q(b_i)|/(1-|\xi_i|)$, while $H_i>0$ gives (via $\RePart\frac{e_i+\xi_i}{e_i-\xi_i}=\frac{1-|\xi_i|^2}{|e_i-\xi_i|^2}>T$) $|F_d-v_i|\le 2t_i/T$ and $|F_d-v_i|^2\le 2t_i^2(1-|\xi_i|)/T$; fixing $T$ sufficiently large makes $H_1,H_2,\Phi$ have pairwise disjoint positive sets with $\{H_i>0\}\subset\{|F_d-v_i|<\delta/8\}$. Testing at $\xi_i=te_i$ gives a fixed $r_0$ such that $H_1,H_2,\Phi$ are each bounded below by a fixed positive constant inside $B_{r_0/4}$.
+
+When $H_i$ grows too large we switch to a localized derivative-decay phase $N_i$ supported near $F_d=v_i$ and vanishing on $\{|Q|\ge h\}$ (the letters $X$, $Z$, $u$, $h$, and $M$ are local to this proof). Given a radius $S_0$ and parameters $h,M>0$ with $hS_0\le M$, put $X:=F_d-zQ$ (so $X'=-zQ'$), $Z:=Q/h$, $u:=-\log|Z|$, and define on $\{|Z|<1\}\cap B_{S_0}$
+\[
+N_i(z;h,M):=\Bigl[u-\frac{u+1-|Z|}{32}\sum_{\tau\in\{\pm 1,\pm i\}}\exp\Bigl(\frac{\RePart(\tau(X-v_i))}{5M}\Bigr)\Bigr]_+,
+\]
+extended by $0$ on $\{|Z|\ge 1\}$. Putting $\psi_0(r):=-\log r+1-r$ and $f_\tau:=\RePart(\tau(X-v_i))/M$, we have $|\nabla f_\tau|=|zQ'|/M\le |Z'|$, $\Delta\psi_0(|Z|)=-|Z'|^2/|Z|$, and $|Z|\psi_0(|Z|)\le 1$, so off $\{Q=0\}$
+\[
+\Delta\bigl(e^{f_\tau/5}\psi_0(|Z|)\bigr)\le \frac{e^{f_\tau/5}|Z'|^2}{|Z|}\Bigl(-1+\frac{2(1+|Z|)}{5}+\frac{|Z|\psi_0(|Z|)}{25}\Bigr)\le 0.
+\]
+Thus $N_i$ is subharmonic off $\{Q=0\}$, and hence across $\{Q=0\}$ whenever $N_i$ vanishes in a neighborhood of the zeros of $Q$. Where $N_i>0$, we have $|X-v_i|\le 5\sqrt{2}M\log 32$ and hence $|F_d-v_i|<26M$; for $M\le m:=\min(a,\delta,1)/1000$ this excludes all critical points in $B_{2R}$ (where $|F_d(c)|\le a/50$). Thus $N_i$ is continuous, locally Lipschitz, and subharmonic on $B_{S_0}$, obeys $0\le N_i\le\log^+(h/|Q|)$, and satisfies $N_i\ge(\log 2)/2$ whenever $0<|Q|\le h/2$ and $|X-v_i|\le M$. Set $m_0:=m/100$, $h_1:=m/(2R)$, and $N_i^{\mathrm{fin}}:=N_i(\cdot;h_1,m)$ on $B_{2R}$; note $\Phi=0$ on $\{N_i^{\mathrm{fin}}>0\}$ for large $R$.
+
+By Proposition~\ref{prop:radial-interp}(a), $\#\{|c|\le s\}\le C\sqrt{ds}$ for all $s>0$, so $\sum\log(1+2R/|c|)\le C\sqrt{dR}$. Thus $\log^+|Q|$ and $\log^+|F_d|$ are $O(\sqrt{dR})$ on $B_{2R}$, and the normalized area $L^2$-norm $(\avg_{B_R}(\log^-|Q|)^2)^{1/2}$ is also $O(\sqrt{dR})$ (at most $C\sqrt{dR}$ copies in $B_{2R}$ each have bounded rescaled $L^2$-norm, while distant copies contribute $\le 2R/|c|$, summing to $O(\sqrt{dR})$ by partial summation from Proposition~\ref{prop:radial-interp}(a)). By Lemma~\ref{lem:multiphase}(a), $I_\Phi(R/16)$ and $I_{N_i^{\mathrm{fin}}}(R/16)$ are at most $CdR$.
+
+Set $L:=\log d$. For each $i\in\{1,2\}$, follow $H_i$ up to $R/4$ until the first radius $\rho\ge r_0$ where $\max_{\overline{B}_\rho}H_i\ge L^6$. If no hit occurs, keep $H_i$ on $[r_0,R/16]$ (energy $\le CL^{12}$). If a hit occurs, at some $z^*\in\overline{B}_\rho$ we have $|F_d(z^*)-v_i|\le 2t_i/L^6$. Follow the straight target segment from $F_d(z^*)$ to $v_i$ on the $i$-th branch until reaching radius $2\rho$ (possible since $|z_i|\ge 8R$); the source arc has length $\ge\rho$ and target length $\le 2t_i/L^6$, giving $y\in\overline{B}_{2\rho}$ with $0<|Q(y)|\le C/(\rho L^6)$ and $|F_d(y)-v_i|\le C/L^6$.
+\begin{itemize}
+\item If $\rho\ge R/L^4$, then $|Q(y)|\le h_1/2$ and $|X(y)-v_i|<m$, so $N_i^{\mathrm{fin}}(y)\ge(\log 2)/2$; discard $[\rho/2,8\rho]$ (stopping at $\rho/2$ if $8\rho>R/16$) and switch from $H_i$ to $N_i^{\mathrm{fin}}$ (using continuity of $N_i^{\mathrm{fin}}$ at $y\in\overline{B}_{2\rho}$ to apply Lemma~\ref{lem:multiphase}(a) on $B_{8\rho}$).
+\item If $\rho<R/L^4$, introduce the intermediate phase $N_i^{\mathrm{int}}:=N_i(\cdot;m_0/S_1,m_0)$ on $B_{S_1}$ with $S_1:=\rho L^4$ (note $\Phi=0$ on $\{N_i^{\mathrm{int}}>0\}$ for large $d$). Then $N_i^{\mathrm{int}}(y)\ge(\log 2)/2$, so $I_{N_i^{\mathrm{int}}}(8\rho)\ge c$ by Lemma~\ref{lem:multiphase}(a) (using $\Phi$). On $[8\rho,S_1/8]$, $rI'/I\ge 1$ (since $\Phi>0$ somewhere on each circle by the maximum principle, forcing the disjoint phase $N_i^{\mathrm{int}}$ to vanish there), so $I_{N_i^{\mathrm{int}}}(S_1/8)\ge cS_1/\rho=cL^4$, forcing $\max_{\overline{B}_{S_1/4}}N_i^{\mathrm{int}}\ge c'L^2>2\log d$. At the first radius $\sigma\in[8\rho,S_1/4]$ where $N_i^{\mathrm{int}}$ hits $2\log d$, we have $|Q|\le (m_0/S_1)d^{-2}\le h_1/2$ (since $R=O(d)$ and $S_1 d^2\gg d$) and $|X-v_i|<m$, triggering $N_i^{\mathrm{fin}}\ge(\log 2)/2$. We discard $[\rho/2,8\rho]$ and $[\sigma/2,8\sigma]$ (stopping at $\sigma/2$ if $8\sigma>R/16$; if $\sigma\le 16\rho$, the discarded intervals overlap and we switch directly from $H_i$ to $N_i^{\mathrm{fin}}$), and switch successively from $H_i$ (energy $\le CL^{12}$) to $N_i^{\mathrm{int}}$ (energy $\le CL^2$) to $N_i^{\mathrm{fin}}$ on the remaining subintervals.
+\end{itemize}
+The discarded intervals have total logarithmic length $O(1)$. On the remaining subset of $[r_0,R/16]$, three disjoint active phases have energies starting at $\ge c>0$. By Lemma~\ref{lem:multiphase}(b) ($k=3$) and telescoping each function's monotone energy,
+\[
+9\log R-O(1)\le 3\log(dR)+2(12\log L+2\log L)+O(1),
+\]
+giving $6\log R\le 3\log d+28\log\log d+O(1)$, i.e., $R\le C\sqrt{d}(\log d)^{14/3}$. This proves~\eqref{eq:short-endpoint}.
+
+If both $v_i$ are first singular targets, both endpoints are critical with $|z_i|\ge ad/J$, impossible for large $d$. For $A_1,A_2\in S$, recentering at $w_i=A_i/2$ as in Proposition~\ref{prop:escape} gives $t_i\to 1/2$ and $v_i\to A_i$, forcing $A_1=A_2$. Thus $|S|=1$.
+\end{proof}
+
+\subsection{The twice-punctured covering and logarithmic tract}
+
+Let $\Omega$ be the connected component containing $0$ of the open set where $F_d$ converges locally uniformly along our subsequence to a finite holomorphic function $F$.
+
+\begin{proposition}[Covering property and logarithmic tract]\label{prop:tract}
+Let $A$ be the unique point of $S$ from Proposition~\ref{prop:coalescence}. Then $\Omega$ is simply connected and unbounded, $F(0)=0$, $F'(0)=1$, and
+\[
+F:\Omega\setminus F^{-1}(\{0,A\})\longrightarrow \C\setminus\{0,A\}
+\]
+is a surjective unbranched covering. Moreover, the component of $\{0<|F-A|<1\}$ in $\Omega$ containing the marked radial lift $f(tA)$ ($0<t<1$) is parametrized injectively by $\HH$ via a holomorphic map $\Psi:\HH\to\Omega$ satisfying
+\[
+F(\Psi(s))=A(1-e^{-s}),\qquad \Psi(x)=f\bigl((1-e^{-x})A\bigr)\quad(x>0),
+\]
+and $\Psi$ extends holomorphically across $s=0$ with $\Psi(0)=0$ and $|\Psi'(0)|=1$.
+\end{proposition}
+
+\begin{proof}
+By Rouch\'e's theorem on compact discs inside $f(\D)$, $f(\D)\subset\Omega$ with $F\circ f=\mathrm{id}$, so $F(0)=0$, $F'(0)=1$, and $\Omega$ is unbounded (Proposition~\ref{prop:escape}). By the maximum principle on pairwise differences $F_d-F_{d'}$, $\Omega$ is simply connected. Every critical point of $F$ in $\Omega$ is a limit of critical points of $F_d$ (by Hurwitz), hence has value $0$ since $|F_d(c)|\le J|c|/d\to 0$.
+
+Take any $y\in\Omega$ with $W:=F(y)\in\C\setminus\{0,A\}$. Then $F'(y)\ne 0$, so local inverses $h_d$ of $F_d$ near $W$ through $y_d\to y$ (paired with the mark $f_d(A/2)$ targeting~$A$) satisfy the hypotheses of Proposition~\ref{prop:coalescence}, with first inverse radii bounded away from~$0$ by Rouch\'e's theorem and bounded above by $|W|+O(1)$ because Proposition~\ref{prop:lemniscate-scale} bounds all critical values $|F_d(c)|\le DR=O(1)$. Hence every limit of their first singular targets must be $0$ or $A$, so the first inverse radii of $h_d$ have $\liminf\ge\dist(W,\{0,A\})$. By schlicht compactness and Rouch\'e's theorem, the inverse germ of $F$ at $y$ continues univalently over $B(W,\dist(W,\{0,A\}))$ with image inside $\Omega$. Lifting arbitrary paths in $\C\setminus\{0,A\}$ from $f(\D)\setminus\{0\}$ gives surjectivity, and discs of radius $\dist(W,\{0,A\})/4$ are evenly covered, proving the covering property.
+
+Restricting this covering to $B(A,1)\setminus\{A\}$, the marked component $T$ over $0<|F-A|<1$ is either a finite cyclic cover $F(T_0(\xi))=A(1-\xi^m)$ ($\xi\in\D\setminus\{0\}$) or the universal cover $F(\Psi(s))=A(1-e^{-s})$ ($s\in\HH$). In the finite-degree case, injectivity of $T_0$ excludes an essential singularity at $\xi=0$ (Casorati--Weierstrass), nontangential escape $f(tA)\to\infty$ excludes a removable singularity, and a pole would place a neighborhood of $\infty$ inside simply connected $\Omega$, forcing $\Omega=\C$ and boundedness of $F$ near $\infty$, contradicting $F'(0)=1$. Hence $T$ is the universal cover, yielding $\Psi$ with $\Psi(x)=f((1-e^{-x})A)$ for $x>0$; since $f$ is conformal near $0$ with $f(0)=0$, $f'(0)=1$, $\Psi$ extends holomorphically across $s=0$ with $\Psi(0)=0$ and $|\Psi'(0)|=1$.
+\end{proof}
+
+\section{Sharp asymptotic constant and rigidity}\label{sec:asymp}
+
+\begin{proof}[Proof of Theorem~\ref{thm:asymp}, part 1: $\lim_{d\to\infty} d\,D_{\min}(d)=1$]
+Shifted powers $P(z)=((1+z)^d-1)/d$ give $d\,D_{\min}(d)\le 1$. Conversely, take any subsequence with $d\,D(F_d)\to q<\infty$ in first inverse units (with first singular targets $A_d\to A$), and extract $f_d\to f$, $\mu$, $\Omega$, $F$, $A$, and $\Psi$ as in Propositions~\ref{prop:escape}--\ref{prop:tract}. We prove
+\begin{equation}\label{eq:sharp-asymp}
+1\le\int_{v=A}|u|^{-2}\,d\mu(u,v)\le q^2\,\mu(\{v=A\}),
+\end{equation}
+which immediately yields $q\ge 1$.
+
+Fix $\delta\in(0,1/2)$ and put $S:=\log(1/\delta)$. Choose regular levels $r_d\uparrow 1$ of $|F_d-A_d|$, put $b_d:=f_d((1-r_d)A_d)\to 0$, and let $U_d$ be the adjacent component of $\{|F_d-A_d|<r_d\}$. Let $V_d\subset U_d$ be the component of $\{|F_d-A_d|<\delta\}$ containing $y_0:=\Psi(S+1)$ (for large $d$, $y_0\in V_d\subset U_d$ by local convergence along the radial lift). Every critical copy $c\in K_d:=\{c\in V_d:F_d'(c)=0\}$ has $|F_d(c)|\ge 1-\delta$, hence $|c|\ge (1-\delta)/D$. Set
+\[
+u_d(z):=\sum_{c\in K_d} G_{U_d}(z,c).
+\]
+
+First, we claim that the Carath\'eodory kernel of $V_d$ at $y_0$ is $T_S:=\Psi(\{\RePart s>S\})$ along every further subsequence. Every compact subset of $T_S$ connected to $y_0$ eventually lies in $V_d$ by convergence on $\Omega$. Conversely, let $U$ be a kernel domain containing $y_0$ for some further subsequence. There $|F_d|\le 1+\delta$, so by normality a still further subsequence converges on $U$ to a holomorphic function $\widetilde{F}$, and $\widetilde{F}=F$ near $y_0$. Let $\widetilde{\Omega}$ be the domain defined as $\Omega$ for that subsequence. Then $\widetilde{\Omega}\supset\Omega\cup U$, and its limit function extends both $F$ and $\widetilde{F}$. Proposition~\ref{prop:tract} applies to it with the same map $\Psi$, since the two parametrizations agree on the real ray and hence everywhere. As $U\setminus\widetilde{F}^{-1}(A)$ is connected, contains $y_0$, and maps into $B(A,\delta)\setminus\{A\}$, it lies in $T_S$. Moreover, $\widetilde{F}$ does not take the value $A$ in $U$: every critical point of the limit function in $\widetilde{\Omega}$ has value $0$ (proof of Proposition~\ref{prop:tract}), so any preimage $z_*\in U$ of $A$ would be simple, and a punctured disc $B(z_*,\varepsilon)\setminus\{z_*\}$ would form a one-sheeted cover of $B(A,\eta)\setminus\{A\}$ inside the connected infinite-sheeted universal cover $T_S$, a contradiction. Hence $U\subset T_S$. Since $V_d$ is simply connected, omits $0$, and contains a fixed disc about $y_0$, Carath\'eodory's kernel theorem~\cite[Theorem~1.8]{Pommerenke1992} gives convergence of the conformal radii of $V_d$ to those of $T_S$.
+
+On $V_d$, $(F_d-A_d)/\delta$ in disc coordinates is a finite Blaschke product with critical copies $K_d$; let $\beta_d$ denote the hyperbolic derivative of $(F_d-A_d)/\delta:V_d\to\D$. By Lemma~\ref{lem:blaschke}, $\beta_d\ge 2|C|/(1+|C|^2)\ge |C|$ (trivially also if $K_d=\emptyset$, where $\beta_d\equiv 1$), and $G_{U_d}\ge G_{V_d}$ gives $u_d\ge-\log\beta_d$. For any $Y_d\to\Psi(x)$ ($x>S$ real), kernel convergence gives $\beta_d(Y_d)\to (x-S)/\sinh(x-S)$ (the hyperbolic derivative of $s\mapsto e^{-(s-S)}$ from $\{\RePart s>S\}$ to $\D$), so
+\begin{equation}\label{eq:ud-lower}
+\liminf_{d\to\infty} u_d(Y_d)\ge\log\frac{\sinh(x-S)}{x-S}.
+\end{equation}
+
+Next, fix $x>S$ and $L>x$. Because $\Psi$ extends holomorphically across $s=0$ and maps $\{|s-L|\le L\}\setminus\{0\}$ into $\Omega$ where $F'\ne 0$, Rouch\'e's theorem transfers $\Psi$ to holomorphic maps $\Psi_d$ on a neighborhood of $\{|s-L|\le L\}$ satisfying $F_d(\Psi_d(s))=A_d(1-r_d e^{-s})$ and $\Psi_d\to\Psi$, with $\Psi_d(0)=b_d$ and $|\Psi_d'(0)|=r_d/|F_d'(b_d)|\to 1$. For large $d$, $\Psi_d(\{|s-L|<L\})\subset U_d\setminus K_d$ (it is bounded while $K_d$ is at distance $\asymp d$) and $\Psi_d(x)\in V_d$. Thus $h_d(s):=u_d(\Psi_d(s))$ is positive harmonic on $\{|s-L|<L\}$ and vanishes at $0$. Mapping $\{|s-L|<L\}$ onto $\HH$ via $s\mapsto s/(1-s/(2L))$ and applying Harnack's inequality between $\varepsilon\downarrow 0$ and $x$ yields
+\[
+h_d'(0)\ge\Bigl(1-\frac{x}{2L}\Bigr)\frac{h_d(x)}{x}.
+\]
+Because $|F_d(\Psi_d(s))-A_d|=r_d e^{-\RePart s}$, the real ray $s>0$ is normal to $\partial U_d$ at $b_d$, so $h_d'(0)=|\Psi_d'(0)|\sum_{c\in K_d}P_i(b_d,c)$. By exterior comparison on $F_d-A_d$, $P_o(b_d,\infty)\ge|F_d'(b_d)|/(dr_d)$. Lemma~\ref{lem:grunsky} gives $P_i(b_d,c)\le (dr_d/|F_d'(b_d)|)|c-b_d|^{-2}$, whence
+\begin{equation}\label{eq:hd-upper}
+\Bigl(1-\frac{x}{2L}\Bigr)\frac{h_d(x)}{x}\le h_d'(0)\le d\Bigl(\frac{r_d}{|F_d'(b_d)|}\Bigr)^2\sum_{c\in K_d}\frac{1}{|c-b_d|^2}.
+\end{equation}
+Taking $d\to\infty$ with~\eqref{eq:ud-lower}, then $L\to\infty$, then $x\to\infty$ at fixed $\delta$, we obtain
+\begin{equation}\label{eq:partial-in-ge1}
+\liminf_{d\to\infty}\partial_{\mathrm{in}}u_d(b_d)\ge 1
+\qquad\text{and}\qquad
+\int_{|v-A|\le\delta}|u|^{-2}\,d\mu(u,v)\ge 1.
+\end{equation}
+Letting $\delta\downarrow 0$ gives the first inequality in~\eqref{eq:sharp-asymp}; the second follows from $|v|\le q|u|$ on the support of $\mu$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:asymp}, part 2: angular rigidity and exponential limit]
+Assume now that $q=1$, i.e., $d\,D(F_d)\to 1$. By~\eqref{eq:sharp-asymp} and $|v|\le |u|$ on the support of $\mu$, we have $v=A$ and $|u|=1$ $\mu$-a.e. Let $\sigma$ be the source marginal of $\mu$ (supported on $\T$). Fix $\delta\in(0,1/2)$ and retain $r_d,b_d,U_d,u_d$ from above.
+
+\emph{Step 1: Angular rigidity ($\sigma=\delta_{u_0}$).} Define macroscopic phases on $\C$:
+\[
+p_d(z):=d^{-1}\log^+\frac{|F_d(dz)-A_d|}{r_d},\qquad n_d(z):=d^{-1}u_d(dz)\;\text{ on }U_d/d\text{ (zero outside)}.
+\]
+Near $b_d/d$ (away from $K_d/d$, whose points have modulus $\ge (1-\delta)/2$), $p_d,n_d$ satisfy Lemma~\ref{lem:multiphase}(c) with slopes $a_d:=|F_d'(b_d)|/r_d\to 1$ and $k_d:=\partial_{\mathrm{in}}u_d(b_d)$ ($\liminf k_d\ge 1$ by~\eqref{eq:partial-in-ge1}). Integrating Lemma~\ref{lem:multiphase}(c) over $B(b_d/d,t)$ (fixed small $t>0$) gives
+\begin{equation}\label{eq:macro-acf}
+\avg_{B(b_d/d,t)}\bigl(p_d^2+n_d^2\bigr)\ge \frac{a_d k_d t^2}{4}.
+\end{equation}
+Because $\overline{U_d}$ is a continuum containing $b_d$ and a pole of $u_d$ at distance $\asymp d$, with $|F_d-A_d|\le 1$, the continuum Markov bound~\eqref{eq:cont-markov} gives $\sup_{U_d}|F_d'|\le Cd$. Thus $\log(Cd)-\log|F_d'|$ is nonnegative superharmonic on $U_d$ with at least the logarithmic poles of $u_d$, so $0\le n_d(z)\le[d^{-1}\log(Cd)-d^{-1}\log|F_d'(dz)|]^+$. By Proposition~\ref{prop:radial-interp}(b) (uniform integrability of $\log|c/R|$), $d^{-1}\log|F_d'(dz)|\to H(z):=\int\log|z-u|\,d\sigma(u)-\int\log|u|\,d\sigma(u)$ in local area $L^2$, so the majorant of $n_d$ converges in $L^2$ to $H^-$. Let $R_d:=\max_c|c|\asymp d$ (Proposition~\ref{prop:lemniscate-scale}). Since $|A_d|=1$, shifting $F_d(dz)$ by $-A_d$ and replacing $r_d$ by a fixed $B_0>2\sup(R_d/d)$ changes $d^{-1}\log^+$ by $O(1/d)$, and rescaling from $R_d$ to $d$ cancels identically in $H$; thus Proposition~\ref{prop:filled-lemniscate} gives $p_d\to H^+$ locally uniformly.
+
+Passing to the $\limsup$ in~\eqref{eq:macro-acf} yields $\avg_{B(0,t)}H^2\ge t^2/4$. Since $\sigma$ is supported on $\T$, $H$ is harmonic near $0$ with $H(0)=0$ and $|\nabla H(0)|=|\int u^{-1}\,d\sigma(u)|$, so $\avg_{B(0,t)}H^2=|\nabla H(0)|^2 t^2/4+O(t^3)$. Letting $t\downarrow 0$ forces $|\int_\T u^{-1}\,d\sigma(u)|\ge 1$, so $\sigma=\delta_{u_0}$ for a single $u_0\in\T$. Every subsequence has a further subsequence on which the empirical laws of $c/d$, with uniformly bounded support (Proposition~\ref{prop:lemniscate-scale}), converge weakly to a point mass on $\T$; hence the empirical variance of $c/d$ tends to~$0$ and the modulus of its centroid tends to~$1$ along the full sequence.
+
+\emph{Step 2: Physical-scale energy saturation ($F_d(z)\to A(1-e^{-z/A})$ on $\C$).} Now define the \emph{unscaled} physical phases $\tilde{p}_d:=\log^+(|F_d-A_d|/r_d)$ and $\tilde{n}_d:=u_d$ on $U_d$ (zero outside), with energies $I_{\tilde{p}_d}(s),I_{\tilde{n}_d}(s)$ on $B(b_d,s)$ and $J_d(s):=I_{\tilde{p}_d}(s)I_{\tilde{n}_d}(s)/s^4$. By Lemma~\ref{lem:multiphase}(c), $J_d(s)\ge(\pi^2/4)a_d^2 k_d^2$. For any fixed $s>0$ and small fixed $t>0$, integrating $(r/2)(m_{\tilde{p}_d}+m_{\tilde{n}_d})'\ge 2r^2\sqrt{J_d(s)}$ from $s$ to $T=td$ and averaging over $B(b_d,T)$ gives
+\[
+\frac{1}{d^2}\avg_{B(b_d,td)}(\tilde{p}_d^2+\tilde{n}_d^2)\ge \frac{\sqrt{J_d(s)}}{2\pi}\,t^2\Bigl(1-\frac{s^2}{t^2 d^2}\Bigr)^2.
+\]
+The left-hand side has $\limsup_{d\to\infty}\le\avg_{B(0,t)}H^2=t^2/4+O(t^3)$ (since $H(z)=\log|1-z/u_0|$). Letting $d\to\infty$ and then $t\downarrow 0$ yields $\limsup_{d\to\infty}\sqrt{J_d(s)}\le\pi/2$, hence $J_d(s)\to\pi^2/4$ for every fixed $s>0$.
+
+On a small disc $B(0,s_2)$ inside $\Omega$ where $F\ne A$ and $F'\ne 0$, set $l(z):=\log((F(z)-A)/(-A))$ ($l(0)=0$, $l'(0)=-1/A$) and $p:=(\RePart l)^+$. Let $\theta_d(s)$ denote the angular length of $\{\tilde{p}_d>0\}$ on $\partial B(b_d,s)$, and let $\theta(s)$ denote the angular length of $\{p>0\}$ on $\partial B(0,s)$. On $[s_1,s_2]$ ($s_1>0$), Lemma~\ref{lem:multiphase}(b) gives
+\[
+0\le\int_{s_1}^{s_2}\Bigl(\frac{s I_{\tilde{p}_d}'(s)}{I_{\tilde{p}_d}(s)}+\frac{2\pi}{2\pi-\theta_d(s)}-4\Bigr)\frac{ds}{s}\le\log\frac{J_d(s_2)}{J_d(s_1)}\to 0.
+\]
+By analytic convergence $\tilde{p}_d(b_d+\cdot)\to p$ and Fatou's lemma, $s I_p'(s)/I_p(s)+2\pi/(2\pi-\theta(s))=4$ for a.e.\ $s\in[s_1,s_2]$, forcing $\theta(s)=\pi$ and $I_p'(s)=2I_p(s)/s$ a.e. Since $\int_{\partial B_s}p^2/s^2\le\int_{\partial B_s}|\nabla_{\mathrm{tan}}p|^2$ (for $\theta(s)=\pi$) and $I_p(s)=\int_{\partial B_s}p\partial_r p$, we get $\int_{\partial B_s}(\partial_r p-p/s)^2\le I_p'(s)-2I_p(s)/s=0$. Thus $p(sz)/s$ is independent of $s$ and equals $(\RePart(l'(0)z))^+$ on a half-disc. By harmonic continuation, $l(z)=-z/A$ and $F(z)=A(1-e^{-z/A})$ on $\Omega$.
+
+Finally, $E(z):=A(1-e^{-z/A})$ is a covering from $Z:=\C\setminus E^{-1}(\{0,A\})$ onto $\C\setminus\{0,A\}$, and so is $E|_{\Omega\cap Z}$ by Proposition~\ref{prop:tract}. Lifting any path in $Z$ from a point of $\Omega\cap Z$ forces $Z\subset\Omega$; simple connectivity of $\Omega$ fills the discrete lattice $E^{-1}(\{0,A\})$, so $\Omega=\C$. Because every subsequence has a further extraction converging locally uniformly to $A(1-e^{-z/A})$ and the model depends continuously on $A\in\T$, we obtain $F_d(z)-A_d(1-e^{-z/A_d})\to 0$ locally uniformly on $\C$ (with all derivatives by Cauchy's estimates) along the full sequence. Since $E'$ is nowhere zero, Hurwitz's theorem forces every individual critical distance $|c_j|\to\infty$.
+\end{proof}
+
+We also show that, in large degree, $d\,D(P)>1$ when the critical points of $P$ do not all coincide and have bounded radial spread; so a sequence with $d\to\infty$, $d\,D\le 1$ and critical points not all coincident, as assumed for contradiction in Section~\ref{sec:large}, would have radial spread tending to infinity and, in first inverse units, $\min_j|c_j|/d\to 0$.
+
+\begin{proposition}[Bounded-spread strictness]\label{prop:bounded-spread}
+For every $K\ge 1$ there exists $d_2(K)$ such that the following holds. Let $P$ have degree $d\ge d_2(K)$, with $P(0)=0$, $P'(0)=1$, and critical points $c_j$. If these are not all coincident and $\max|c_j|/\min|c_j|\le K$, then $d\,D(P)>1$.
+\end{proposition}
+
+\begin{proof}
+Suppose not: take a sequence of noncoincident weak failures ($dD\le 1$) with radial spread $\le K$. By Theorem~\ref{thm:asymp} and Proposition~\ref{prop:lemniscate-scale}, in first inverse units $u_l:=c_l/d$ satisfy $1/(2K)\le|u_l|\le C$ (for large $d$, as $\liminf\max|u_l|\ge 1$) and concentrate at $u_0\in\T$ along an extracted subsequence. Let $\mu_1:=n^{-1}\sum u_l^{-1}\to u_0^{-1}$ and normalize $\alpha_l:=u_l^{-1}/\mu_1$: then $n^{-1}\sum\alpha_l=1$, $|\alpha_l|\le M$, and $0<v:=n^{-1}\sum|\alpha_l-1|^2\to 0$.
+
+Let $\mathcal{G}:=\{l:\RePart\alpha_l\ge 3/4\}$, pick $j\in\mathcal{G}$ maximizing $|\alpha_l|$, and set $e:=|\alpha_j|-1\ge 0$. Every $l\notin\mathcal{G}$ has $\RePart(1-\alpha_l)>1/4$ while every $l\in\mathcal{G}$ has $\RePart(\alpha_l-1)\le e$, so $\#(\mathcal{G}^c)/n\le 4e$. On $\mathcal{G}$, $\sum_{\mathcal{G}}\RePart(\alpha_l-1)\ge 0$ gives $n^{-1}\sum_{\mathcal{G}}|\alpha_l-1|^2\le 2e+e^2$, while $\mathcal{G}^c$ contributes $\le 4e(M+1)^2$. Thus $|\alpha_j|\ge 1+c_M v$ ($c_M>0$).
+
+Put $\beta:=1/\alpha_j$. The normalized secant at $c_j$ is $I=\int_0^1\prod_l(1-t\beta\alpha_l)\,dt$, compared with $J:=\int_0^1(1-t\beta)^n\,dt=\alpha_j[1-(1-\beta)^d]/d$. Interpolate by $w_l(a):=\beta[1+a(\alpha_l-1)]$ ($a\in[0,1]$) and $Q_a(t):=\prod_l(1-tw_l(a))$. Since $\log|1-tw|\le -t\RePart w+t^2|w|^2/2$ and $2\RePart\beta-|\beta|^2(1+v)=(2\RePart\alpha_j-1-v)/|\alpha_j|^2\ge 1/(4M^2)$ for small $v$, we have $|Q_a(t)|\le e^{-cnt}$ on $[0,1]$ (and $\le C_M e^{-cnt}$ after omitting one or two factors). On $[0,1/4]$, subtracting the zero sum $\sum(\alpha_l-1)=0$ (via $1/(1-tw_l(a))-1/(1-t\beta)=at\beta(\alpha_l-1)/[(1-tw_l(a))(1-t\beta)]$) gives
+\[
+\partial_a Q_a(t)=-\frac{a t^2}{1-t\beta}\sum_l[\beta(\alpha_l-1)]^2\prod_{k\ne l}(1-tw_k(a)),
+\]
+whose integral over $[0,1/4]\times[0,1]$ is $O_M(v/n^2)$. On $[1/4,1]$, $\partial_a Q_0=0$ and $|\partial_a^2 Q_a(t)|\le C_M n^2 v e^{-cn/4}$ by Cauchy--Schwarz. Hence $d|I-J|=o(v)$. Finally $|1-\beta|^2\le 1-1/(2M^2)$ and $|1-\beta|^2\le (16/9)nv$, so $|1-\beta|^d=o(v)$ (use the first bound if $v\ge n^{-2}$, the second if $v<n^{-2}$), giving $d|I|\ge|\alpha_j|-o(v)\ge 1+c_M v-o(v)>1$, a contradiction.
+\end{proof}
+
+\section{Resolution for all sufficiently large degrees}\label{sec:large}
+
+Suppose for contradiction that Theorem~\ref{thm:large} fails: there exists a sequence of polynomials $F_d$ of degrees $d\to\infty$ with noncoincident critical points and $d\,D(F_d)\le 1$ (weak failures). Since $d\,D_{\min}(d)\to 1$ by Theorem~\ref{thm:asymp}, we have $d\,D(F_d)\to 1$. Work in first inverse units ($\rho_d=1$, with first singular targets $A_d\in\T$). By Theorem~\ref{thm:asymp} and Proposition~\ref{prop:bounded-spread}, the least critical distance $r_*:=\min_j|c_j|$ satisfies $r_*\to\infty$ and $r_*/d\to 0$. Fix a small constant $\eta\in(0,1/4)$, call critical copies with $|c|<\eta d$ \emph{inner} (let $k$ be their number), and the remaining $N:=d-1-k$ copies \emph{outer}. By Theorem~\ref{thm:asymp}, $k=o(d)$. Passing to a subsequence on which $A_d\to A$ and the empirical joint law converges to $\delta_{(u_0,A)}$ by Theorem~\ref{thm:asymp}(b), let $\mu_{\mathrm{out}}$ be the mean reciprocal of the outer copies; since $u_l=c_l/d$ on the outer annulus stays bounded and concentrates at $u_0\in\T$ with $k=o(d)$, we have $d\cdot\mu_{\mathrm{out}}\to 1/u_0$ and $|d\cdot\mu_{\mathrm{out}}|\to 1$. (In this section the letters $B$, $E$, $F$, $G$, $H$, $L$, and $Z$ have new meanings.) Rescale by $z=\mu_{\mathrm{out}}\cdot(\text{old coordinate})$ and $G(z):=\mu_{\mathrm{out}}F_d(z/\mu_{\mathrm{out}})$: then $G(0)=0$, $G'(0)=1$, $D$ is unchanged, and $G'=BE$ where
+\[
+B(z)=\prod_{l=1}^N(1-\alpha_l z),\qquad E(z)=\prod_{i=1}^k(1-\gamma_i z),
+\]
+with outer reciprocals $\alpha_l$ having mean $1$, $|\alpha_l|\le A_0$, $v:=N^{-1}\sum|\alpha_l-1|^2\to 0$, $v_c:=N^{-1}\sum(\alpha_l-1)^2\to 0$, and inner sites $x_i=1/\gamma_i$ satisfying $|x_i|\le 1/(1+c_0)$ for a fixed constant $c_0>0$ (since $\eta<1/4$). Every critical point $x$ obeys $|G(x)|\le|x|/d$.
+
+\subsection{Divergence of the inner population}
+
+\begin{proposition}[Logarithmically many inner copies]\label{prop:many-inner}
+Along the weak-failure sequence above, $k\ge c_\eta\log(2+r_*)$ for all sufficiently large $d$; in particular $k\to\infty$.
+\end{proposition}
+
+\begin{proof}
+Suppose along a subsequence $k=o(\log(2+r_*))$. Let $r:=\min_i|x_i|$ (so $Nr\sim r_*\to\infty$, $r\to 0$, $k=o(\log(Nr))$) and $T:=\sum_{i=1}^k|\gamma_i|\le k/r=o(N)$.
+
+Put $H(z):=-N^{-1}\log B(z)$ ($H(0)=0$, $H'(0)=1$). Since $|\alpha_l|\le A_0$, fix $a\in(0,1/4)$ so small that $H$ has a univalent inverse $\psi$ on $\{|\zeta|\le 8a\}$ with $|\psi'|\le 2$ and $\psi'(0)=1$. Call $x_i$ \emph{small} if $|x_i|\le a$ (small sites exist for all large $d$), set $\zeta_i:=H(x_i)$ ($|\zeta_i|\le 2a$), and put $W_2:=\sum_{\text{small}}|\gamma_i|^2$. For each small $x_i$, integrate $G'dz=e^{-N\zeta}E(\psi(\zeta))\psi'(\zeta)\,d\zeta$ from $0$ to $4a$, across to $4a+\zeta_i$, and back to $\zeta_i$. On $[0,4a]$, $N\int_0^{4a}\to 1$ by dominated convergence ($T/N\to 0$). On the connecting segment $\RePart\zeta\ge 2a$, $|E(\psi(\zeta))|\le (1+C_a/r)^k=e^{o(N)}$, so the contribution is $o(1/N)$. On the return segment $\zeta_i+t$ ($0\le t\le 4a$), factor out $B(x_i)=e^{-N\zeta_i}$: the $i$-th factor of $E$ is $\le 2t/|x_i|$, while every other factor is $\le(1+|x_i|/|x_l|)e^{2t/|x_l|}$; integrating $Nt e^{-Nt+2Tt}$ gives $O(1/N)$. Since $N|G(x_i)|\le a$, we obtain
+\[
+|B(x_i)|\ge \frac{c N|x_i|}{\prod_{l\ne i}(1+|x_i|/|x_l|)}.
+\]
+Comparing with $\log|B(x_i)|\le N|x_i|^2[(1+v)/2-\RePart\gamma_i]$, multiplying by $|\gamma_i|^2$, and summing over small $i$ (bounding the denominator sum by $kW_2$: for small $l\ne i$, $\log(1+|x_i|/|x_l|)\le |x_i|/|x_l|$ and Cauchy--Schwarz contribute $\sum_{\mathrm{small}\,i,l}|\gamma_i||\gamma_l|\le k_{\mathrm{small}}W_2$; for nonsmall $l$, $|x_i|/|x_l|<1$ and $\log 2<1$ contribute $\le k_{\mathrm{nonsmall}}W_2$, with $k_{\mathrm{small}}+k_{\mathrm{nonsmall}}=k$) yields
+\[
+\sum_{\text{small}}\Bigl(\frac{1+v}{2}-\RePart\gamma_i\Bigr)\ge\frac{W_2}{N}\bigl(\log(cNr)-k\bigr).
+\]
+For any nonsmall inner site ($a\le|x_j|\le 1/(1+c_0)$), if $\RePart\gamma_j\ge 3/4$ then along $z=tx_j$ we have $|B(tx_j)|\le e^{-c_a Nt}$ and $|E(tx_j)|\le e^{Tt}$, giving $NG(x_j)=1+o(1)$, contradicting $N|G(x_j)|\le 1/(1+c_0)$. Thus every nonsmall inner copy has $\RePart\gamma_j<3/4$, and for small $v$,
+\begin{equation}\label{eq:inner-real-gain}
+k-\RePart\sum_{i=1}^k\gamma_i\ge\frac{k}{4}+\frac{W_2}{N}\bigl(\log(cNr)-k\bigr).
+\end{equation}
+
+Now pick an outer copy with $\RePart\alpha_j\ge 1$ and put $\beta:=1/\alpha_j$ ($|\beta|\le 1$, $|1-\beta|\le\kappa<1$). By the same interpolation as in Proposition~\ref{prop:bounded-spread} (the factor $|E(t\beta)|\le e^{Tt}$ absorbs at most half the decay $e^{-cNt}$), the secant $I=\int_0^1 B(t\beta)E(t\beta)\,dt$ agrees with $\int_0^1(1-t\beta)^N E(t\beta)\,dt$ up to $O(v/(Nd))$. Substituting $z=t\beta$, completing the segment from $\beta$ to $1$ at cost $O(e^{-c'N})$, and expanding $E(z)=\sum_{s=0}^k (-1)^s e_s(\gamma)z^s$ against the Beta integrals $\int_0^1(1-z)^N z^s\,dz=s!/(N+1)\cdots(N+s+1)$ (with $s!|e_s(\gamma)|\le T^s$ and $T>k$) gives
+\[
+d|I|\ge|\alpha_j|\Bigl(1+\frac{k-\RePart\sum\gamma_i}{N}-\frac{C T^2}{N^2}\Bigr)-O\Bigl(\frac{v}{N}\Bigr)-O(e^{-c'N}).
+\]
+Since $T^2\le k(W_2+k/a^2)$ and $k=o(\log(Nr))$, the term $(W_2/N^2)\log(cNr)$ from~\eqref{eq:inner-real-gain} dominates $CkW_2/N^2$, and $k/(4N)$ absorbs $O(k^2/(a^2 N^2))+O(v/N)+O(e^{-c'N})$ (as $k\ge 1$, $v\to 0$). Hence $d|I|>1$, contradicting weak failure.
+\end{proof}
+
+\subsection{Outer coordinate, estimates for \texorpdfstring{$F$}{F}, and the positive-phase barrier}
+
+Fix an outer critical point $\beta=1/\alpha_j$ with $\RePart\alpha_j\ge 1$ (so $|\beta|\le 1$ and $|G(\beta)|\le 1/d$; moreover $G(\beta)\ne 0$ for large $d$, by the comparison with $G(\beta')$ and the concentration at $A$ used below, which need neither $Z$ nor $F$). Define
+\[
+Z:=\frac{1}{G(\beta)},\qquad F(z):=1-Z\,G(z)=Z\int_z^\beta B(\zeta)E(\zeta)\,d\zeta.
+\]
+Then $F(0)=1$, $F(\beta)=0$, $F'=-ZBE$, and $|Z|\ge d=N+k+1$.
+
+\emph{Counting and $|Z|\sim N$.} Set $L:=\log(2+N/k)$. By Proposition~\ref{prop:radial-interp}(a), $n(r):=\#\{i:N|x_i|\le r\}\le\min(k,C\sqrt{Nr})$ (equivalently the $j$-th smallest $N|x_i|$ is $\ge cj^2/N$). Therefore $\Lambda(\rho):=\sum_{i=1}^k\log(1+\rho/(N|x_i|))\le Ck+k\log(1+\rho N/k^2)$ for all $\rho>0$; in particular $\Lambda(CN)=o(N)$. Fix a large constant $C_1$ (chosen in order below) and set $\rho_{\mathrm{in}}:=C_1 k L=o(N)$. For all $\rho\ge\rho_{\mathrm{in}}$,
+\[
+\frac{\Lambda(C\rho+4k)+Ck}{\rho}\le\varepsilon_1,
+\]
+where $\varepsilon_1=O((1+\log C_1)/C_1)\to 0$ as $C_1\to\infty$. The convex quadratic majorant $m(z):=-N\RePart z+N(1+v)|z|^2/2$ satisfies $\log|B|\le m$ and $m(\beta')\le -c_3 N$ for every outer $\beta'=1/\alpha$ with $\RePart\alpha\ge 3/4$; since $|E|\le e^{\Lambda(N|z|)}=e^{o(N)}$ on $|z|\le C$, $G(\beta)$ and $G(\beta')$ differ by $O(e^{-c_3 N/2})$, and concentration at $A$ (Theorem~\ref{thm:asymp}) gives $|Z|/N\to 1$. At every inner site $x_i$, $|F(x_i)-1|=|Z G(x_i)|\le(1+o(1))|x_i|$, so $|F(x_i)|\ge c_4>0$.
+
+\emph{The $s$-coordinate.} Set $b:=-\log B$, $\nu:=b'$, and $\sigma:=b+\log(\nu/N)$. Then $\sigma(0)=0$, $\sigma'(0)=N+1+v_c$, $\sigma''(0)=N(1+v_c)+O(1)$, $\sigma'''=O(N)$, and $B=e^{-\sigma}\nu/N$. Fix $h_0\le 1/(16A_0^2)$ with $h_0\ll c_3$ so that $\sigma$ is univalent with $N/2\le|\sigma'|\le 2N$ on $\{|z|\le 4h_0\}$ and its image contains $\{|s|<2h_0 N\}$. Write $s=\sigma(z)$, $z(s):=\sigma^{-1}(s)$, $\Omega_0:=\{|s|<R_0\}$ with $R_0:=h_0 N/100$, $s_i:=\sigma(x_i)$ whenever $x_i\in z(\{|s|\le 2R_0\})$, and $D_i(s):=N|z(s)-x_i|$. On $\{|s|<2h_0 N\}$, we abbreviate $F(s):=F(z(s))$ and $E(s):=E(z(s))$, and set
+\[
+g:=-\log|F|,\qquad \mathcal{L}:=\log|F|+\RePart s\quad(\text{subharmonic on }\Omega_0).
+\]
+In $\Omega_0$ the only critical points of $F$ are inner sites $s_i=\sigma(x_i)$, where $|F(s_i)-1|\le 1.1|x_i|$ and $g(s_i)\le 2|x_i|\le 4|s_i|/N<1$. We now find the limit of $F$ near~$0$. Since $d\,D_{\min}(d)\to 1$ and $d\,D(F_d)\le 1$, we have $d\,D(F_d)\to 1$, so Theorem~\ref{thm:asymp} applies to $F_d$. Since $v\to 0$, and by Theorem~\ref{thm:asymp}(b), all but $o(d)$ outer critical copies $c$ of $F_d$ have $\mu_{\mathrm{out}}c$ near~$1$ and $F_d(c)$ near~$A$; so we may choose one, $c'=c'_d$, with $\mu_{\mathrm{out}}c'\to 1$ and $F_d(c')\to A$. Then $G(\beta)=G(\mu_{\mathrm{out}}c')+O(e^{-c_3 N/2})=\mu_{\mathrm{out}}(A+o(1))$, whence $Z\mu_{\mathrm{out}}=(1+o(1))/A$. As $F(z)=1-Z\mu_{\mathrm{out}}F_d(z/\mu_{\mathrm{out}})$, Theorem~\ref{thm:asymp}(a) gives $F(z)=\exp(-(1+o(1))Zz)+o(1)$ for $z=O(1/N)$. For bounded $s$ we have $z(s)=s/\sigma'(0)+O(|s|^2/N^2)$, so $F=e^{-\lambda_0 s}+o(1)$, where $\lambda_0:=Z/\sigma'(0)$ has $|\lambda_0|\to 1$. Hence the branch $w:=-\log F$ with $w(0)=0$ satisfies $w=\lambda_0 s+o(1)$ and $dw/ds=\lambda_0+o(1)$ on $\{|s|\le S'\}$ for some $S'\to\infty$ with $S'\le\rho_{\mathrm{in}}$ and no critical sites in $\{|s|\le S'\}$.
+
+\begin{lemma}[Estimates for $F$ and $\mathcal{L}$ in the $s$-plane]\label{lem:F-estimates}
+For all sufficiently large $d$:
+\begin{enumerate}
+\item[(a)] For $|s|\le 2R_0$,
+\[
+F(s)=\frac{Z}{N}e^{-s}\int_0^{h_0 N}e^{-t}E(s+t)\bigl(1+O(1/N)\bigr)\,dt+O(e^{-h_0 N/3}),
+\]
+and $\mathcal{L}(s)\le\log|Z/N|+\log|E(s)|+\sum_i\log(1+4k/D_i(s))+C\le\Lambda(2|s|+4k)+Ck+C$. Consequently $\mathcal{L}\le\varepsilon_1\rho$ on $\{|s|\le 32\rho\}$ for $\rho_{\mathrm{in}}/2\le\rho\le R_0/32$ (absorbing a factor of $2$ in $C_1$), and every inner site $x_i\in z(\{\rho_{\mathrm{in}}/8\le|s|\le 2R_0\})$ satisfies $\RePart s_i\le 8\varepsilon_1|s_i|$.
+\item[(b)] Fix $\delta_1\ge 64\varepsilon_1$. On $\{\RePart s\ge\delta_1|s|,\ \rho_{\mathrm{in}}\le|s|\le R_0\}$, every $D_i(s)\ge c\delta_1\max(|s|,N|x_i|)$, $\sum_i 1/D_i\le Ck/(\delta_1|s|)$, $F=(Z/N)e^{-s}E(s)(1+O(k/(\delta_1|s|))+O(1/N))$, $|\mathcal{L}|\le C(\delta_1)\varepsilon_1|s|$, and for $\RePart s\ge 2\delta_1|s|$, $dw/ds=1+O(k/(\delta_1^2|s|))$ for any branch $w=-\log F$.
+\item[(c)] Let $R_1:=\varrho_1 N$ with $\varrho_1$ small ($2^{14}R_1\le R_0$), and $\Lambda_0:=\Lambda(R_1)\le CkL$. Write $\mathcal{L}_\Psi:=\mathcal{L}-\log|Z/N|-\log|E|$. Then the area averages over $\{|s|\le 2R_1\}$ of $|\mathcal{L}-\Lambda_0|^2$, $|\log|E|-\Lambda_0|^2$, and $\mathcal{L}_\Psi^2$ are all $\le Ck^2$, with $C$ independent of $\varrho_1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) In $F(s)=Z\int_{z(s)}^\beta BE\,dz$, integrate horizontally from $s$ to $s+h_0 N$ using $BE\,dz=N^{-1}e^{-s'}E(\nu/\sigma')\,ds'$ and $\nu/\sigma'=1+O(1/N)$, then along the straight segment to $h_0 N$ inside $\RePart s'\ge 0.98h_0 N$, and finally along the segment from $z(h_0 N)$ to $\beta$, where $m\le -h_0 N/2$ and $|E|=e^{o(N)}$. On $[0,h_0 N]$, $|E(s+t)/E(s)|\le\prod_i(1+2t/D_i)$; splitting $e^{-t}=e^{-t/2}\prod_i e^{-t/(2k)}$ and using $\sup_t e^{-t/(2k)}(1+2t/D_i)\le 1+4k/D_i$ gives the bound for $\mathcal{L}$ (for the $O(e^{-h_0 N/3})$ term, $1/|E|\le\prod_i(1+4k/D_i)(1+N|x_i|/k)$ and $k\log(1+N/k)=o(N)$). Using $D_i\le 2|s|+N|x_i|$ yields $\mathcal{L}\le\Lambda(2|s|+4k)+Ck+C$, whence $\mathcal{L}\le\varepsilon_1\rho$ on $|s|\le 32\rho$; at an inner site $|F(s_i)|\ge c_4$ then forces $\RePart s_i\le 8\varepsilon_1|s_i|$ (applying the $\Lambda$-bound directly at $|s_i|$ when $|s_i|>R_0$).
+
+(b) In the cone $\RePart s\ge\delta_1|s|$, every inner site $x_i$ satisfies either $x_i\in z(\{|s'|\le|s|/8\})$, or $x_i\in z(\{\rho_{\mathrm{in}}/8\le|s'|\le 2R_0\})$ (where $\RePart s_i\le 8\varepsilon_1|s_i|\le\frac18\delta_1|s_i|$), or $x_i\notin z(\{|s'|\le 2R_0\})$, giving $D_i(s)\ge c\delta_1\max(|s|,N|x_i|)$. Thus $|E(s+t)/E(s)-1|=O(t\sum 1/D_i)$ when $t\sum 1/D_i\le 1$, while for $t\sum 1/D_i>1$ we have $|E(s+t)/E(s)|\le\exp(2t\sum 1/D_i)\le e^{t/2}$ (since $\sum 1/D_i\le C/(\delta_1 C_1 L)\le 1/4$), yielding the asymptotics for $F$, $\mathcal{L}$, and $w'=-F'/F$.
+
+(c) On $\{|s|\le 2^{10}R_1\}$, $\mathcal{L}\le\Lambda_0+Ck$ by~(a), while at $p=R_1$ we have $\mathcal{L}(p)\ge\Lambda_0-Ck$ by~(b) (and similarly for $\log|E|$). Rescaling by $s=R_1\zeta$, the function $\tilde{v}_0(\zeta):=\Lambda_0+Ck-\mathcal{L}(R_1\zeta)$ is nonnegative and superharmonic on $\{|\zeta|\le 2^{10}\}$ and satisfies $\tilde{v}_0(1)\le Ck$. Writing its Riesz decomposition on $B(0,8)$ as $\tilde{v}_0(\zeta)=h(\zeta)+\int_{|\xi|<8}G_{B(0,8)}(\zeta,\xi)\,d\mu_0(\xi)$ with $h\ge 0$ harmonic on $B(0,8)$ and $\mu_0\ge 0$, splitting the integral into $|\xi|\le 4$ and $4<|\xi|<8$ yields a nonnegative harmonic function $\tilde{h}(\zeta):=h(\zeta)+\int_{4<|\xi|<8}G_{B(0,8)}(\zeta,\xi)\,d\mu_0(\xi)$ on $B(0,4)$ with $\tilde{h}(1)\le\tilde{v}_0(1)\le Ck$, while $G_{B(0,8)}(1,\xi)\ge\log(3/2)$ for $|\xi|\le 4$ gives $\mu_0(\{|\xi|\le 4\})\le Ck$; Harnack's inequality bounds $\tilde{h}\le Ck$ on $\{|\zeta|\le 2\}$, and since $0\le G_{B(0,8)}(\zeta,\xi)\le\log(9/|\zeta-\xi|)$ for $|\zeta|\le 2$ and $|\xi|\le 4$, Minkowski's integral inequality bounds the area $L^2$-norm of $\tilde{v}_0$ on $\{|\zeta|\le 2\}$ by $Ck$, with $C$ independent of $\varrho_1$. The same holds for $\log|E|$, and Minkowski's inequality bounds $\mathcal{L}_\Psi$.
+\end{proof}
+
+Fix $\delta:=1/100$, and take $C_1$ so large that $\varepsilon_1$ and the errors in Lemma~\ref{lem:F-estimates}(b) (with $\delta_1=\delta/4$) are $\le 10^{-4}\delta$ for $|s|\ge\rho_{\mathrm{in}}$. Define the right sector and the positive-phase basin (Figure~\ref{fig:acf-splane}):
+\begin{align*}
+\Sigma&:=\{\rho_{\mathrm{in}}<|s|<R_0,\ |\arg s|<\pi/2-\delta\},\\
+\mathfrak{B}&:=\{s\in\Omega_0: g(s)>0,\ \text{the ascending }\nabla g\text{-trajectory reaches }\Sigma\text{ in }\Omega_0\}.
+\end{align*}
+On $\Sigma$, $g>0$ and $dw/ds=1+O(\delta/100)$ (so $\nabla g$ is close to $(1,0)$), so ascending trajectories ($\ImPart w$ constant) move rightward and exit $\Sigma$ only through $|s|=R_0$. Clearly $\mathfrak{B}$ is open, contains no zero of $F$, and $\{g>0\}\setminus\mathfrak{B}$ is invariant under ascending trajectories in $\Omega_0$.
+
+\begin{figure}[tp]
+\centering
+\begin{tikzpicture}[scale=1.0,font=\small]
+\draw[dashed,gray] (0,0) circle (3.2);
+\node[gray,anchor=west] at (36:3.32) {\footnotesize $|s|=R_0$};
+
+\fill[sectorBg] (66:0.7) arc (66:-66:0.7) -- (-66:3.2) arc (-66:66:3.2) -- cycle;
+\draw[phasePos,thick] (66:0.7) -- (66:3.2) (-66:0.7) -- (-66:3.2);
+\node[phasePos,font=\bfseries] at (48:2.03) {$\Sigma$};
+
+\draw[thin,black!50] (0,0) circle (0.95);
+\draw[thin,black!50] (0,0) circle (2.35);
+\draw[dotted,thick,black!70] (0,0) circle (2.75);
+\node[black!60,fill=white,inner sep=1pt] at (-78:0.95) {\tiny $\rho$};
+\node[black!60,fill=white,inner sep=1.2pt] at (135:2.35) {\tiny $8\rho$};
+\node[black!75,anchor=north] (acfR) at (0,-3.42) {\footnotesize $|s|=R\in[R_1/2,R_1]$};
+\draw[black!70,-{Stealth[length=1.6mm]},thin] (acfR.north) -- (0,-2.77);
+
+\draw[line width=1.6pt,holdsK!85!black] (66:1.72) to[out=160,in=20] (108:1.82);
+\draw[line width=1.6pt,holdsK!85!black] (-66:1.72) to[out=-160,in=-20] (-108:1.82);
+\draw[line width=1.5pt,phaseNeg] (108:1.82) -- (108:2.12) arc (108:252:2.12) -- (-108:1.82);
+\draw[line width=1.5pt,phasePos] (66:1.72) arc (66:-66:1.72);
+\node[holdsK!75!black] at (86:2.05) {\footnotesize $\ell_+$};
+\node[holdsK!75!black] at (-86:2.05) {\footnotesize $\ell_-$};
+
+\node[phaseNeg,anchor=east] (gneg) at (-3.35,0.75) {\footnotesize $g<0$ here on $\mathcal{Q}$};
+\draw[phaseNeg,-{Stealth[length=1.8mm]},thin] (gneg.east) -- (165:2.14);
+
+\draw[line width=1.2pt,black] (0,-0.62) -- (0,0.62);
+\fill (0,0) circle (2pt) node[below left] {\footnotesize $0$};
+\node[phasePos] at (0.44,0.18) {\footnotesize $u_1,\mathfrak{B}$};
+\node[phaseNeg] at (-0.44,0.18) {\footnotesize $u_2$};
+
+\foreach \ang/\rad in {130/1.35, 165/1.55, 215/1.25, 240/1.68} {
+  \fill[failsK] (\ang:\rad) circle (2pt);
+  \draw[failsK,thin] (\ang:\rad) circle (0.14);
+}
+\node[failsK,anchor=east,align=right] (sites) at (-3.35,-1.25) {\footnotesize inner sites $s_i$\\[-1pt]\footnotesize (shielded by $V$)};
+\draw[failsK,-{Stealth[length=1.8mm]},thin] (sites.east) -- (215:1.42);
+
+\foreach \yy in {-0.9, -0.3, 0.3, 0.9} {
+  \draw[-{Stealth[length=1.6mm]},phasePos!80] (1.3,\yy) -- (1.85,\yy);
+}
+\end{tikzpicture}
+\caption{Two-phase ACF geometry in the $s$-plane (Section~\ref{sec:large}). The closed blocking curve $\mathcal{Q}$ winds around~$0$ using an arc in $\Sigma\subset\mathfrak{B}$, two trajectories $\ell_\pm$, and arcs where $g<0$, confining every component of $\{g>0\}\setminus\mathfrak{B}$. The thick segment through~$0$ stands for the interface $g=0$ near~$0$; its direction is schematic (only $|\lambda_0|\to 1$ is used). Here $u_1=(g-V)_+$ lives in $\mathfrak{B}$, where $g>0$, and $u_2=\log^+|F|$ is positive where $g<0$. Inner critical sites $s_i$ with $|s_i|\ge\rho_{\mathrm{in}}/8$ lie near or left of the imaginary axis ($\RePart s_i\le 8\varepsilon_1|s_i|$) and are cut off from $u_1$ by the positive harmonic barrier $V$. The picture is schematic and not to scale.}
+\label{fig:acf-splane}
+\end{figure}
+
+\begin{lemma}[Blocking curve]\label{lem:blocking}
+For every $\rho\in[2\rho_{\mathrm{in}},R_0/64]$, the open annulus $\mathcal{A}=\{\rho<|s|<8\rho\}$ contains a closed curve $\mathcal{Q}$ winding once around $0$, composed of an arc in $\Sigma$, two trajectories $\ell_\pm$ ($\ImPart w$ constant) starting on $\arg s=\pm(\pi/2-\delta)$ at radii in $(3\rho,5\rho)$ and ending on $\arg s=\pm(\pi/2+\delta_\pm)$ with $\delta_\pm\in(\delta,2\delta)$, and curves on which $g<0$. Consequently, no connected set $K\subset\{g>0\}\setminus\mathfrak{B}$ meets both $\{|s|=\rho\}$ and $\{|s|=8\rho\}$.
+\end{lemma}
+
+\begin{proof}
+(i) The nonnegative superharmonic function $v_0:=\varepsilon_1\rho-\mathcal{L}$ on $\{|s|\le 32\rho\}$ satisfies $v_0(4\rho)\le C\varepsilon_1\rho$ by Lemma~\ref{lem:F-estimates}(b). By the Riesz decomposition on $B(0,32\rho)$, on $\{|s|\le 16\rho\}$ the function $v_0$ decomposes as a logarithmic potential of $\le C\varepsilon_1\rho$ zeros plus a harmonic function $\le C\varepsilon_1\rho$. By Cartan's lemma~\cite[Lecture~11]{Levin1996}, outside discs of total radius $\le\delta\rho/100$, the potential is $\le C\varepsilon_1\rho\log(C/\delta)$, so $\mathcal{L}\ge -\frac12\rho\sin\delta$ on $\mathcal{A}$ outside these discs (for $\varepsilon_1\ll\delta$). The discs meeting $\mathcal{A}$ cast angular shadows from $0$ of total size $<\delta$. Whenever $g\ge 0$ and $|\arg s|\ge\pi/2+\delta$ in $\mathcal{A}$, we have $\mathcal{L}=\RePart s-g\le -\rho\sin\delta$, so every such point lies inside the discs. Pick $r\in(\rho,8\rho)$ and $\delta_\pm\in(\delta,2\delta)$ so that $\{|s|=r\}$ and the ray segments of $\arg s=\pm(\pi/2+\delta_\pm)$ inside $\mathcal{A}$ avoid all discs meeting $\mathcal{A}$ (hence carry $g<0$ on $|\arg s|\ge\pi/2+\delta$).
+
+(ii) Put $\mathbb{A}:=\{\rho<|s|<8\rho,\ \pi/2-\delta<\arg s<\pi/2+\delta_+\}$. From $te^{i(\pi/2-\delta)}$ ($t\in(3\rho,5\rho)$), follow the \emph{descending} trajectory of $g$: since $dw/ds=1+O(\delta/100)$ (so $\nabla g$ is close to $(1,0)$), it enters $\mathbb{A}$ transversely and cannot re-cross its starting ray. Along the starting segment, $y=\ImPart w$ has $dy/dt\ge 0.9$, filling an interval of length $\ge 1.8\rho$; distinct $y$ give disjoint trajectories, and only finitely many hit critical points. On $\mathbb{A}$, $g\ge -(8\rho\sin 2\delta+\varepsilon_1\rho)$ by Lemma~\ref{lem:F-estimates}(a), while at the start $g\le 5.1\delta\rho$, so $g$ drops by $\Delta g\le 23\delta\rho$. If no trajectory exited through $\arg s=\pi/2+\delta_+$, each would travel length $L_y\ge 2\rho$ inside $\mathbb{A}$; by Cauchy--Schwarz $L_y^2\le\Delta g\int dg/|\nabla g|^2$, so the swept area would be $\int dy\int dg/|\nabla g|^2\ge 1.8\rho\cdot 4\rho^2/(23\delta\rho)\ge 31\rho^2$, exceeding $\operatorname{Area}(\mathbb{A})\le 96\delta\rho^2<\rho^2$. Thus some trajectory $\ell_+$ exits through $\arg s=\pi/2+\delta_+$, and symmetrically $\ell_-$ exits below.
+
+(iii) Connect $\ell_+$, the upper ray to $|s|=r$, the arc $\{|s|=r,\ \arg s\in[\pi/2+\delta_+,\,2\pi-(\pi/2+\delta_-)]\}$, the lower ray, $\ell_-$, and an arc in $\Sigma\cap\{3\rho\le|s|\le 5\rho\}$ to form $\mathcal{Q}$. Any $K\subset\{g>0\}\setminus\mathfrak{B}$ misses $\Sigma\subset\mathfrak{B}$, misses the arcs with $g<0$, and misses $\{g>0\}\cap\ell_\pm\subset\mathfrak{B}$ (points there ascend along $\ell_\pm$ into $\Sigma$).
+\end{proof}
+
+\begin{lemma}[Univalent logarithm on $\mathfrak{B}$]\label{lem:mark-B}
+Set $S:=S'/4$. Every point with $w=x+iy$ in the local chart at $0$ satisfying $0<x\le 2$ and $|y|\le S$ lies in $\mathfrak{B}$. Extending $w=-\log F$ from $0$ into $\Sigma$ along the ascending trajectory of the point with $w=2$ in the local chart at~$0$, continuing on simply connected $\Sigma$, and pulling back along trajectories defines a univalent holomorphic map on $\mathfrak{B}$ with $\RePart w=g>0$.
+\end{lemma}
+
+\begin{proof}
+Let $c(y)$ be the point with $w=2+iy$ ($|y|\le S$). Its ascending trajectory cannot hit a critical point (since $g<1$ at all inner sites in $\Omega_0$) and cannot exit $\Omega_0$ outside $\Sigma$ (by Lemma~\ref{lem:blocking} at $\rho=2\rho_{\mathrm{in}}$). Hence it either enters $\Sigma$ or terminates at a zero of $F$ in $\Omega_0$. Both alternatives are open in $y$ (with the terminal zero fixed). If the second held, all $|y|\le S$ would reach the same zero $q\in\Omega_0$. Every zero of $F$ in $\Omega_0$ is simple (as $|F|\ge c_4$ at all critical sites), so $F$ is injective near $q$. Taking $y=0$ and $y=2\pi$ (for $S>2\pi$), $c(0)$ and $c(2\pi)$ have the same $F$-value and ascend to $q$ along the same target ray; continuing back along this ray (which meets no critical point with $g\ge 2$) forces $c(0)=c(2\pi)$, contradicting injectivity of the local $w$-chart. Thus every $c(y)$ enters $\Sigma$, so $\{0<x\le 2,\ |y|\le S\}\subset\mathfrak{B}$.
+
+For univalence on $\mathfrak{B}$: every trajectory in $\Sigma$ exits through the outer arc $|s|=R_0$, where $\partial_\vartheta\ImPart w=R_0\RePart(e^{i\vartheta}w')\ge R_0(\sin\delta-O(\delta/100))>0$. Thus each value of $\ImPart w$ corresponds to at most one exit point and hence one trajectory; since $\RePart w=g$ increases strictly along trajectories, $w$ is injective on $\mathfrak{B}$. Moreover, the trajectory of $c(0)$ crosses $\mathcal{Q}$ ($\rho=2\rho_{\mathrm{in}}$) inside $\Sigma$ or on $\ell_\pm$, so it enters $\Sigma$ at radius $\le 32\rho_{\mathrm{in}}$.
+\end{proof}
+
+\begin{lemma}[Boundary of $\mathfrak{B}$ and harmonic barrier]\label{lem:barrier}
+Fix $R\in[R_1/2,R_1]$ and a large constant $K_2$.
+\begin{enumerate}
+\item[(a)] For every $s_0\in\partial\mathfrak{B}$ with $g(s_0)>0$ and $|s_0|\le R$, the ascending trajectory of $s_0$ ends at an inner site $s_i=\sigma(x_i)\in\Omega_0$; the boundary limit $w(s_0)$ exists from each side of $\partial\mathfrak{B}$ and satisfies $|w(s_0)-2\pi im|\le 1.5|x_i|$ for an integer $m$ with $|m|\ge S/20$. If $|s_0|\le K_2\rho_{\mathrm{in}}$ then $|x_i|\le CK_2\rho_{\mathrm{in}}/N$; if $|s_0|\ge K_2\rho_{\mathrm{in}}$ then $|x_i|\le C|m|/N$.
+\item[(b)] Let $\mathcal{M}$ be the finite set of integers $m$ arising in~(a), put $\rho_m:=1.5\max|x_i|$ over sites with label $m$, and define the positive harmonic barrier
+\[
+V:=\sum_{m\in\mathcal{M}}\rho_m^2\,\RePart\frac{1}{w-2\pi i m}\qquad\text{on }\mathfrak{B}.
+\]
+Set $u_1:=(g-V)_+$ on $\mathfrak{B}\cap\{|s|\le R\}$ (and $0$ elsewhere) and $u_2:=\log^+|F|$. Then $u_1,u_2$ satisfy Lemma~\ref{lem:multiphase}(c) on $\{|s|\le R\}$, $u_1\le g_+$, and
+\[
+|\nabla h_1(0)|\,|\nabla h_2(0)|=(1-\eta_V)\,\frac{|Z|^2}{|N+1+v_c|^2},\qquad \eta_V:=\sum_{m\in\mathcal{M}}\frac{\rho_m^2}{(2\pi m)^2}=o\Bigl(\frac{k}{N}\Bigr).
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The ascending trajectory from $s_0$ cannot reach $\Sigma$ or a zero of $F$ (both basins are open) and cannot exit $\Omega_0$ (Lemma~\ref{lem:blocking}), so it ends at an inner critical point $s_i=\sigma(x_i)\in\Omega_0$ with $g(s_0)<g(s_i)$. Along it $\ImPart w$ is constant, and $w_i:=w(s_i)$ satisfies $e^{-w_i}=F(s_i)$ with $|F(s_i)-1|\le 1.1|x_i|$ and $|x_i|\le 2R_0/N=h_0/50\ll 1$, whence $|w_i-2\pi im|\le 1.5|x_i|$ for some $m\in\Z$; moving back along the real decrease of $g$ from $g(s_i)$ to $g(s_0)>0$ keeps $|w(s_0)-2\pi im|\le 1.5|x_i|$. Since $0<\RePart w(s_0)<g(s_i)<1$, Lemma~\ref{lem:mark-B} and univalence of $w$ force $|\ImPart w(s_0)|\ge S$, so $|m|\ge S/20$. By Lemma~\ref{lem:blocking} at $\rho=\max(|s_0|,2\rho_{\mathrm{in}})$, the trajectory stays inside $|s|\le 16\max(|s_0|,\rho_{\mathrm{in}})$, bounding $|x_i|\le 2|s_i|/N$. Now let $\rho_0:=|s_0|\ge K_2\rho_{\mathrm{in}}$ and put $\rho:=\rho_0/16$, where $K_2\ge 1024$, so that $32\rho_{\mathrm{in}}\le\rho/2$ and $\rho\le R_0/64$ (since $\rho_0\le R\le R_1$). Let $\mathcal{Q}$ be the curve of Lemma~\ref{lem:blocking} for this $\rho$. It lies in $\{\rho<|s|<8\rho\}$, so $s_0$ and all points near $s_0$ lie in the unbounded component of $\C\setminus\mathcal{Q}$. The disc $\{|s|\le\rho\}$, together with the points having $|\arg s|\le\pi/2-\delta$ and $|s|<3\rho$, is a connected set that contains~$0$ and misses $\mathcal{Q}$; it lies in the component of $\C\setminus\mathcal{Q}$ containing~$0$. Each point of $\overline{\Sigma}\cap\Omega_0$ lies in $\mathfrak{B}$, since its ascending trajectory runs into $\Sigma$. As $s_0\notin\mathfrak{B}$ (a boundary point of an open set), $s_0$ and all points near it lie outside $\overline{\Sigma}$.
+
+Take $s\in\mathfrak{B}$ near $s_0$ and follow its ascending trajectory until it first reaches $\overline{\Sigma}$, at a point $e$. Before that it cannot meet the arc of $\mathcal{Q}$ in $\Sigma$, and it cannot meet the arcs of $\mathcal{Q}$ on which $g<0$, because $g$ increases along it from $g(s)>0$. If it meets $\ell_+$ or $\ell_-$, then it runs along the same trajectory and ascends to the starting point of $\ell_\pm$, so $e$ is that point and $3\rho<|e|<5\rho$. Otherwise it stays in the unbounded component until it reaches $e$, so $|e|\ge 3\rho$. As the trajectory stays in $\Omega_0$, in both cases $e$ lies on an edge $\arg e=\pm(\pi/2-\delta)$ of $\Sigma$ and $|e|\ge 3\rho$.
+
+Let $e_0$ be the point where the trajectory of $c(0)$ enters $\Sigma$; then $|e_0|\le 32\rho_{\mathrm{in}}\le\rho/2$ and $\ImPart w(e_0)=0$ (proof of Lemma~\ref{lem:mark-B}). Join $e_0$ to $e$ in $\overline{\Sigma}$ by a radial segment followed by a circular arc. This path has length at most $(1+\pi)|e|$, and $dw/ds=1+O(\delta/100)$ on it. Hence $|\ImPart w(e)|\ge|\ImPart e|-|e_0|-|e|/100\ge |e|\cos\delta-\rho/2-|e|/100\ge 2\rho$. Since $\ImPart w$ is constant on trajectories, $|\ImPart w(s)|\ge 2\rho$, and hence $|\ImPart w(s_0)|\ge 2\rho=\rho_0/8$. As $|w(s_0)-2\pi i m|\le 1.5|x_i|$ with $|x_i|\ll 1$, this gives $|m|\ge c\rho_0$. Together with $|x_i|\le 2|s_i|/N\le 32\rho_0/N$, it follows that $|x_i|\le C|m|/N$.
+
+(b) At $s_0\in\partial\mathfrak{B}$ with $g(s_0)>0$, $|w-2\pi im|\le\rho_m$ gives $\rho_m^2\RePart(1/(w-2\pi im))=\rho_m^2 g/|w-2\pi im|^2\ge g$, so $g-V\le 0$. At $g(s_0)=0$, $u_1\le g\to 0$. Hence $u_1$ is continuous, subharmonic, and locally Lipschitz on $\{|s|\le R\}$ (for each fixed polynomial, $\nabla u_1$ is bounded on $\{u_1>0\}$ since $|w-2\pi im|>\rho_m$ there and zeros of $F$ stay off $\mathfrak{B}$). Near $0$, $\mathfrak{B}=\{g>0\}$ and $g-V=\RePart w\cdot(1-\sum\rho_m^2/|w-2\pi im|^2)$, giving $h_1=\RePart(w-\sum\rho_m^2/(w-2\pi im))$, $h_2=-g$, and $|\nabla h_1(0)|=(1-\eta_V)|\nabla g(0)|$ with $|\nabla g(0)|=|Z|/|\sigma'(0)|=|Z|/|N+1+v_c|$. On $\Sigma$, $|\ImPart w|=O(R_0)=O(N)$, so $|\mathcal{M}|=O(N)$. Splitting $\mathcal{M}$ by~(a) gives
+\[
+\eta_V\le\sum_{|m|\ge S/20}\frac{(CK_2\rho_{\mathrm{in}}/N)^2}{(2\pi m)^2}+O(N)\cdot\frac{C}{N^2}\le\frac{C(kL/N)^2}{S}+\frac{C}{N}=o\Bigl(\frac{k}{N}\Bigr),
+\]
+because $S\to\infty$, $(k/N)L^2\to 0$, and $k\to\infty$ (Proposition~\ref{prop:many-inner}).
+\end{proof}
+
+\subsection{First Fourier coefficient and completion of the proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:large}]
+Fix the constants in order: $A_0$ (from $\eta$), $h_0$, then $\varrho_1$ small enough that $C\varrho_1<1/4$ below, then $C_1$ large enough that $\varepsilon_1\le\varrho_1^3$ and the errors in Lemma~\ref{lem:F-estimates}(b) with $\delta_1=\delta/4$ are $\le 10^{-4}\delta$, then $K_2$; finally let $d\to\infty$.
+
+Since $u_1^2+u_2^2\le g^2=(R\cos\vartheta-\mathcal{L})^2$, choose $R\in[R_1/2,R_1]$ ($R\ne|s_i|$ for all $x_i\in z(\{|s|\le 2R_0\})$) by Markov's inequality so that the $\vartheta$-averages on $\{|s|=R\}$ of $|\mathcal{L}-\Lambda_0|^2$, $\mathcal{L}_\Psi^2$, $|\mathcal{L}_\Psi|$, and $(\mathcal{L}_\Psi)_+$ are at most $10$ times their area averages on $\{|s|\le R_1\}$. Expanding $g^2$ gives
+\[
+\int_0^{2\pi}(u_1^2+u_2^2)(Re^{i\vartheta})\,d\vartheta\le\pi R^2-2R\int_0^{2\pi}\cos\vartheta\,\mathcal{L}(Re^{i\vartheta})\,d\vartheta+\int_0^{2\pi}\mathcal{L}(Re^{i\vartheta})^2\,d\vartheta.
+\]
+Write $\mathcal{L}=\log|Z/N|+\sum_{i=1}^k\log|1-z/x_i|+\mathcal{L}_\Psi$. We bound each term in turn:
+\begin{enumerate}
+\item[(i)] \emph{Square term.} By Lemma~\ref{lem:F-estimates}(c), $\int\mathcal{L}^2\,d\vartheta\le C(\Lambda_0^2+k^2)=O(k^2 L^2)=o(kN)$.
+\item[(ii)] \emph{Residual $\mathcal{L}_\Psi$.} Put $\delta_1:=\varrho_1^2\ge 64\varepsilon_1$. On $\{\cos\vartheta\ge\delta_1\}$, $\mathcal{L}_\Psi=O(k/(\delta_1 R)+1/N)$ by Lemma~\ref{lem:F-estimates}(b). On $\{\cos\vartheta\le -\delta_1\}$, $-\cos\vartheta>0$ and $(\mathcal{L}_\Psi)_+\le\sum_i\log(1+4k/D_i)+C$ (Lemma~\ref{lem:F-estimates}(a)), whose area average on $\{|s|\le R_1\}$ is $\le Ck^2/R_1+C=o(k)$ (since $\log(1+4k/D_i)\le 4k/D_i$ and the normalized area average of $1/D_i$ is $O(1/R_1)$). On $\{|\cos\vartheta|\le\delta_1\}$, $\int|\mathcal{L}_\Psi|\,d\vartheta\le Ck$ by Lemma~\ref{lem:F-estimates}(c). Altogether, $-2R\int\cos\vartheta\,\mathcal{L}_\Psi\,d\vartheta\le(C\varrho_1+o(1))R^2 k/N$.
+\item[(iii)] \emph{Inner sites with $x_i\in z(\{|s|<R\})$ (count $k_{\mathrm{in}}$).} Write $\log(1-z/x_i)=\log(1-s/s_i)+\phi_i(s)$, where $\phi_i$ is holomorphic on $\{|s|\le R\}$ with
+\[
+\phi_i'(0)=\frac{1}{s_i}-\frac{1}{\sigma'(0)x_i}=-\frac{\sigma''(0)}{2\sigma'(0)^2}+O\Bigl(\frac{|x_i|}{N}\Bigr)=-\frac{1}{2N}\bigl(1+o(1)+O(\varrho_1)\bigr).
+\]
+The first cosine coefficients of $\log|1-s/s_i|$ and $\RePart\phi_i$ on $\{|s|=R\}$ are $-\RePart s_i/R$ and $R\RePart\phi_i'(0)$, respectively. By Lemma~\ref{lem:F-estimates}(a), $\RePart s_i\le 8\varepsilon_1 R+\rho_{\mathrm{in}}\le(C\varrho_1+o(1))R^2/N$, so each enclosed site contributes
+\[
+-2R\int_0^{2\pi}\cos\vartheta\,\log\Bigl|1-\frac{z}{x_i}\Bigr|\,d\vartheta=2\pi\RePart s_i+\frac{\pi R^2}{N}\bigl(1+o(1)+O(\varrho_1)\bigr)\le\frac{\pi R^2}{N}\bigl(1+C\varrho_1+o(1)\bigr).
+\]
+\item[(iv)] \emph{Inner sites with $x_i\notin z(\{|s|\le R\})$ (count $k_{\mathrm{out}}=k-k_{\mathrm{in}}$).} Here $\log|1-z/x_i|$ is harmonic on $\{|s|\le R\}$, so $-2R\int_0^{2\pi}\cos\vartheta\log|1-z/x_i|\,d\vartheta=2\pi R^2\RePart(\gamma_i/\sigma'(0))=(2\pi R^2/N)(\RePart\gamma_i+o(1))$. We claim $\RePart\gamma_i\le 3/4$: if $x_i\in z(\{|s|\le 2R_0\})$, then $\RePart\sigma(x_i)\le 8\varepsilon_1|s_i|\le 16\varepsilon_1 N|x_i|$; dividing by~$N$ and expanding $\sigma(x_i)/N$ gives $\RePart x_i+\frac12\RePart(x_i^2)+O(|x_i|^3)+o(1)|x_i|\le 16\varepsilon_1|x_i|$, giving $\RePart\gamma_i\le 1/2+O(h_0)+C\varepsilon_1/\varrho_1+o(1)<3/4$ (dividing by $|x_i|^2$ with $|x_i|\ge c\varrho_1$ and $\RePart(x_i^2)\ge -|x_i|^2$); if $x_i\notin z(\{|s|\le 2R_0\})$, then $|x_i|\ge ch_0$, and $\RePart\gamma_i\ge 3/4$ would make the quadratic majorant satisfy $m(x_i)\le -N|x_i|^2/5$ and (by convexity of $m$) $m\le -cN$ on the segment from $x_i$ to $\beta$, forcing $F(x_i)\to 0$ against $|F(x_i)|\ge c_4$. Thus each outside inner site contributes at most $(3/2+o(1))\pi R^2/N$.
+\end{enumerate}
+Summing~(i)--(iv) gives
+\[
+\int_0^{2\pi}(u_1^2+u_2^2)(Re^{i\vartheta})\,d\vartheta\le\pi R^2\Bigl[1+\frac{k_{\mathrm{in}}+\tfrac32 k_{\mathrm{out}}}{N}+(C\varrho_1+o(1))\frac{k}{N}\Bigr]\le\pi R^2\Bigl[1+\Bigl(\frac{3}{2}+C\varrho_1+o(1)\Bigr)\frac{k}{N}\Bigr].
+\]
+On the other hand, Lemma~\ref{lem:multiphase}(c) and Lemma~\ref{lem:barrier}(b) give the lower bound
+\[
+\int_0^{2\pi}(u_1^2+u_2^2)(Re^{i\vartheta})\,d\vartheta\ge\pi R^2\bigl(1-o(k/N)\bigr)\frac{|Z|^2}{|N+1+v_c|^2}.
+\]
+Because $|Z|\ge d=N+k+1$, $v_c\to 0$, $k\to\infty$, and $k=o(N)$, we have
+\[
+\frac{|Z|^2}{|N+1+v_c|^2}\ge\frac{(N+k+1)^2}{(N+1+|v_c|)^2}=1+\bigl(2-o(1)\bigr)\frac{k}{N}.
+\]
+Comparing the two bounds gives $2-o(1)\le 3/2+C\varrho_1+o(1)$, contradicting $C\varrho_1<1/4$ for large $d$. Thus no noncoincident weak failure exists for $d\ge d_0$. When all critical points coincide, $P(z)=A(z-c)^d+B$ satisfies $D(P,a)=1/d$ by direct integration of $(1-t)^{d-1}$.
+\end{proof}
+
+\section{Discussion}\label{sec:discussion}
+
+Before this work, the dual Smale mean value conjecture of Ng~\cite{Ng2007} and Dubinin and Sugawa~\cite{DubininSugawa2009} for general polynomials was proved in the published literature only for degrees $d\le 7$~\cite{Tischler1989,DubininSugawa2009,HKK2019,HKK2025} (with concurrent preprints of Be\v{s}evi\'c~\cite{Besevic2026deg,Besevic2026degII,Besevic2026degIII,Besevic2026degIV,Besevic2026degV,Besevic2026degVI} reporting computer-assisted and Lean~4 proofs for $d=8,9,10$), while the best unconditional lower bounds in general degree remained of order $1/d^2$~\cite{Dubinin2010,JatarNg2026,Besevic2026bounds}. Theorems~\ref{thm:large}--\ref{thm:linear} settle the asymptotic regime and the all-degree scaling: the conjecture holds for every polynomial of sufficiently large degree $d\ge d_0$, with equality exactly when all critical points coincide (so $D_{\min}(d)=1/d$ for these~$d$), its asymptotic constant is~$1$, and $D(P,a)>2/(5d)$ holds in every degree $d\ge 2$. The expanded companion~\cite{Gexp} adds the sharp bound when all critical points lie on a circle centered at~$a$ (proved independently by Be\v{s}evi\'c~\cite{Besevic2026circle}) or, for $d\ge 8$, in a thin annulus centered at~$a$~\cite[Theorem~1.4]{Gexp}, an improved all-degree bound under high critical-point multiplicity~\cite[Theorem~1.5]{Gexp}, and compactness-free effective large-degree improvements~\cite[Theorem~1.6]{Gexp}.
+
+\textbf{Open Problem 7.1 (An explicit threshold).} Theorem~\ref{thm:large} gives no value of $d_0$, because its proof argues by compactness. Without compactness we have explicit thresholds only for bounds weaker than $1/d$, such as $11/(20d)$ ($d\ge 10^{75}$) and $2\sqrt{2}/(5d)$ ($d\ge 10^{300\,000}$)~\cite[Theorem~1.6]{Gexp}, or for restricted critical points~\cite[Theorem~1.4]{Gexp}. An explicit degree beyond which $D(P,a)\ge 1/d$ holds for every polynomial is still missing.
+
+\textbf{Open Problem 7.2 (The constant in every degree).} Our best explicit bound valid in all degrees at once is $2/(5d)$, although the sharp bound holds for $d\le 7$ (published) and $d\ge d_0$. If every critical point has multiplicity at least~$4$ in $P'$, it improves to $1/(2d)$~\cite[Theorem~1.5]{Gexp}. Does $D(P,a)>1/(2d)$ hold for every complex polynomial in every degree $d\ge 2$?
+
+\textbf{Open Problem 7.3 (The finite window).} In the published literature the first open degree is $d=8$; counting Be\v{s}evi\'c's preprints~\cite{Besevic2026deg,Besevic2026degII,Besevic2026degIII,Besevic2026degIV,Besevic2026degV,Besevic2026degVI} it is $d=11$. How far the open degrees reach is unknown, since $d_0$ is not explicit.
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, steered by the author in a continuous critical dialogue, variously with Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author takes full responsibility for the paper.
+
+\begin{thebibliography}{99}\raggedright\def\UrlBreaks{\do\/\do\?\do\&\do\-\do\=}\def\UrlBigBreaks{}\def\UrlNoBreaks{\do\(\do\[\do\{\do\<\do\:}
+\bibitem{LeanMVP} T.~Adamczewski, \emph{Smale's mean value conjecture ($K=1$): disproof}, GitHub repository, 2026, \url{https://github.com/tadamcz/mean-value-problem}
+\bibitem{AdamczewskiColbrook} T.~Adamczewski and M.~J.~Colbrook, \emph{From boundary geometry to counterexamples in Smale's mean value problem}, arXiv:2610.36158v1, 2026.
+\bibitem{ACF1984} H.~W.~Alt, L.~A.~Caffarelli, and A.~Friedman, \emph{Variational problems with two phases and their free boundaries}, Trans. Amer. Math. Soc. \textbf{282} (1984), no.~2, 431--461.
+\bibitem{Besevic2026bounds} I.~Be\v{s}evi\'c, \emph{Unconditional Hermite--Chebyshev lower bounds, geometric-mean lemniscate spread, and global critical-point identities for the dual Smale mean value conjecture with Complete Lean 4 Formalization}, Zenodo preprint, November~25, 2026, \url{https://doi.org/10.5281/zenodo.24540795}
+\bibitem{Besevic2026circle} I.~Be\v{s}evi\'c, \emph{Exact radial-lift stability, multi-scale cluster confinement, and the non-vanishing threshold for the dual Smale mean value conjecture with Complete Lean 4 Formalization}, Zenodo preprint, November~25, 2026, \url{https://doi.org/10.5281/zenodo.24539505}
+\bibitem{Besevic2026deg} I.~Be\v{s}evi\'c, \emph{The dual Smale mean value conjecture for degree eight: breaking the minimal-modulus barrier via exact-integer outward-rounded verification and Lean~4 formalization}, Zenodo preprint, November~25, 2026, \url{https://doi.org/10.5281/zenodo.24528837}
+\bibitem{Besevic2026degII} I.~Be\v{s}evi\'c, \emph{The dual Smale mean value conjecture for degree nine: inversion Grace--Walsh--Szeg\H{o}, reciprocal polar boxes, and formal Lean~4 / outward-rounded verification}, Zenodo preprint, November~25, 2026, \url{https://doi.org/10.5281/zenodo.24534765}
+\bibitem{Besevic2026degIII} I.~Be\v{s}evi\'c, \emph{The dual Smale mean value conjecture for degree ten: breaking the interior-zero barrier $P(\zeta_1)=0$ via second-smallest inversion GWS, lemniscate spread, and Lean~4 / outward-rounded certification}, Zenodo preprint, November~26, 2026, \url{https://doi.org/10.5281/zenodo.24550800}
+\bibitem{Besevic2026degIV} I.~Be\v{s}evi\'c, \emph{The dual Smale mean value conjecture for degree eight: a complete pure Lean~4 kernel proof via two-variable Grace--Walsh--Szeg\H{o} collapse}, Zenodo preprint, November~27, 2026, \url{https://doi.org/10.5281/zenodo.24608160}
+\bibitem{Besevic2026degV} I.~Be\v{s}evi\'c, \emph{The dual Smale mean value conjecture for degree nine: a complete pure Lean~4 kernel proof via hybrid two-variable Grace--Walsh--Szeg\H{o} collapse}, Zenodo preprint, November~29, 2026, \url{https://doi.org/10.5281/zenodo.24646133}
+\bibitem{Besevic2026degVI} I.~Be\v{s}evi\'c, \emph{The dual Smale mean value conjecture for degree ten: a complete pure Lean~4 kernel proof via adaptive two- and three-variable Grace--Walsh--Szeg\H{o} collapse}, Zenodo preprint (version~2), November~29, 2026, \url{https://doi.org/10.5281/zenodo.24663044}
+\bibitem{Besevic2026struct} I.~Be\v{s}evi\'c, \emph{All-degree structural and asymptotic lower bounds for the dual Smale mean value conjecture with Complete Lean 4 Formalization}, Zenodo preprint, November~25, 2026, \url{https://doi.org/10.5281/zenodo.24537353}
+\bibitem{CTV2005} M.~Conti, S.~Terracini, and G.~Verzini, \emph{On a class of optimal partition problems related to the Fu\v{c}\'\i k spectrum and to the monotonicity formulae}, Calc. Var. Partial Differential Equations \textbf{22} (2005), no.~1, 45--72.
+\bibitem{Dubinin2010} V.~N.~Dubinin, \emph{On the finite-increment theorem for complex polynomials}, Math. Notes \textbf{88} (2010), no.~5--6, 647--654.
+\bibitem{Dubinin2019} V.~N.~Dubinin, \emph{On the dual mean-value conjecture for complex polynomials}, Math. Notes \textbf{106} (2019), no.~1--2, 133--135.
+\bibitem{DubininSugawa2009} V.~N.~Dubinin and T.~Sugawa, \emph{Dual mean value problem for complex polynomials}, Proc. Japan Acad. Ser. A Math. Sci. \textbf{85} (2009), no.~9, 135--137.
+\bibitem{Eremenko2007} A.~Eremenko, \emph{A Markov-type inequality for arbitrary plane continua}, Proc. Amer. Math. Soc. \textbf{135} (2007), no.~5, 1505--1510.
+\bibitem{GoelSmale4} D.~Goel, \emph{Smale's mean value constant (1981) equals 4}, arXiv:2611.17373, Hexagon (2026), \url{https://hexagonmath.org/2611.00282} and Zenodo (first version, November~10, 2026) \url{https://doi.org/10.5281/zenodo.24069885} (Palomar: \url{https://palomar-registry.org/entry?id=PALOMAR-2026-11-12-000015&version=1})
+\bibitem{Gexp} D.~Goel, \emph{Expanded Version of ``The asymptotic dual Smale constant equals 1''}, Hexagon (2026), \url{https://hexagonmath.org/2611.01385} and Zenodo \url{https://doi.org/10.5281/zenodo.24644414} (Palomar: \url{https://palomar-registry.org/entry?id=PALOMAR-2026-12-03-000012&version=1})
+\bibitem{HKK2019} A.~Hinkkanen, I.~R.~Kayumov, and D.~M.~Khammatova, \emph{Dual Smale's mean value conjecture}, Proc. Amer. Math. Soc. \textbf{147} (2019), no.~12, 5227--5237.
+\bibitem{HKK2025} A.~Hinkkanen, I.~R.~Kayumov, and D.~M.~Khammatova, \emph{Dual Smale's mean value conjecture for $n=7$}, Constr. Approx. \textbf{61} (2025), no.~3, 603--613.
+\bibitem{JatarNg2026} A.~Jatar and T.~W.~Ng, \emph{Smale's mean value conjecture and its dual conjecture for complex polynomials}, arXiv:2608.27047v1, August~27, 2026 (version~2 dated November~30, 2026).
+\bibitem{JatarNgSmale2026} A.~Jatar and T.~W.~Ng, \emph{Smale's mean value constant and admissible univalent Blaschke pairs}, arXiv:2610.21472v2, 2026.
+\bibitem{KayumovKhammatova2026} I.~R.~Kayumov and D.~M.~Khammatova, \emph{On an inequality related to Dual Smale's mean value conjecture}, J. Math. Anal. Appl. \textbf{556} (2026), no.~1, 130108.
+\bibitem{Levin1996} B.~Ya.~Levin, \emph{Lectures on Entire Functions}, Transl. Math. Monogr., Vol.~150, Amer. Math. Soc., Providence, RI, 1996.
+\bibitem{Ng2007} T.~W.~Ng, \emph{Smale's mean value conjecture and the amoebae}, preprint, 2007.
+\bibitem{NgZhang2016} T.~W.~Ng and Y.~Zhang, \emph{Smale's mean value conjecture for finite Blaschke products}, J. Anal. \textbf{24} (2016), no.~2, 331--345.
+\bibitem{Pommerenke1959} Ch.~Pommerenke, \emph{On the derivative of a polynomial}, Michigan Math. J. \textbf{6} (1959), no.~4, 373--375.
+\bibitem{Pommerenke1992} Ch.~Pommerenke, \emph{Boundary Behaviour of Conformal Maps}, Grundlehren Math. Wiss., Vol.~299, Springer-Verlag, Berlin, 1992.
+\bibitem{RahmanSchmeisser} Q.~I.~Rahman and G.~Schmeisser, \emph{Analytic Theory of Polynomials}, London Math. Soc. Monogr. (N.S.), Vol.~26, Oxford Univ. Press, Oxford, 2002.
+\bibitem{SheilSmall} T.~Sheil-Small, \emph{Complex Polynomials}, Cambridge Stud. Adv. Math., Vol.~75, Cambridge Univ. Press, Cambridge, 2002.
+\bibitem{Smale1981} S.~Smale, \emph{The fundamental theorem of algebra and complexity theory}, Bull. Amer. Math. Soc. (N.S.) \textbf{4} (1981), 1--36.
+\bibitem{Smale1998} S.~Smale, \emph{Mathematical problems for the next century}, second version, August~7, 1998, \href{https://www.fim.uni-passau.de/fileadmin/dokumente/fakultaeten/fim/lehrstuhl/muller/SmaleProblems1998.pdf}{\nolinkurl{https://www.fim.uni-passau.de/}\allowbreak\nolinkurl{fileadmin/dokumente/fakultaeten/fim/lehrstuhl/muller/SmaleProblems1998.pdf}}
+\bibitem{Smale2000} S.~Smale, \emph{Mathematical problems for the next century}, in \emph{Mathematics: Frontiers and Perspectives} (V.~Arnold, M.~Atiyah, P.~Lax, and B.~Mazur, eds.), Amer. Math. Soc., Providence, RI, 2000, pp.~271--294.
+\bibitem{Tang2025} Q.~Tang, \emph{Dual Smale's mean value conjecture for odd polynomials}, arXiv:2510.16875, 2025.
+\bibitem{Tischler1989} D.~Tischler, \emph{Critical points and values of complex polynomials}, J. Complexity \textbf{5} (1989), no.~4, 438--456.
+\bibitem{Tyson2005} J.~T.~Tyson, \emph{Counterexamples to Tischler's strong form of Smale's mean value conjecture}, Bull. Lond. Math. Soc. \textbf{37} (2005), no.~1, 95--106.
+\end{thebibliography}
+
+\end{document}

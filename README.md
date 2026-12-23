@@ -4,7 +4,7 @@
 
 The paper: [Hexagon (focused)](https://hexagonmath.org/2611.01386) · [Zenodo (focused)](https://doi.org/10.5281/zenodo.24644423) · [Hexagon (expanded)](https://hexagonmath.org/2611.01385) · [Zenodo (expanded)](https://doi.org/10.5281/zenodo.24644414) · [Palomar registry](https://palomar-registry.org/entry?id=PALOMAR-2026-12-03-000012&version=1)
 
-**Version:** v2 of both papers  
+**Version:** v3 of both papers  
 **Permanent records:** https://mathpreprints.org/VPHPP.KPFAJ (focused) · https://mathpreprints.org/GGYVY.VBHSK (expanded)
 
 ## Lean 4 Verification
@@ -13,7 +13,7 @@ Lean 4 source: https://github.com/david44hello/paper_dual-mean-value-conjecture/
 
 What is in this repository:
 
-- `paper/` — both papers, PDF and LaTeX source: `asymptotic_dual_smale_constant_1_v2` (focused) and `asymptotic_dual_smale_constant_1_expanded_v2` (expanded). Copyright (C) Dave Goel 2026–now. All rights reserved.
+- `paper/` — both papers, PDF and LaTeX source: `asymptotic_dual_smale_constant_1_v3` (focused) and `asymptotic_dual_smale_constant_1_expanded_v3` (expanded). Copyright (C) Dave Goel 2026–now. All rights reserved.
 
 - [lean/](lean/) - the Lean 4 formalization of the paper (focused edition *The asymptotic dual Smale constant equals 1* and expanded companion *Expanded Version of "The asymptotic dual Smale constant equals 1"*). Its README says what is proved, what it takes as given, and how to verify it.
 - [comparator/](comparator/) - the Lean statements with their proofs left out, and the setup that checks that the proof in `lean/` proves exactly these statements. Its README gives the one command.
