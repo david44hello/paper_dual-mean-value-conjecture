@@ -14,7 +14,7 @@
 \definecolor{sectorBg}{RGB}{214,234,248}
 \usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black]{hyperref}
 \usepackage{enumitem}
-\hypersetup{pdftitle={Expanded Version of "The asymptotic dual Smale constant equals 1"},pdfauthor={Dave Goel}}
+\hypersetup{pdftitle={The asymptotic dual Smale constant equals 1},pdfauthor={Dave Goel}}
 
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
@@ -30,7 +30,6 @@
 \newcommand{\T}{\mathbb{T}}
 \newcommand{\HH}{\mathbb{H}}
 \newcommand{\Z}{\mathbb{Z}}
-\newcommand{\E}{\mathbb{E}}
 \newcommand{\dist}{\operatorname{dist}}
 \newcommand{\diam}{\operatorname{diam}}
 \newcommand{\arcosh}{\operatorname{arcosh}}
@@ -38,173 +37,35 @@
 \newcommand{\RePart}{\operatorname{Re}}
 \newcommand{\ImPart}{\operatorname{Im}}
 
-\title[Expanded Version of ``The asymptotic dual Smale constant equals 1'']{Expanded Version of ``The asymptotic dual Smale constant equals 1''}
+\title[The asymptotic dual Smale constant equals 1]{The asymptotic dual Smale constant equals 1}
 \author{Dave Goel}
 \begin{document}
 
 \maketitle
+\thispagestyle{empty}
 \footnotetext[1]{\raggedright Public chronology (UTC; \href{https://github.com/david44hello/paper_dual-mean-value-conjecture/tree/main/timestamps}{timestamp proofs} on GitHub):
 \begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
-\item \textbf{2026-11-29, 19:39 UTC} --- v1.10: \href{https://doi.org/10.5281/zenodo.24644415}{doi:10.5281/zenodo.24644415} (latest \href{https://doi.org/10.5281/zenodo.24644414}{24644414}) $\cdot$ \href{https://github.com/david44hello/paper_dual-mean-value-conjecture/tree/v1.10}{GitHub v1.10} $\cdot$ \href{https://hexagonmath.org/2611.01385}{Hexagon 2611.01385}
-\item \textbf{2026-12-03, 18:30 UTC} --- v1.63: \href{https://doi.org/10.5281/zenodo.24792878}{doi:10.5281/zenodo.24792878} $\cdot$ \href{https://github.com/david44hello/paper_dual-mean-value-conjecture/tree/v1.63}{GitHub v1.63}
-\item \textbf{2026-12-22, 20:26 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25542526}{doi:10.5281/zenodo.25542526} $\cdot$ \href{https://github.com/david44hello/paper_dual-mean-value-conjecture/tree/v2}{GitHub v2}
-\end{itemize}}
-\footnotetext[2]{\raggedright Lean~4 source: \url{https://github.com/david44hello/paper_dual-mean-value-conjecture/tree/v1.11/lean} (checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32; Palomar entry \texttt{PALOMAR-2026-12-03-000012} v1 at \url{https://palomar-registry.org/entry?id=PALOMAR-2026-12-03-000012&version=1} registers 4 selected statements, for Theorem 1.3, the limit and the subsequence statement of part (b) in Theorem 1.2, and the attained maximum in the definition of D(P,a), on tag \url{https://github.com/david44hello/paper_dual-mean-value-conjecture/tree/v1.11/lean} ). 47 of 51 checked statements are proved unconditionally (including Theorem~1.3, the limit and the subsequence statement of part~(b) in Theorem~1.2, Propositions~2.4 and~3.1, single proof steps, and three variants whose one input is proved in the same Lean files), and 4 (one step in the proof of Lemma~6.5, the counting bound of Section~6.2, and the last two steps toward Theorem~1.1 in Section~6.3) are proved from earlier estimates of Section~6 that this paper proves by hand, passed as theorem inputs (not formalized in Lean, and not custom Lean axioms). Theorem~1.1, Theorems~1.4--1.6, Propositions~3.3, 4.2--4.4, 5.1, and~6.1, Lemmas~4.1 and~6.2--6.5, and the convergence of the full sequence in Theorem~1.2 are not formalized as stated.}
+\item \textbf{2026-11-29, 19:39 UTC} --- v1.10: \href{https://doi.org/10.5281/zenodo.24644424}{doi:10.5281/zenodo.24644424} (latest \href{https://doi.org/10.5281/zenodo.24644423}{24644423}) $\cdot$ \href{https://github.com/david44hello/paper_dual-mean-value-conjecture/tree/v1.10}{GitHub v1.10} $\cdot$ \href{https://hexagonmath.org/2611.01386}{Hexagon 2611.01386}
+\item \textbf{2026-12-03, 18:33 UTC} --- v1.63: \href{https://doi.org/10.5281/zenodo.24792879}{doi:10.5281/zenodo.24792879} $\cdot$ \href{https://github.com/david44hello/paper_dual-mean-value-conjecture/tree/v1.63}{GitHub v1.63}
+\item \textbf{2026-12-22, 20:47 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25542509}{doi:10.5281/zenodo.25542509} $\cdot$ \href{https://github.com/david44hello/paper_dual-mean-value-conjecture/tree/v2}{GitHub v2}
+\item \textbf{2026-12-23, 02:36 UTC} --- v3: \href{https://doi.org/10.5281/zenodo.25549399}{doi:10.5281/zenodo.25549399} $\cdot$ \href{https://github.com/david44hello/paper_dual-mean-value-conjecture/tree/v3}{GitHub v3}
+\item \textbf{2026-12-23, 21:40 UTC} --- v4: \href{https://doi.org/10.5281/zenodo.25581500}{doi:10.5281/zenodo.25581500} $\cdot$ \href{https://github.com/david44hello/paper_dual-mean-value-conjecture/tree/v4}{GitHub v4}
+\end{itemize}
+Expanded version, with further results~\cite{Gexp}: \url{https://hexagonmath.org/2611.01385}}
+\footnotetext[2]{\raggedright Lean~4 source: \url{https://github.com/david44hello/paper_dual-mean-value-conjecture/tree/v1.11/lean} (checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32; Palomar entry \texttt{PALOMAR-2026-12-03-000012} v1 at \url{https://palomar-registry.org/entry?id=PALOMAR-2026-12-03-000012&version=1} registers 4 selected statements, for Theorem 1.3, the limit and the subsequence statement of part (b) in Theorem 1.2, and the attained maximum in the definition of D(P,a), on tag \url{https://github.com/david44hello/paper_dual-mean-value-conjecture/tree/v1.11/lean} ). 46 of 51 checked statements are proved unconditionally (including Theorem~1.3, the limit and the subsequence statement of part~(b) in Theorem~1.2, Propositions~2.4 and~3.1, single proof steps, some with inputs that the same Lean files prove, and three variants whose one input is proved there too), and 5 (the final contradiction in the proof of Proposition~6.1, one step in the proof of Lemma~6.5, the counting bound of Section~6.2, and the last two steps toward Theorem~1.1 in Section~6.3) are proved from earlier estimates of Section~6 that this paper proves by hand, passed as theorem inputs (not formalized in Lean, and not custom Lean axioms). Theorem~1.1, Propositions~3.2(a),(b), 3.3, 4.2--4.4, 5.1, and~6.1, Lemmas~2.1, 4.1, and~6.2--6.5, and the convergence of the full sequence in Theorem~1.2 are not formalized as stated.}
 \setcounter{footnote}{2}
 
 \begin{center}
-\small \href{https://doi.org/10.5281/zenodo.24644415}{November 29, 2026, 19:39 UTC}\textsuperscript{\normalfont 1} \textperiodcentered{} \href{https://mathpreprints.org/GGYVY.VBHSK}{mathpreprints.org/GGYVY.VBHSK}
+\small \href{https://doi.org/10.5281/zenodo.24644424}{November 27, 2026}\textsuperscript{\normalfont 1} \textperiodcentered{} \href{https://mathpreprints.org/VPHPP.KPFAJ}{mathpreprints.org/VPHPP.KPFAJ}
 \end{center}
-
-\begin{center}
-\footnotesize \textbf{NOTE:} This is an expanded version of the more focused article~\cite{Gshort}: \url{https://hexagonmath.org/2611.01386}
-\end{center}
-\smallskip
 
 \begin{abstract}
-The dual Smale mean value conjecture, posed independently by T.~W.~Ng (2007) and by V.~N.~Dubinin and T.~Sugawa (2009), states that every complex polynomial $P$ of degree $d\ge 2$ has, at each regular point $a$, a critical point $c$ with $|P(c)-P(a)|\ge |c-a|\,|P'(a)|/d$. Previously it was proved in the published literature only for $d\le 7$, and general lower bounds fell short by a factor of order~$d$. The focused core of this work proves the conjecture in every sufficiently large degree, with strict inequality unless all critical points coincide (the degree threshold is not effective); shows that the asymptotic dual Smale constant equals~$1$, together with a rigidity theorem for asymptotically extremal polynomials; and proves a lower bound within a factor $5/2$ of the conjecture in every degree.
-
-This expanded version adds three further analytic results: the sharp bound for critical points on a circle centered at~$a$ (proved independently by I.~Be\v{s}evi\'c) or, for $d\ge 8$, in a thin annulus centered at~$a$; a better all-degree bound when every critical point is highly repeated; and explicit compactness-free large-degree bounds above half the conjectured value.\footnotemark[2]
+The dual Smale mean value conjecture, posed independently by T.~W.~Ng (2007) and by V.~N.~Dubinin and T.~Sugawa (2009), states that every complex polynomial $P$ of degree $d\ge 2$ has, at each regular point $a$, a critical point $c$ with $|P(c)-P(a)|\ge |c-a|\,|P'(a)|/d$. Previously it was proved in the published literature only for $d\le 7$, and general lower bounds fell short by a factor of order~$d$. We prove the conjecture in every sufficiently large degree, with strict inequality unless all critical points coincide (the degree threshold is not effective). We also show that the asymptotic dual Smale constant equals~$1$, together with a rigidity theorem for asymptotically extremal polynomials, and we prove a lower bound within a factor $5/2$ of the conjecture in every degree.\footnotemark[2]
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
 
 In 1981, Stephen Smale~\cite{Smale1981} introduced the \emph{mean value problem} while studying the complexity of Newton's method: for a complex polynomial $P$ of degree $d\ge 2$ and a \emph{regular point} $a\in\C$ (meaning $P'(a)\ne 0$), he asked how large $\min_{P'(c)=0}|(P(c)-P(a))/((c-a)P'(a))|$ can be, proved an upper bound of~$4$, and conjectured that~$4$ could be replaced by $1-1/d$ (or~$1$). Smale included this question as Addendum~1 (outside the main list) to the second version of his landmark list \emph{Mathematical problems for the next century}~\cite[p.~21]{Smale1998} (see also~\cite{Smale2000}), and it has inspired decades of work in complex analysis and potential theory (see~\cite{RahmanSchmeisser,SheilSmall}). In 2026 the conjectured bound~$1$ was shown to fail in high degree, with a Lean-checked proof~\cite{LeanMVP} and a preprint~\cite{AdamczewskiColbrook}; a preprint~\cite{JatarNgSmale2026} raised the lower bound for the best constant, and the present author's preprint~\cite{GoelSmale4} shows that the optimal universal constant is~$4$.
-
-\begin{figure}[!t]
-\centering
-\begin{tikzpicture}[x=1.0cm,y=0.86cm,font=\small]
-\fill[prevK,draw=black!60] (-4.6,11.60) rectangle (-4.25,11.83);
-\node[anchor=west,font=\scriptsize] at (-4.20,11.715) {earlier published proof};
-\fill[holdsK] (-0.75,11.60) rectangle (-0.40,11.83);
-\fill[pattern=north east lines,pattern color=black!75!holdsK,draw=black!60] (-0.75,11.60) rectangle (-0.40,11.83);
-\node[anchor=west,font=\scriptsize] at (-0.35,11.715) {proved in this paper};
-\fill[failsK,draw=black!60] (2.85,11.60) rectangle (3.20,11.83);
-\node[anchor=west,font=\scriptsize] at (3.25,11.715) {ruled out};
-\fill[unknownK,draw=black!60] (4.95,11.60) rectangle (5.30,11.83);
-\node[anchor=west,font=\scriptsize] at (5.35,11.715) {open / no published proof};
-
-\node[anchor=west,font=\bfseries\small] at (-5.55,11.09) {(a) Asymptotic dual Smale constant $L^*=\lim_{d\to\infty} d\,D_{\min}(d)$};
-
-\fill[unknownK] (0,10.29) rectangle (5.80,10.69);
-\fill[failsK] (5.80,10.29) rectangle (8.70,10.69);
-\draw (0,10.29) rectangle (8.70,10.69);
-\node[left,inner sep=7pt,font=\footnotesize] at (0,10.49) {Before \cite{Besevic2026bounds,Dubinin2010,JatarNg2026}};
-\node[font=\footnotesize] at (2.90,10.49) {$0\le\liminf\le\limsup\le 1$ (limit open)};
-\node[text=white,font=\footnotesize] at (7.35,10.49) {$>1$ ruled out};
-
-\fill[failsK] (0,9.55) rectangle (5.80,9.95);
-\fill[failsK] (5.80,9.55) rectangle (8.70,9.95);
-\draw (0,9.55) rectangle (8.70,9.95);
-\node[left,inner sep=7pt,font=\footnotesize] at (0,9.75) {After (Thm.~\ref{thm:asymp})};
-\node[text=white,font=\footnotesize] at (2.82,9.75) {$<1$ ruled out};
-\node[text=white,font=\footnotesize] at (7.45,9.75) {$>1$ ruled out};
-
-\draw[line width=1.6pt] (0,9.30) -- (0,10.77);
-\draw[line width=1.6pt] (5.80,9.30) -- (5.80,10.77);
-\node[star,star points=5,star point ratio=2.05,fill=white,draw=white,line width=1.8pt,minimum size=22pt,inner sep=0pt] at (5.80,9.75) {};
-\node[star,star points=5,star point ratio=2.05,fill=starK,draw=black!85,line width=0.85pt,minimum size=22pt,inner sep=0pt] at (5.80,9.75) {};
-\draw (0,9.30) -- (8.70,9.30);
-\draw (0,9.36) -- (0,9.24) node[below] {\footnotesize $0$};
-\draw (5.80,9.36) -- (5.80,9.24) node[below,align=center,font=\footnotesize\bfseries,text=holdsK!65!black] {$1$\\[-1pt]($L^*=1$, exact)};
-\draw (8.70,9.36) -- (8.70,9.24) node[below] {\footnotesize $1.5$};
-
-\node[anchor=west,font=\bfseries\small] at (-5.55,8.05) {(b) Conjecture $D(P,a)\ge 1/d$ by degree $d$};
-
-\fill[prevK] (0,7.25) rectangle (1.35,7.65);
-\fill[unknownK] (1.35,7.25) -- (8.36,7.25) -- (8.70,7.45) -- (8.36,7.65) -- (1.35,7.65) -- cycle;
-\draw (0,7.25) -- (8.36,7.25) -- (8.70,7.45) -- (8.36,7.65) -- (0,7.65) -- cycle;
-\node[left,inner sep=7pt,font=\footnotesize] at (0,7.45) {Tischler \cite{Tischler1989}; Dubinin--Sugawa \cite{DubininSugawa2009}};
-\node[font=\footnotesize\bfseries] at (0.675,7.45) {$d\le 4$};
-\node[font=\footnotesize] at (4.88,7.45) {open for all $d\ge 5$};
-
-\fill[prevK] (0,6.60) rectangle (2.45,7.00);
-\fill[unknownK] (2.45,6.60) -- (8.36,6.60) -- (8.70,6.80) -- (8.36,7.00) -- (2.45,7.00) -- cycle;
-\draw (0,6.60) -- (8.36,6.60) -- (8.70,6.80) -- (8.36,7.00) -- (0,7.00) -- cycle;
-\node[left,inner sep=7pt,font=\footnotesize] at (0,6.80) {Hinkkanen--Kayumov--Khammatova \cite{HKK2019,HKK2025}};
-\node[font=\footnotesize\bfseries] at (1.225,6.80) {$2\le d\le 7$};
-\node[font=\footnotesize] at (5.48,6.80) {no published proof for $d\ge 8$};
-
-\fill[prevK] (0,5.95) rectangle (2.45,6.35);
-\fill[unknownK] (2.45,5.95) rectangle (4.85,6.35);
-\fill[holdsK] (4.85,5.95) -- (8.36,5.95) -- (8.70,6.15) -- (8.36,6.35) -- (4.85,6.35) -- cycle;
-\fill[pattern=north east lines,pattern color=black!75!holdsK] (4.85,5.95) -- (8.36,5.95) -- (8.70,6.15) -- (8.36,6.35) -- (4.85,6.35) -- cycle;
-\draw (0,5.95) -- (8.36,5.95) -- (8.70,6.15) -- (8.36,6.35) -- (0,6.35) -- cycle;
-\node[left,inner sep=7pt,font=\footnotesize] at (0,6.15) {After (Thm.~\ref{thm:large})};
-\node[font=\footnotesize\bfseries] at (1.225,6.15) {$d\le 7$};
-\node[font=\footnotesize] at (3.65,6.15) {$8\le d<d_0$};
-\node[text=black,font=\footnotesize\bfseries,fill=white,inner sep=1.2pt] at (6.68,6.15) {proved};
-
-\draw[line width=1.6pt] (2.45,5.75) -- (2.45,7.08);
-\draw[line width=1.6pt] (4.85,5.75) -- (4.85,6.42);
-\draw (0,5.75) -- (3.52,5.75);
-\draw (3.47,5.65) -- (3.57,5.85);
-\draw (3.60,5.65) -- (3.70,5.85);
-\draw[-{Stealth[length=2.2mm]}] (3.65,5.75) -- (8.80,5.75);
-\node[below] at (0,5.72) {\footnotesize $2$};
-\node[below] at (1.35,5.72) {\footnotesize $4$};
-\node[below] at (2.45,5.72) {\footnotesize $7$};
-\node[below] at (4.85,5.72) {\footnotesize $d_0$};
-\node[below,font=\footnotesize] at (6.75,5.72) {degree $d$};
-
-\node[anchor=west,font=\bfseries\small] at (-5.55,4.78) {(c) All-degree infimum $c^*=\inf_{d\ge 2} d\,D_{\min}(d)$};
-
-\fill[unknownK] (0,3.98) rectangle (5.80,4.38);
-\fill[failsK] (5.80,3.98) rectangle (8.70,4.38);
-\draw (0,3.98) rectangle (8.70,4.38);
-\node[left,inner sep=7pt,font=\footnotesize] at (0,4.18) {Before \cite{Besevic2026bounds,Dubinin2010,JatarNg2026}};
-\node[font=\footnotesize] at (2.90,4.18) {$0\le c^*\le 1$ (only order $1/d^2$ known)};
-\node[text=white,font=\footnotesize] at (7.35,4.18) {$>1$ ruled out};
-
-\fill[failsK] (0,3.33) rectangle (2.32,3.73);
-\fill[unknownK] (2.32,3.33) rectangle (5.80,3.73);
-\fill[failsK] (5.80,3.33) rectangle (8.70,3.73);
-\draw (0,3.33) rectangle (8.70,3.73);
-\node[left,inner sep=7pt,font=\footnotesize] at (0,3.53) {After (Thm.~\ref{thm:linear})};
-\node[text=white,font=\scriptsize] at (1.16,3.53) {$<2/5$ ruled out};
-\node[font=\footnotesize] at (4.06,3.53) {$2/5\le c^*\le 1$};
-\node[text=white,font=\footnotesize] at (7.35,3.53) {$>1$ ruled out};
-
-\draw[line width=1.6pt] (0,3.13) -- (0,4.46);
-\draw[line width=1.6pt] (2.32,3.13) -- (2.32,3.80);
-\draw[line width=1.6pt] (5.80,3.13) -- (5.80,4.46);
-\draw (0,3.13) -- (8.70,3.13);
-\draw (0,3.19) -- (0,3.07) node[below] {\footnotesize $0$};
-\draw (2.32,3.19) -- (2.32,3.07) node[below] {\footnotesize $2/5$};
-\draw (5.80,3.19) -- (5.80,3.07) node[below] {\footnotesize $1$};
-\draw (8.70,3.19) -- (8.70,3.07) node[below] {\footnotesize $1.5$};
-
-\node[anchor=west,font=\bfseries\small] at (-5.55,2.16) {(d) Compactness-free effective lower bound for $d\,D_{\min}(d)$ (Thm.~\ref{thm:effective})};
-
-\fill[unknownK] (0,1.36) rectangle (5.80,1.76);
-\fill[failsK] (5.80,1.36) rectangle (8.70,1.76);
-\draw (0,1.36) rectangle (8.70,1.76);
-\node[left,inner sep=7pt,font=\footnotesize] at (0,1.56) {Before \cite{Besevic2026bounds,Dubinin2010,JatarNg2026}};
-\node[font=\footnotesize] at (2.90,1.56) {no positive effective constant};
-\node[text=white,font=\footnotesize] at (7.35,1.56) {$>1$ ruled out};
-
-\fill[failsK] (0,0.71) rectangle (3.281,1.11);
-\fill[unknownK] (3.281,0.71) rectangle (5.80,1.11);
-\fill[failsK] (5.80,0.71) rectangle (8.70,1.11);
-\draw[white,line width=0.9pt] (3.19,0.72) -- (3.19,1.10);
-\draw (0,0.71) rectangle (8.70,1.11);
-\node[left,inner sep=7pt,font=\footnotesize] at (0,0.91) {After (Thm.~\ref{thm:effective})};
-\node[text=white,font=\footnotesize] at (1.56,0.91) {ruled out for large $d$};
-\node[font=\footnotesize] at (4.54,0.91) {effective gap};
-\node[text=white,font=\footnotesize] at (7.35,0.91) {$>1$ ruled out};
-
-\draw[line width=1.6pt] (0,0.51) -- (0,1.84);
-\draw[line width=1.6pt] (5.80,0.51) -- (5.80,1.84);
-\draw (0,0.51) -- (8.70,0.51);
-\draw (0,0.57) -- (0,0.45) node[below] {\footnotesize $0$};
-\draw[thin] (3.19,0.57) -- (3.19,0.46) -- (2.15,0.31) node[below,align=center,inner sep=2.2pt] {\scriptsize $11/20$\\[-2pt]\scriptsize ($d\ge 10^{75}$)};
-\draw[thin] (3.281,0.57) -- (3.281,0.46) -- (4.25,0.31) node[below,align=center,inner sep=2.2pt] {\scriptsize $2\sqrt{2}/5$\\[-2pt]\scriptsize ($d\ge 10^{300\,000}$)};
-\draw (5.80,0.57) -- (5.80,0.45) node[below] {\footnotesize $1$};
-\draw (8.70,0.57) -- (8.70,0.45) node[below] {\footnotesize $1.5$};
-\end{tikzpicture}
-\caption{The problem before and after this expanded version. In~(a) (to scale), red marks ruled-out values and gray marks uncertainty for $L^*=\lim_{d\to\infty} d\,D_{\min}(d)$: Theorem~\ref{thm:asymp} pins $L^*$ to~$1$ (green star), leaving no gray. In~(b) (not to scale, as $d_0$ is ineffective; each row shows all degrees settled up to that work), light green marks earlier published degrees ($d\le 7$), hatched dark green marks $d\ge d_0$ proved by Theorem~\ref{thm:large} (and Theorem~\ref{thm:annulus} settles centered-circle and $1.01$-annulus polynomials inside the remaining degrees), and gray marks degrees with no published proof or still open; for $d=8,9,10$, which stay gray, concurrent preprints of Be\v{s}evi\'c~\mbox{\cite{Besevic2026deg,Besevic2026degII,Besevic2026degIII,Besevic2026degIV,Besevic2026degV,Besevic2026degVI}} report computer-assisted and Lean~4 proofs. In~(c) (to scale), Theorem~\ref{thm:linear} excludes $[0,2/5)$ for $c^*=\inf_{d\ge 2} d\,D_{\min}(d)$ (and Theorem~\ref{thm:ramified} gives $D>1/(2d)$ for critical multiplicity at least~$4$). In~(d) (to scale), Theorem~\ref{thm:effective} improves $2/5$ to the effective bounds $11/20$ ($d\ge 10^{75}$, white tick) and $2\sqrt{2}/5$ ($d\ge 10^{300\,000}$, red bar).}
-\label{fig:before-after}
-\end{figure}
 
 Replacing the minimum by the maximum yields the affine-invariant dual quantity
 \[
@@ -218,16 +79,116 @@ D(P,a)\ge \frac{1}{d}.
 \end{conjecture*}
 Equality holds in~\eqref{eq:conj} if all $d-1$ critical points coincide, i.e., $P(z)=A(z-c)^d+B$ ($A\ne 0$); the sharp form of the conjecture asserts that there are no other equality cases. For these polynomials the normalized representative $P(z)=((1+z)^d-1)/d$ has $c=-1$ and $|P(c)/c|=1/d$. Replacing $P(z)$ by $(P(a+z)-P(a))/P'(a)$ reduces to $P(0)=0$ and $P'(0)=1$, where we write $D(P):=D(P,0)=\max_{P'(c)=0}|P(c)/c|$. We set $D_{\min}(d):=\inf\{D(P,a):\deg P=d,\ P'(a)\ne 0\}$, write $L^*:=\lim_{d\to\infty} d\,D_{\min}(d)$ for the \emph{asymptotic dual Smale constant} (proved to exist and equal~$1$ in Theorem~\ref{thm:asymp}), and write $c^*:=\inf_{d\ge 2} d\,D_{\min}(d)$ for the all-degree infimum.
 
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1.0cm,y=1.0cm,font=\small]
+\fill[prevK,draw=black!60] (-4.6,9.02) rectangle (-4.25,9.25);
+\node[anchor=west,font=\scriptsize] at (-4.20,9.135) {earlier published proof};
+\fill[holdsK] (-0.75,9.02) rectangle (-0.40,9.25);
+\fill[pattern=north east lines,pattern color=black!75!holdsK,draw=black!60] (-0.75,9.02) rectangle (-0.40,9.25);
+\node[anchor=west,font=\scriptsize] at (-0.35,9.135) {proved in this paper};
+\fill[failsK,draw=black!60] (2.85,9.02) rectangle (3.20,9.25);
+\node[anchor=west,font=\scriptsize] at (3.25,9.135) {ruled out};
+\fill[unknownK,draw=black!60] (4.95,9.02) rectangle (5.30,9.25);
+\node[anchor=west,font=\scriptsize] at (5.35,9.135) {open / no published proof};
 
-Two basic barriers remained for the dual conjecture~\eqref{eq:conj}. First, for arbitrary degree $d$, every known lower bound decayed strictly faster than $1/d$. Dubinin and Sugawa~\cite{DubininSugawa2009} proved $D(P)\ge 1/(d\,4^d)$ (improved to $>4^{-d}$ by Ng and Zhang~\cite{NgZhang2016}), and Dubinin~\cite{Dubinin2010} achieved the first polynomial bound $D(P)\ge 1/d^2$ (see also~\cite{Dubinin2019} for the outermost lemniscate). Jatar and Ng~\cite{JatarNg2026} (version~1) refined this to $(d-1/2)^{1/d}/d^2$, which their later version~2 strengthens to $3.54/(d+1)^2$; concurrent work of Be\v{s}evi\'c~\cite{Besevic2026bounds} gives $1/(d^2\cos^2(\pi/(2d)))$. None was better than order $1/d^2$, so all missed the conjectured $1/d$ scaling by at least a factor of order~$d$. Second, for general polynomials the sharp bound~\eqref{eq:conj} was proved only degree by degree. In the published literature, the cases $d\le 4$ followed from Tischler's strong inequality~\cite{Tischler1989} (the case $d=4$ is attributed there to J.-C.~Sikorav), and conservative polynomials are covered by a corollary in the same paper, whose parent theorem Tischler attributes to Yoccoz (both as reported in~\cite{DubininSugawa2009}); Tischler's strong form fails for $d\ge 5$~\cite{Tyson2005}. Hinkkanen, Kayumov, and Khammatova proved $d=5,6$~\cite{HKK2019} and $d=7$~\cite{HKK2025}. Special classes are also known, such as odd polynomials (Tang's preprint~\cite{Tang2025}), single-ray critical points~\cite{KayumovKhammatova2026}, and supporting-half-plane critical configurations in a concurrent preprint of Be\v{s}evi\'c~\cite{Besevic2026struct}. In concurrent preprints, Be\v{s}evi\'c~\cite{Besevic2026deg,Besevic2026degII,Besevic2026degIII,Besevic2026degIV,Besevic2026degV,Besevic2026degVI} reports computer-assisted and Lean~4 proofs for $d=8,9,10$, leaving every degree $d\ge 11$ open.
+\node[anchor=west,font=\bfseries\small] at (-5.55,8.52) {(a) Asymptotic dual Smale constant $L^*=\lim_{d\to\infty} d\,D_{\min}(d)$};
 
-By contrast with the failure of Smale's original upper-bound conjecture in high degree, we prove that the dual conjecture~\eqref{eq:conj} holds for every sufficiently large degree $d\ge d_0$ (so $D_{\min}(d)=1/d$), establish $L^*=1$ together with rigidity of asymptotically extremal sequences, and prove $c^*\ge 2/5$, closing the factor-of-$d$ scaling gap (Figure~\ref{fig:before-after} and Table~\ref{tab:before-after}). Beyond this focused core (Theorems~\ref{thm:large}--\ref{thm:linear}), this expanded version establishes three additional analytic results: the sharp bound $1/d$ when the critical points lie on a circle centered at~$a$, or in an annulus centered at~$a$ with radius ratio at most $1.01$ ($d\ge 8$) or at most a fixed $M<\sqrt{2}$ ($d\ge d_1(M)$) (Theorem~\ref{thm:annulus}), a sharp ramified Blaschke bound giving $D(P,a)>1/(2d)$ whenever every critical point has multiplicity at least~$4$ in $P'$ (Theorem~\ref{thm:ramified}), and compactness-free effective large-degree improvements $11/(20d)$ ($d\ge 10^{75}$) and $2\sqrt{2}/(5d)$ ($d\ge 10^{300\,000}$) (Theorem~\ref{thm:effective}).
+\fill[unknownK] (0,7.72) rectangle (5.80,8.12);
+\fill[failsK] (5.80,7.72) rectangle (8.70,8.12);
+\draw (0,7.72) rectangle (8.70,8.12);
+\node[left,inner sep=7pt,font=\footnotesize] at (0,7.92) {Before this paper, based on \cite{Besevic2026bounds,Dubinin2010,JatarNg2026}};
+\node[font=\footnotesize] at (2.90,7.92) {$0\le\liminf\le\limsup\le 1$ (limit open)};
+\node[text=white,font=\footnotesize] at (7.35,7.92) {$>1$ ruled out};
 
-\subsection*{Notation}
-Throughout, $\D=\{|z|<1\}$, $\T=\{|z|=1\}$, and $\HH=\{\RePart z>0\}$. Critical points of a polynomial $P$ of degree $d\ge 2$ are counted with multiplicity in $P'$; we refer to the $n:=d-1$ roots of $P'$ (with multiplicity) as \emph{critical copies}, and write $|c|$ for the \emph{critical distance} of $c$ from~$0$. When $P(0)=0$ and $P'(0)=1$, the local inverse branch $f=P^{-1}$ with $f(0)=0$ has a finite maximal radius of convergence $\rho>0$, called the \emph{first inverse radius}. By properness of $P$, every singular boundary point $v$ of $f$ on $\{|w|=\rho\}$ is a \emph{first singular target}: the radial lift $t\mapsto f(tv)$ ($0\le t<1$) converges to a critical point $c_1$ of $P$ with $P(c_1)=v$, called a \emph{first boundary critical point}. Rescaling $P(z)\mapsto \rho^{-1}P(\rho z)$ preserves $P(0)=0$, $P'(0)=1$, and $D(P)$, while setting $\rho=1$; we call this \emph{first inverse units}. We write $\log^+ x=\max(0,\log x)$ and $\log^- x=\max(0,-\log x)$; for a real quantity $x$, we write $x_+=x^+=\max(x,0)$ and $x^-=\max(-x,0)$ (in $\delta_\pm$ and $\ell_\pm$ the sign is only a label).
+\fill[failsK] (0,7.00) rectangle (5.80,7.40);
+\fill[failsK] (5.80,7.00) rectangle (8.70,7.40);
+\draw (0,7.00) rectangle (8.70,7.40);
+\node[left,inner sep=7pt,font=\footnotesize] at (0,7.20) {After (Thm.~\ref{thm:asymp})};
+\node[text=white,font=\footnotesize] at (2.82,7.20) {$<1$ ruled out};
+\node[text=white,font=\footnotesize] at (7.45,7.20) {$>1$ ruled out};
 
-\subsection*{Main theorems from the focused version}
-The first three theorems form the purely analytic core of the focused companion~\cite{Gshort} and are proved in full in Sections~\ref{sec:linear}--\ref{sec:large}.
+\draw[line width=1.6pt] (0,6.76) -- (0,8.20);
+\draw[line width=1.6pt] (5.80,6.76) -- (5.80,8.20);
+\node[star,star points=5,star point ratio=2.05,fill=white,draw=white,line width=1.8pt,minimum size=22pt,inner sep=0pt] at (5.80,7.20) {};
+\node[star,star points=5,star point ratio=2.05,fill=starK,draw=black!85,line width=0.85pt,minimum size=22pt,inner sep=0pt] at (5.80,7.20) {};
+\draw (0,6.76) -- (8.70,6.76);
+\draw (0,6.82) -- (0,6.70) node[below] {\footnotesize $0$};
+\draw (5.80,6.82) -- (5.80,6.70) node[below,align=center,font=\footnotesize\bfseries,text=holdsK!65!black] {$1$\\[-1pt]($L^*=1$, exact)};
+\draw (8.70,6.82) -- (8.70,6.70) node[below] {\footnotesize $1.5$};
+
+\node[anchor=west,font=\bfseries\small] at (-5.55,5.55) {(b) Conjecture $D(P,a)\ge 1/d$ by degree $d$};
+
+\fill[prevK] (0,4.75) rectangle (1.35,5.15);
+\fill[unknownK] (1.35,4.75) -- (8.36,4.75) -- (8.70,4.95) -- (8.36,5.15) -- (1.35,5.15) -- cycle;
+\draw (0,4.75) -- (8.36,4.75) -- (8.70,4.95) -- (8.36,5.15) -- (0,5.15) -- cycle;
+\node[left,inner sep=7pt,font=\footnotesize] at (0,4.95) {Tischler \cite{Tischler1989}; Dubinin--Sugawa \cite{DubininSugawa2009}};
+\node[font=\footnotesize\bfseries] at (0.675,4.95) {$d\le 4$};
+\node[font=\footnotesize] at (4.88,4.95) {open for all $d\ge 5$};
+
+\fill[prevK] (0,4.10) rectangle (2.45,4.50);
+\fill[unknownK] (2.45,4.10) -- (8.36,4.10) -- (8.70,4.30) -- (8.36,4.50) -- (2.45,4.50) -- cycle;
+\draw (0,4.10) -- (8.36,4.10) -- (8.70,4.30) -- (8.36,4.50) -- (0,4.50) -- cycle;
+\node[left,inner sep=7pt,font=\footnotesize] at (0,4.30) {Hinkkanen--Kayumov--Khammatova \cite{HKK2019,HKK2025}};
+\node[font=\footnotesize\bfseries] at (1.225,4.30) {$2\le d\le 7$};
+\node[font=\footnotesize] at (5.48,4.30) {no published proof for $d\ge 8$};
+
+\fill[prevK] (0,3.45) rectangle (2.45,3.85);
+\fill[unknownK] (2.45,3.45) rectangle (4.85,3.85);
+\fill[holdsK] (4.85,3.45) -- (8.36,3.45) -- (8.70,3.65) -- (8.36,3.85) -- (4.85,3.85) -- cycle;
+\fill[pattern=north east lines,pattern color=black!75!holdsK] (4.85,3.45) -- (8.36,3.45) -- (8.70,3.65) -- (8.36,3.85) -- (4.85,3.85) -- cycle;
+\draw (0,3.45) -- (8.36,3.45) -- (8.70,3.65) -- (8.36,3.85) -- (0,3.85) -- cycle;
+\node[left,inner sep=7pt,font=\footnotesize] at (0,3.65) {After (Thm.~\ref{thm:large})};
+\node[font=\footnotesize\bfseries] at (1.225,3.65) {$d\le 7$};
+\node[font=\footnotesize] at (3.65,3.65) {$8\le d<d_0$};
+\node[text=black,font=\footnotesize\bfseries,fill=white,inner sep=1.2pt] at (6.68,3.65) {proved};
+
+\draw[line width=1.6pt] (2.45,3.25) -- (2.45,4.58);
+\draw[line width=1.6pt] (4.85,3.25) -- (4.85,3.92);
+\draw (0,3.25) -- (3.52,3.25);
+\draw (3.47,3.15) -- (3.57,3.35);
+\draw (3.60,3.15) -- (3.70,3.35);
+\draw[-{Stealth[length=2.2mm]}] (3.65,3.25) -- (8.80,3.25);
+\node[below] at (0,3.22) {\footnotesize $2$};
+\node[below] at (1.35,3.22) {\footnotesize $4$};
+\node[below] at (2.45,3.22) {\footnotesize $7$};
+\node[below] at (4.85,3.22) {\footnotesize $d_0$};
+\node[below,font=\footnotesize] at (6.75,3.22) {degree $d$};
+
+\node[anchor=west,font=\bfseries\small] at (-5.55,2.25) {(c) All-degree infimum $c^*=\inf_{d\ge 2} d\,D_{\min}(d)$};
+
+\fill[unknownK] (0,1.45) rectangle (5.80,1.85);
+\fill[failsK] (5.80,1.45) rectangle (8.70,1.85);
+\draw (0,1.45) rectangle (8.70,1.85);
+\node[left,inner sep=7pt,font=\footnotesize] at (0,1.65) {Before this paper, based on \cite{Besevic2026bounds,Dubinin2010,JatarNg2026}};
+\node[font=\footnotesize] at (2.90,1.65) {$0\le c^*\le 1$ (only order $1/d^2$ known)};
+\node[text=white,font=\footnotesize] at (7.35,1.65) {$>1$ ruled out};
+
+\fill[failsK] (0,0.80) rectangle (2.32,1.20);
+\fill[unknownK] (2.32,0.80) rectangle (5.80,1.20);
+\fill[failsK] (5.80,0.80) rectangle (8.70,1.20);
+\draw (0,0.80) rectangle (8.70,1.20);
+\node[left,inner sep=7pt,font=\footnotesize] at (0,1.00) {After (Thm.~\ref{thm:linear})};
+\node[text=white,font=\scriptsize] at (1.16,1.00) {$<2/5$ ruled out};
+\node[font=\footnotesize] at (4.06,1.00) {$2/5\le c^*\le 1$};
+\node[text=white,font=\footnotesize] at (7.35,1.00) {$>1$ ruled out};
+
+\draw[line width=1.6pt] (0,0.60) -- (0,1.93);
+\draw[line width=1.6pt] (2.32,0.60) -- (2.32,1.27);
+\draw[line width=1.6pt] (5.80,0.60) -- (5.80,1.93);
+\draw (0,0.60) -- (8.70,0.60);
+\draw (0,0.66) -- (0,0.54) node[below] {\footnotesize $0$};
+\draw (2.32,0.66) -- (2.32,0.54) node[below] {\footnotesize $2/5$};
+\draw (5.80,0.66) -- (5.80,0.54) node[below] {\footnotesize $1$};
+\draw (8.70,0.66) -- (8.70,0.54) node[below] {\footnotesize $1.5$};
+\end{tikzpicture}
+\caption{The problem before and after this paper. In~(a) (to scale), red marks ruled-out values and gray marks uncertainty for $L^*=\lim_{d\to\infty} d\,D_{\min}(d)$: Theorem~\ref{thm:asymp} pins $L^*$ to~$1$ (green star), leaving no gray. In~(b) (not to scale, as $d_0$ is ineffective; each row shows all degrees settled up to that work), light green marks earlier published degrees ($d\le 7$), hatched dark green marks $d\ge d_0$ proved by Theorem~\ref{thm:large}, and gray marks degrees that are open or have no published proof (Section~\ref{sec:intro} cites preprints for $d=8,9,10$). In~(c) (to scale), Theorem~\ref{thm:linear} excludes $[0,2/5)$ for $c^*=\inf_{d\ge 2} d\,D_{\min}(d)$.}
+\label{fig:before-after}
+\end{figure}
+
+Two basic barriers remained for the dual conjecture~\eqref{eq:conj}. First, for arbitrary degree $d$, every known lower bound decayed strictly faster than $1/d$. Dubinin and Sugawa~\cite{DubininSugawa2009} proved $D(P)\ge 1/(d\,4^d)$ (improved to $>4^{-d}$ by Ng and Zhang~\cite{NgZhang2016}), and Dubinin~\cite{Dubinin2010} achieved the first polynomial bound $D(P)\ge 1/d^2$ (see also~\cite{Dubinin2019} for the outermost lemniscate). Jatar and Ng~\cite{JatarNg2026} (version~1) refined this to $(d-1/2)^{1/d}/d^2$, which their later version~2 strengthens to $3.54/(d+1)^2$; a preprint of Be\v{s}evi\'c~\cite{Besevic2026bounds} gives $1/(d^2\cos^2(\pi/(2d)))$. None was better than order $1/d^2$, so all missed the conjectured $1/d$ scaling by at least a factor of order~$d$. Second, for general polynomials the sharp bound~\eqref{eq:conj} was proved only degree by degree. In the published literature, the cases $d\le 4$ followed from Tischler's strong inequality~\cite{Tischler1989} (the case $d=4$ is attributed there to J.-C.~Sikorav), and conservative polynomials are covered by a corollary in the same paper, whose parent theorem Tischler attributes to Yoccoz (both as reported in~\cite{DubininSugawa2009}); Tischler's strong form fails for $d\ge 5$~\cite{Tyson2005}. Hinkkanen, Kayumov, and Khammatova proved $d=5,6$~\cite{HKK2019} and $d=7$~\cite{HKK2025}. Special classes are also known, such as odd polynomials (Tang's preprint~\cite{Tang2025}), single-ray critical points~\cite{KayumovKhammatova2026}, and supporting-half-plane critical configurations in a preprint of Be\v{s}evi\'c~\cite{Besevic2026struct}. Preprints of Be\v{s}evi\'c~\cite{Besevic2026deg,Besevic2026degII,Besevic2026degIII,Besevic2026degIV,Besevic2026degV,Besevic2026degVI} present computer-assisted proofs for $d=8,9,10$.
+
+By contrast with the failure of Smale's original upper-bound conjecture in high degree, we prove that the dual conjecture~\eqref{eq:conj} is \emph{true} for every sufficiently large degree, establish $L^*=1$ together with rigidity of asymptotically extremal sequences, and prove $c^*\ge 2/5$, closing the factor-of-$d$ scaling gap (Figure~\ref{fig:before-after} and Table~\ref{tab:before-after}).
 
 \begin{theorem}[Large-degree resolution]\label{thm:large}
 There exists an integer $d_0$ such that for every degree $d\ge d_0$, every complex polynomial $P$ of degree $d$, and every regular point $a\in\C$ with $P'(a)\ne 0$,
@@ -237,23 +198,27 @@ D(P,a)\ge \frac{1}{d},
 with equality if and only if $P(z)=A(z-c)^d+B$ for some $A\in\C\setminus\{0\}$ and $B,c\in\C$.
 \end{theorem}
 
+In particular, $D_{\min}(d)=1/d$ for every $d\ge d_0$. The threshold $d_0$ is ineffective because the argument proceeds by compactness along a hypothetical sequence of counterexamples.
+
+Before stating our rigidity result we fix notation used throughout. Let $\D=\{|z|<1\}$, $\T=\{|z|=1\}$, and $\HH=\{\RePart z>0\}$. Critical points of a polynomial $P$ of degree $d\ge 2$ are counted with multiplicity in $P'$; we call these $n:=d-1$ roots (with multiplicity) \emph{critical copies}, and write $|c|$ for the \emph{critical distance} of $c$ from~$0$. When $P(0)=0$ and $P'(0)=1$, the local inverse branch $f=P^{-1}$ with $f(0)=0$ has a finite maximal radius of convergence $\rho>0$, called the \emph{first inverse radius}. By properness of $P$, every singular boundary point $v$ of $f$ on $\{|w|=\rho\}$ is a \emph{first singular target}: the radial lift $t\mapsto f(tv)$ ($0\le t<1$) converges to a critical point $c_1$ of $P$ with $P(c_1)=v$. Rescaling $P(z)\mapsto \rho^{-1}P(\rho z)$ preserves $P(0)=0$, $P'(0)=1$, and $D(P)$, while setting $\rho=1$; we call this \emph{first inverse units}. We write $\log^+ x=\max(0,\log x)$ and $\log^- x=\max(0,-\log x)$; for a real quantity $x$, we write $x_+=x^+=\max(x,0)$ and $x^-=\max(-x,0)$ (in $\delta_\pm$ and $\ell_\pm$ the sign is only a label).
+
 \begin{theorem}[Sharp asymptotic constant and rigidity]\label{thm:asymp}
 Let $D_{\min}(d):=\inf\{D(P,a):\deg P=d,\ P'(a)\ne 0\}$. Then
 \[
 \lim_{d\to\infty} d\,D_{\min}(d)=1.
 \]
-Moreover, let $P_d$ be any sequence of polynomials of degree $d\to\infty$ with $P_d(0)=0$, $P_d'(0)=1$, first inverse radius $\rho_d=1$, and $d\,D(P_d)\to 1$. Then:
+Moreover, let $P_d$ be any sequence of polynomials of degree $d\to\infty$ in first inverse units ($P_d(0)=0$, $P_d'(0)=1$, $\rho_d=1$) with $d\,D(P_d)\to 1$. Then:
 \begin{enumerate}
 \item[(a)] for every choice of first singular targets $A_d\in\T$,
 \[
 P_d(z)-A_d\bigl(1-e^{-z/A_d}\bigr)\to 0
 \]
-locally uniformly on $\C$ with all derivatives (so every individual critical distance tends to $\infty$);
+locally uniformly on $\C$ with all derivatives (so every individual critical distance $|c|$ tends to $\infty$);
 \item[(b)] along every subsequence on which $A_d\to A\in\T$ and the empirical joint law of $(c/d,P_d(c))$ over the $d-1$ critical copies converges weakly to a probability measure $\mu$, we have $\mu=\delta_{(u_0,A)}$ for some $u_0\in\T$; in particular, along the full sequence, the empirical variance of $c/d$ tends to~$0$ and the modulus of its centroid tends to~$1$.
 \end{enumerate}
 \end{theorem}
 
-The limit $\lim_{d\to\infty} d\,D_{\min}(d)=1$ also follows from Theorem~\ref{thm:large}; we state it here because it is proved first and is used in the proof of Theorem~\ref{thm:large}. For example, rescaling the equality extremal $((1+z)^d-1)/d$ to first inverse units ($\rho=1$) produces $(1+z/d)^d-1\to e^z-1$, which is the case $A=-1$ of Theorem~\ref{thm:asymp}(a).
+The limit $\lim_{d\to\infty} d\,D_{\min}(d)=1$ also follows from Theorem~\ref{thm:large}; we state it here because it is proved first and is used in the proof of Theorem~\ref{thm:large}. For example, rescaling the equality extremal $((1+z)^d-1)/d$ to first inverse units ($\rho=1$) produces $(1+z/d)^d-1\to e^z-1$, which is the case $A=-1$ of Theorem~\ref{thm:asymp}(a). Our starting point is an all-degree lower bound of order $1/d$.
 
 \begin{theorem}[Unconditional all-degree linear bound]\label{thm:linear}
 For every integer $d\ge 2$, every complex polynomial $P$ of degree $d$, and every regular point $a\in\C$ with $P'(a)\ne 0$,
@@ -262,65 +227,18 @@ D(P,a)>\frac{2}{5d}.
 \]
 \end{theorem}
 
-\subsection*{Additional theorems in this expanded version}
-Sections~\ref{sec:annulus}--\ref{sec:effective} establish three further analytic theorems (summarized in Table~\ref{tab:before-after}; Figure~\ref{fig:before-after} shows parts of them).
-
-\begin{theorem}[Critical circle and uniform annulus; Section~\ref{sec:annulus}]\label{thm:annulus}
-Let $P$ be a complex polynomial of degree $d\ge 2$ with $P(0)=0$ and $P'(0)=1$, let $r:=\min_{P'(c)=0}|c|$, let $\rho$ be the first inverse radius at~$0$, and let $R_{\mathrm{hit}}:=\min\{|c|:P'(c)=0,\ |P(c)|\ge\rho\}$.
-\begin{enumerate}
-\item[(a)] If all critical points of $P$ lie on a common circle $\{|z|=r\}$, then $D(P)\ge 1/d$ in every degree $d\ge 2$, witnessed by every first boundary critical point, with strict inequality whenever two critical points are distinct.
-\item[(b)] If $d\ge 8$ and $R_{\mathrm{hit}}/r\le 101/100$ (in particular, if $\max|c|/\min|c|\le 1.01$), then $D(P)\ge 1/d$, with strict inequality whenever two critical points are distinct.
-\item[(c)] For every fixed $1\le M<\sqrt{2}$, there exists an explicitly computable $d_1(M)$ such that for all $d\ge d_1(M)$, $R_{\mathrm{hit}}/r\le M$ implies $D(P)\ge 1/d$ (strictly unless all critical points coincide).
-\end{enumerate}
-\end{theorem}
-
-\smallskip\noindent\emph{Remark.} Be\v{s}evi\'c~\cite{Besevic2026circle} independently proved case~(a). The same preprint proves, for every $d\ge 2$, the bound $D(P)\ge 1/(\kappa d)$, where $\kappa:=\max|c|/\min|c|$ is the radial spread of the critical points; this improves the bound $D(P)\ge 49/(50\kappa d)$ of~\cite{Besevic2026struct}.\smallskip
-
-\begin{theorem}[Ramified multiplicity bound; Section~\ref{sec:ramified}]\label{thm:ramified}
-Let $P$ be a complex polynomial of degree $d\ge 2$ with $P(0)=0$, $P'(0)=1$, and first singular target $v$ ($\rho=|v|$, endpoint $c_1$). Let $C_0$ be the connected component of $\{|P-v|<\rho\}$ containing $c_1$ (the \emph{first-value component}), and suppose every critical point of $P$ in $C_0$ has multiplicity at least $m\ge 1$ in $P'$. Set $\lambda:=2m/(m+1)$ and
-\[
-A_m:=\frac{4}{25}\cdot\frac{\lambda}{1+\frac{49}{1250}(\lambda-1)}.
-\]
-Then, counting critical copies with multiplicity,
-\[
-d\sum_{c\in C_0}\left|\frac{P(c)}{c}\right|^2>A_m,\qquad\text{and hence}\qquad D(P)>\frac{\sqrt{A_m}}{d}.
-\]
-In particular, if $m\ge 4$, then $A_m\ge 1600/6397>1/4$ and $D(P)>1/(2d)$ in every degree $d\ge 2$.
-\end{theorem}
-
-\begin{theorem}[Effective large-degree linear improvements; Section~\ref{sec:effective}]\label{thm:effective}
-For every complex polynomial $P$ of degree $d\ge 2$ and every regular point $a\in\C$ with $P'(a)\ne 0$:
-\begin{enumerate}
-\item[(a)] If $d\ge 10^{75}$, then
-\[
-D(P,a)>\frac{11}{20d}.
-\]
-\item[(b)] For every $\varepsilon\in(0,1/100]$ and every $d\ge (1/\varepsilon)^{100/\varepsilon}$,
-\[
-d\,D(P,a)>\sqrt{L(\varepsilon)},\qquad L(\varepsilon):=\frac{8}{25}\cdot\frac{217}{216}(1-4\varepsilon)(1-6\varepsilon^2+4\varepsilon^3).
-\]
-In particular, $D(P,a)>2\sqrt{2}/(5d)$ for every $d\ge 10^{300\,000}$, and for all sufficiently large $d$,
-\[
-d\,D_{\min}(d)>\sqrt{\frac{8}{25}\cdot\frac{217}{216}}-350\,\frac{\log\log d}{\log d},
-\]
-without any appeal to compactness.
-\end{enumerate}
-\end{theorem}
-
 \begin{table}[ht]
 \centering
 \footnotesize
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.5cm}>{\raggedright\arraybackslash}p{5.1cm}>{\raggedright\arraybackslash}p{5.2cm}@{}}
 \toprule
-\textbf{Question on $D(P,a)$} & \textbf{Best earlier result} & \textbf{This expanded version} \\
+\textbf{Question on $D(P,a)$} & \textbf{Best earlier result} & \textbf{This paper} \\
 \midrule
-Asymptotic constant $L^*=\lim d\,D_{\min}(d)$ & $0\le\liminf\le\limsup\le 1$ (neither $\liminf>0$ nor existence of the limit was known) & $=1$, with rigidity (Theorem~\ref{thm:asymp}); effective bound $d\,D_{\min}(d)>\sqrt{\frac{8}{25}\cdot\frac{217}{216}}-350\frac{\log\log d}{\log d}$ for large~$d$ (Theorem~\ref{thm:effective}) \\
+Asymptotic constant $L^*=\lim d\,D_{\min}(d)$ & $0\le\liminf\le\limsup\le 1$ (neither $\liminf>0$ nor existence of the limit was known) & $=1$, with rigidity (Theorem~\ref{thm:asymp}) \\
 \addlinespace[6pt]
-Bound $D(P,a)\ge 1/d$ & $d\le 7$ published \cite{Tischler1989,DubininSugawa2009,HKK2019,HKK2025} (concurrent preprints $d=8,9,10$ \cite{Besevic2026deg,Besevic2026degII,Besevic2026degIII,Besevic2026degIV,Besevic2026degV,Besevic2026degVI}); open for all $d\ge 11$ & All $d\ge d_0$ (ineffective $d_0$, Theorem~\ref{thm:large}); centered circle ($d\ge 2$; also \cite{Besevic2026circle}), $1.01$-annulus ($d\ge 8$), and $M<\sqrt{2}$ annulus for $d\ge d_1(M)$ (Theorem~\ref{thm:annulus}) \\
+Bound $D(P,a)\ge 1/d$ & $d\le 7$ published \cite{Tischler1989,DubininSugawa2009,HKK2019,HKK2025}; preprints for $d=8,9,10$ (see Section~\ref{sec:intro}); open for $d\ge 11$ & All $d\ge d_0$ ($d_0$ not effective); hence $D_{\min}(d)=1/d$ there; strict unless all critical points coincide (Theorem~\ref{thm:large}) \\
 \addlinespace[6pt]
-All-degree lower bound ($d\ge 2$) & $(d-\tfrac12)^{1/d}/d^2$ \cite{JatarNg2026} (v1), $1/(d^2\cos^2\tfrac{\pi}{2d})$ \cite{Besevic2026bounds} (after $1/d^2$ \cite{Dubinin2010}) & $>2/(5d)$; hence $c^*\ge 2/5$ (Theorem~\ref{thm:linear}); $>1/(2d)$ if all mult.\ $\ge 4$ in $P'$ (Theorem~\ref{thm:ramified}) \\
-\addlinespace[6pt]
-Effective large-degree bound & $(d-\tfrac12)^{1/d}/d^2$ \cite{JatarNg2026} (v1) & $>11/(20d)$ for $d\ge 10^{75}$; \mbox{$>2\sqrt{2}/(5d)$} for $d\ge 10^{300\,000}$ (Theorem~\ref{thm:effective}) \\
+All-degree lower bound ($d\ge 2$) & $(d-\tfrac12)^{1/d}/d^2$ \cite{JatarNg2026} (v1), $1/(d^2\cos^2\tfrac{\pi}{2d})$ \cite{Besevic2026bounds} (after $1/d^2$ \cite{Dubinin2010}) & $>2/(5d)$; hence $c^*\ge 2/5$ (Theorem~\ref{thm:linear}) \\
 \bottomrule
 \end{tabular}
 \smallskip
@@ -328,8 +246,15 @@ Effective large-degree bound & $(d-\tfrac12)^{1/d}/d^2$ \cite{JatarNg2026} (v1) 
 \label{tab:before-after}
 \end{table}
 
-\subsection*{Organization}
-Sections~\ref{sec:linear}--\ref{sec:large} reproduce the five-stage proof of Theorems~\ref{thm:large}--\ref{thm:linear} (Figure~\ref{fig:roadmap}). Sections~\ref{sec:annulus}--\ref{sec:effective} present the three additional analytic theorems specific to this expanded version: the centered-circle and uniform-annulus theorem (Section~\ref{sec:annulus}), the ramified Blaschke and multiplicity-four theorem (Section~\ref{sec:ramified}), and the explicit effective large-degree linear improvements (Section~\ref{sec:effective}).
+\subsection*{Overview of the proof}
+The proof proceeds in five stages (Figure~\ref{fig:roadmap}):
+\begin{enumerate}
+\item \textbf{Two-sided Green bound and all-degree rate (Section~\ref{sec:linear}).} A mixed Grunsky area estimate for disjoint conformal maps yields the product bound $P_i(b,\xi)P_o(b,\infty)\le \mbox{$|b-\xi|^{-2}$}$ for the inward and outward Green normal derivatives on any real-analytic Jordan curve, translating critical heights in a tangent target disc into lower bounds for $|P(c)/c|^2$. Combining this with a sharp hyperbolic-derivative inequality for finite Blaschke products, half-disc uniformization, an explicit degree-$17$ positivity lemma, and layer-cake integration proves Theorem~\ref{thm:linear} and a local quarter-disc mass bound $1/(25d)$.
+\item \textbf{Macroscopic critical geometry (Section~\ref{sec:macro}).} Under bounded $dD$, Chebyshev projection on the connected lemniscate $\{|P|\le M\}$ (with $M:=\max_c|P(c)|$) forces the farthest critical radius $R$ to satisfy $R\asymp d\rho$. Radial Lagrange interpolation along a path to a farthest critical point then gives, in first inverse units ($\rho=1$), the square-root counting bound $\#\{|c|\le r\}\le C\sqrt{dr}$. In the units $\max_c|c|=1$ it also identifies the macroscopic Green limit of $\{|P|\le B/d\}$ for each large fixed~$B$.
+\item \textbf{Coalescence of first targets and the logarithmic tract (Section~\ref{sec:tract}).} Applying the local mass bound along radii forces nontangential escape of the limiting inverse $f$ at every boundary singularity. A three-phase Dirichlet-energy comparison (a many-phase form~\cite{CTV2005} of the Alt--Caffarelli--Friedman monotonicity formula, hereafter ACF) proves that separated first targets cannot coexist at bounded $dD$. Consequently the local uniform limit $F$ on its convergence component $\Omega\ni 0$ covers $\C\setminus\{0,A\}$ and has a logarithmic tract $F(\Psi(s))=A(1-e^{-s})$.
+\item \textbf{Sharp asymptotic constant and rigidity (Section~\ref{sec:asymp}).} Carath\'eodory kernel convergence inside the tract, Harnack transport to the boundary, and the two-sided Green bound prove $\liminf dD\ge 1$. Along a sequence with $d\,D\to 1$, after passing to a subsequence, two-phase ACF monotonicity then forces macroscopic concentration at one point $(u_0,A)$, and saturation of the physical-scale ACF energy forces $F(z)=A(1-e^{-z/A})$ on all of $\C$, proving Theorem~\ref{thm:asymp}. A perturbation estimate then shows that, in large degree, $d\,D(P)>1$ when the critical points $c_j$ do not all coincide and the radial spread $\max_j|c_j|/\min_j|c_j|$ is bounded by a fixed constant.
+\item \textbf{Excluding the remaining potential counterexamples (Section~\ref{sec:large}).} Suppose that for arbitrarily large $d$ some polynomial $P$ has $d\,D(P)\le 1$ with noncoincident critical points. Return-contour estimates show that the number $k$ of inner critical copies ($|c|<\eta d$ in first inverse units, for a small fixed $\eta$) tends to $\infty$; let $N:=d-1-k$. We pass to an outer-normalized logarithmic coordinate and shield the inner sites with a positive harmonic barrier. ACF monotonicity then bounds a circle mean below by $1+(2-o(1))k/N$ (after division by a common factor), whereas a first-Fourier-coefficient estimate bounds it above by $1+(3/2+C\varrho_1+o(1))k/N$, where $\varrho_1>0$ is a constant that we may take as small as we like. This is impossible, proving Theorem~\ref{thm:large}.
+\end{enumerate}
 
 \begin{figure}[!ht]
 \centering
@@ -352,10 +277,11 @@ Sections~\ref{sec:linear}--\ref{sec:large} reproduce the five-stage proof of The
 \draw[arr] (s3.east) -- (s6.west);
 \draw[arr] (s5.south) |- (s6.east);
 \end{tikzpicture}
-\caption{Logical architecture of the focused core (Sections~\ref{sec:linear}--\ref{sec:large}); here ACF stands for Alt--Caffarelli--Friedman, and the counting bound in the Section~\ref{sec:macro} box is for $\rho=1$. The statements in the \S\ref{sec:macro} and \S\ref{sec:tract} boxes assume that $d\,D$ stays bounded; the limit of $P_d$ in the \S\ref{sec:asymp} box is in first inverse units and assumes $d\,D(P_d)\to 1$ and first singular targets $A_d\to A$. In the \S\ref{sec:large} box, in first inverse units, $k$ counts the inner critical points ($|c|<\eta d$ for a fixed small $\eta$, with multiplicity), $N=d-1-k$ counts the remaining ones, and $V$ is the positive harmonic barrier of Section~\ref{sec:large}; error terms are omitted. Each box is only a summary; the full normalizations and hypotheses are given in the text. Sections~\ref{sec:annulus}--\ref{sec:effective} establish the additional Theorems~\ref{thm:annulus}--\ref{thm:effective}.}
+\caption{Logical architecture of the five-stage proof (Sections~\ref{sec:linear}--\ref{sec:large}). The counting bound in the Section~\ref{sec:macro} box is for $\rho=1$. The statements in the \S\ref{sec:macro} and \S\ref{sec:tract} boxes assume that $d\,D$ stays bounded; the limit of $P_d$ in the \S\ref{sec:asymp} box is in first inverse units and assumes $d\,D(P_d)\to 1$ and first singular targets $A_d\to A$. In the \S\ref{sec:large} box, in first inverse units, $k$ counts the inner critical points ($|c|<\eta d$ for a fixed small $\eta$, with multiplicity), $N=d-1-k$ counts the remaining ones, and $V$ is the positive harmonic barrier of Section~\ref{sec:large}; error terms are omitted. Each box is only a summary; the full normalizations and hypotheses are given in the text.}
 \label{fig:roadmap}
 \end{figure}
 \FloatBarrier
+
 \section{Two-sided Green estimate and the all-degree linear bound}\label{sec:linear}
 
 \subsection{A two-sided Green estimate for disjoint conformal discs}
@@ -1063,260 +989,20 @@ Because $|Z|\ge d=N+k+1$, $v_c\to 0$, $k\to\infty$, and $k=o(N)$, we have
 Comparing the two bounds gives $2-o(1)\le 3/2+C\varrho_1+o(1)$, contradicting $C\varrho_1<1/4$ for large $d$. Thus no noncoincident weak failure exists for $d\ge d_0$. When all critical points coincide, $P(z)=A(z-c)^d+B$ satisfies $D(P,a)=1/d$ by direct integration of $(1-t)^{d-1}$.
 \end{proof}
 
-\section{Centered critical circle and the uniform annulus}\label{sec:annulus}
-
-We give a self-contained analytic proof of Theorem~\ref{thm:annulus}, combining radial derivative integration along the first inverse lift with a finite-sampling expansion of the elementary symmetric polynomials in critical-point deficits.
-
-\begin{proof}[Proof of Theorem~\ref{thm:annulus}]
-Normalize $P(0)=0$ and $P'(0)=1$, write $n:=d-1$, and let $c_1,\dots,c_n$ be the critical copies of $P$ with $r:=\min_j|c_j|$. Put $u_j:=r/c_j$ (so $|u_j|\le 1$), $m:=n^{-1}\sum_{j=1}^n u_j$, $S:=|m|\in[0,1]$, and $V:=n^{-1}\sum_{j=1}^n|u_j-m|^2$. Note that $P'(z)=\prod_{j=1}^n(1-z/c_j)=\prod_{j=1}^n(1-u_j z/r)$.
-
-\emph{Step 1: Radial lift bounds for the first inverse radius $\rho$.} Let $v$ be a first singular target ($|v|=\rho$) and let $\gamma(t)=f(tv)$ ($0\le t<1$) be its radial lift, terminating at a first boundary critical point $c_*$ with $|P(c_*)|=\rho$ (so the set defining $R_{\mathrm{hit}}$ is nonempty with $R_{\mathrm{hit}}\le|c_*|$, and by definition $D(P)\ge\rho/R_{\mathrm{hit}}$). Since $|c_*|\ge r$, $\gamma$ crosses every circle $\{|z|=xr\}$ ($0<x<1$), and its image $[0,v]$ is a straight segment of length $\rho$; hence $\rho=\int_\gamma|P'(z)|\,|dz|\ge r\int_0^1\min_{|z|=xr}|P'(z)|\,dx$.
-
-At $z=xr e^{i\theta}$, set $a_j:=1-\RePart(e^{i\theta}u_j)\ge 0$. Then $\sum_{j=1}^n a_j=n(1-\RePart(e^{i\theta}m))\ge n(1-S)$, and $|1-u_j z/r|\ge 1-x+xa_j$ for each $j$. Expanding and retaining only the terms of degree $0$ and $1$ in the nonnegative quantities $xa_j$ yields
-\[
-|P'(xr e^{i\theta})|\ge\prod_{j=1}^n(1-x+xa_j)\ge(1-x)^n+x(1-x)^{n-1}\sum_{j=1}^n a_j\ge(1-x)^n+n(1-S)x(1-x)^{n-1}.
-\]
-Integrating over $x\in[0,1]$ (using $\int_0^1(1-x)^n\,dx=1/d$ and $\int_0^1 n x(1-x)^{n-1}\,dx=1/d$) gives
-\begin{equation}\label{eq:circle-radial}
-\frac{d\rho}{r}\ge 2-S.
-\end{equation}
-If all critical points lie on $\{|z|=r\}$, then every first boundary critical point $c_*$ has $|c_*|=r$, so $d|P(c_*)/c_*|=d\rho/r\ge 2-S\ge 1$. Equality forces $S=1$, which with $|u_j|=1$ forces all $u_j$ to coincide, proving part~(a).
-
-For large $n$, we record a second radial bound. For $0\le x\le 1/2$ and $|w|\le 1$, the logarithm series gives $\log|1-xw|\ge -x\RePart w-\sum_{k=2}^\infty x^k/k\ge -x\RePart w-x^2$, since $x^2/[2(1-x)]\le x^2$. Summing over $j$ gives $\log|P'(xre^{i\theta})|\ge -nxS-nx^2$. Substituting $y=nx$, for any fixed $H>0$ and $n\ge 2H$ we obtain
-\begin{equation}\label{eq:large-n-radial}
-\frac{n\rho}{r}\ge\int_0^H\exp\Bigl(-Sy-\frac{y^2}{n}\Bigr)\,dy.
-\end{equation}
-
-\emph{Step 2: Finite-sampling estimate at a selected critical point.} Fix any index $a\in\{1,\dots,n\}$ and set $U:=|u_a|>0$, $v_j:=1-u_j/u_a$, $\mu:=n^{-1}\sum_{j=1}^n v_j=1-m/u_a$, and $\sigma^2:=n^{-1}\sum_{j=1}^n|v_j-\mu|^2=V/U^2$. Let $b_k:=e_k(v_1,\dots,v_n)/\binom{n}{k}$ be the normalized elementary symmetric polynomial ($b_0=1$, $b_1=\mu$, and $b_n=0$ because $v_a=0$). Substituting $z=tc_a$ into $P(c_a)/c_a=\int_0^1\prod_{j=1}^n(1-t+tv_j)\,dt$ and evaluating the Beta integrals $\int_0^1(1-t)^{n-k}t^k\,dt=1/[d\binom{n}{k}]$ gives
-\[
-F:=\frac{d\,P(c_a)}{c_a}=\sum_{k=0}^n b_k.
-\]
-Assume $n\ge 3$ and put $B^2:=\frac{n}{n-2}\cdot n^{-1}\sum_{j=1}^n|v_j|^2$. We claim that whenever $B<1$,
-\begin{equation}\label{eq:sampling-bound}
-\left|\frac{m}{u_a}F-1\right|\le\frac{\sigma^2}{(n-1)(1-B)^2}.
-\end{equation}
-Indeed, for $1\le k\le n-1$, let $(I_1,\dots,I_{k+1})$ be a uniformly random ordered $(k+1)$-tuple of distinct indices in $\{1,\dots,n\}$, and put $X_l:=v_{I_l}$. Appending an independent uniform index $Y$ to $(I_1,\dots,I_k)$ produces a distinct index with probability $(n-k)/n$ and repeats one of $I_1,\dots,I_k$ with probability $k/n$; by symmetry of the first $k$ draws, $\mu b_k=\frac{n-k}{n}b_{k+1}+\frac{k}{n}\E[X_1^2 X_2\cdots X_k]$. Subtracting $b_{k+1}=\E[X_1 X_{k+1} X_2\cdots X_k]$ and symmetrizing $I_1\leftrightarrow I_{k+1}$ gives
-\[
-\mu b_k-b_{k+1}=\frac{k}{2n}\E\bigl[(X_1-X_{k+1})^2 X_2\cdots X_k\bigr].
-\]
-Conditional on $(I_1,I_{k+1})$, Maclaurin's inequality for nonnegative numbers bounds $|\E[X_2\cdots X_k\mid I_1,I_{k+1}]|$ by the $(k-1)$-th power of the mean of the remaining $n-2$ values $|v_j|$, which by Cauchy--Schwarz is at most $B^{k-1}$ (for $k=1$ the empty product is~$1$). Since $\E[|X_1-X_{k+1}|^2]=2n\sigma^2/(n-1)$, we get $|\mu b_k-b_{k+1}|\le k B^{k-1}\sigma^2/(n-1)$. Summing over $1\le k\le n-1$ telescopes to
-\[
-\sum_{k=1}^{n-1}(\mu b_k-b_{k+1})=\mu(F-1)-(F-1-\mu)=1-(1-\mu)F=1-\frac{m}{u_a}F,
-\]
-and $\sum_{k=1}^\infty k B^{k-1}=(1-B)^{-2}$ yields~\eqref{eq:sampling-bound}.
-
-\emph{Step 3: Choosing the witness index.} Fix $\lambda\in(0,1/2]$ and choose $a$ maximizing $|u_j|^2-\lambda|u_j-m|^2$. Comparing with the average over $j=1,\dots,n$ (which equals $S^2+(1-\lambda)V$) gives
-\[
-U^2-S^2\ge(1-\lambda)V+\lambda|u_a-m|^2.
-\]
-Hence $U\ge S$, and since $n^{-1}\sum|v_j|^2=(V+|u_a-m|^2)/U^2$ and $\lambda\le 1/2\le 1-\lambda$,
-\begin{equation}\label{eq:B-bound}
-B^2\le\frac{n}{n-2}\cdot\frac{1-S^2/U^2}{\lambda}\le\frac{n}{n-2}\cdot\frac{1-S^2}{\lambda}.
-\end{equation}
-If $V>0$ and $S>0$, then $1-S/U=(U^2-S^2)/[U(U+S)]\ge(1-\lambda)\sigma^2/2$. Whenever $B<1$ and
-\begin{equation}\label{eq:witness-cond}
-\frac{1}{(n-1)(1-B)^2}<\frac{1-\lambda}{2},
-\end{equation}
-\eqref{eq:sampling-bound} implies $|(m/u_a)F|\ge 1-\frac{\sigma^2}{(n-1)(1-B)^2}>1-(1-\lambda)\sigma^2/2\ge S/U=|m/u_a|$, whence $|F|>1$ and $dD(P)>1$. If $V=0$, all critical points coincide and $D(P)=1/d$.
-
-\emph{Step 4: Proof of~(b) and~(c).} For~(b), assume $d\ge 8$ ($n\ge 7$) and $R_{\mathrm{hit}}/r\le 101/100$. If $S<99/100$, then~\eqref{eq:circle-radial} gives $dD(P)\ge d\rho/R_{\mathrm{hit}}\ge(2-S)/(R_{\mathrm{hit}}/r)>1$. If $S\ge 99/100$ and $V>0$, choose $\lambda=1/3$; then~\eqref{eq:B-bound} gives
-\[
-B^2\le\frac{7}{5}\cdot 3\cdot\frac{199}{10000}=\frac{4179}{50000}<\Bigl(\frac{29}{100}\Bigr)^2,
-\]
-so $(n-1)(1-B)^2>6(71/100)^2=3.0246>3=2/(1-\lambda)$, verifying~\eqref{eq:witness-cond} and proving~(b).
-
-For~(c), fix $1\le M<\sqrt{2}$ and choose $s$ with $1/\sqrt{2}<s<1/M$. If $S\ge s$ and $V>0$, take $\lambda=1/2$: then~\eqref{eq:B-bound} gives $B^2\le\frac{n}{n-2}\cdot 2(1-s^2)$, which stays bounded strictly below~$1$ for all large $n$, so $(n-1)(1-B)^2\to\infty>4=2/(1-\lambda)$ and~\eqref{eq:witness-cond} holds uniformly for $n\ge n_1(M)$. If $S\le s$, choose $H>0$ so that $\int_0^H e^{-sy}\,dy>M$ (possible since $1/s>M$). Then~\eqref{eq:large-n-radial} gives $d\rho/r>n\rho/r\ge e^{-H^2/n}\int_0^H e^{-sy}\,dy>M\ge R_{\mathrm{hit}}/r$ for all $n\ge n_2(M)$, so $dD(P)>1$.
-\end{proof}
-
-\section{Sharp ramified Blaschke bound and multiplicity floor}\label{sec:ramified}
-
-In this section we sharpen Lemma~\ref{lem:blaschke} when every critical point of a finite Blaschke product has multiplicity at least $m\ge 1$, establish two elementary parameter inequalities for the half-disc geometry of Lemma~\ref{lem:rat-pos} (which are also used in Section~\ref{sec:effective}), and deduce Theorem~\ref{thm:ramified}.
-
-\begin{lemma}[Sharp ramified Blaschke derivative bound]\label{lem:ramified-blaschke}
-Let $B:\D\to\D$ be a finite Blaschke product of degree $\ge 2$ whose critical points in $\D$ all have multiplicity at least $m\ge 1$ in $B'$. Let $C$ be a finite Blaschke product whose zeros are the critical copies of $B$ with full multiplicity, and set $U:=-\log|C|$ and $\beta(z):=(1-|z|^2)|B'(z)|/(1-|B(z)|^2)$. Then
-\begin{equation}\label{eq:ram-beta}
-\beta(z)\ge\frac{(m+1)\sinh(U(z)/m)}{\sinh\bigl((1+1/m)U(z)\bigr)}\qquad(z\in\D),
-\end{equation}
-with the right-hand side interpreted as $0$ at zeros of $C$. In particular, if $B(0)=0$, $B'(0)\ne 0$, and the local inverse of $B$ at~$0$ continues along $[0,\sigma)$ to a critical point over $\sigma\in(0,1)$, then
-\begin{equation}\label{eq:ram-prod}
-|C(0)|^{1+1/m}\le \sigma.
-\end{equation}
-Both inequalities are sharp for the power map $z\mapsto z^{m+1}$ composed with disc automorphisms.
-\end{lemma}
-
-\begin{proof}
-Away from the zeros of $C$, pick any local analytic branch $G:=C^{1/m}$ (mapping into $\D$); its hyperbolic derivative $\gamma:=(1-|z|^2)|G'|/(1-|G|^2)$ is independent of the branch. At a zero $a$ of $C$ of order $k\ge m$, $|G'|=O(|z-a|^{k/m-1})$, so $\gamma$ extends continuously across all zeros of $C$ (smoothly to a positive value if $k=m$, where $G$ extends holomorphically with $G'(a)\ne 0$, and by~$0$ if $k>m$). Since $C$ is a finite Blaschke product, $\gamma\to 1$ as $|z|\to 1$. With $T:=\frac{1}{4}(1-|z|^2)^2\Delta$, at any interior maximum of $\gamma>1$ (necessarily away from zeros of $C$ of order $k>m$ and zeros of $G'$, where $\gamma=0$; at any zero $a$ of $C$ of order $k=m$, $G$ extends holomorphically with $G'(a)\ne 0$, so $T\log\gamma=\gamma^2-1$ holds there as well) we would have $T\log\gamma=\gamma^2-1>0$, impossible. Hence $\gamma\le 1$ on $\D$, which off the zeros of $C$ reads
-\begin{equation}\label{eq:ram-grad}
-(1-|z|^2)|\nabla U|\le 2m\sinh(U/m).
-\end{equation}
-
-Put $F(u):=(m+1)\sinh(u/m)/\sinh((1+1/m)u)$. Direct differentiation gives
-\[
-m^2\sinh^2(u/m)\,(\log F)''(u)=F(u)^2-1<0,
-\]
-since $\sinh(v)/v$ is strictly increasing on $(0,\infty)$. Because $U$ is harmonic off the zeros of $C$, the chain rule and~\eqref{eq:ram-grad} yield $T\log F(U)=(\log F)''(U)\cdot\frac{1}{4}(1-|z|^2)^2|\nabla U|^2\ge F(U)^2-1$. Writing $w:=\log(\beta/F(U))$, we obtain $Tw\le \beta^2-F(U)^2$ off the zeros of $C$. Expressing $F(U)=(m+1)|C|(1-|C|^{2/m})/(1-|C|^{2+2/m})$, since $B'/C$ is holomorphic and nonvanishing while $|C|^{2/m}$ is smooth at order-$m$ zeros (as a positive smooth multiple of $|z-a|^2$) and has leading radial exponent $2k/m>2$ at zeros of order $k>m$, $w$ extends $C^2$ across all critical points of $B$, with boundary limit $0$ on $\T$. On $\{w<0\}$, $w$ is superharmonic, so the minimum principle forces $w\ge 0$ on $\D$, proving~\eqref{eq:ram-beta}.
-
-For~\eqref{eq:ram-prod}, equip source and target discs with the hyperbolic metric $2|dz|/(1-|z|^2)$. Along the radial lift of $[0,\sigma)$ parametrized by source hyperbolic arclength $l$, \eqref{eq:ram-grad} gives $|dU/dl|\le m\sinh(U/m)$, while the target speed is $\beta\ge F(U)$. Since $\frac{d}{du}\log\tanh(\frac{m+1}{2m}u)=\frac{m+1}{m\sinh((1+1/m)u)}$, we obtain
-\[
-\frac{d}{dl}\log\tanh\Bigl(\frac{m+1}{2m}U\Bigr)\le\frac{m+1}{m\sinh((1+1/m)U)}\cdot m\sinh(U/m)=F(U)\le\beta.
-\]
-Integrating from $l=0$ to the critical endpoint (where $U\to+\infty$ and $\log\tanh\to 0$, while total target hyperbolic length equals $2\operatorname{artanh}\sigma$) gives $2\operatorname{artanh}\sigma\ge -\log\tanh(\frac{m+1}{2m}U(0))$, which simplifies to $|C(0)|^{1+1/m}\le\sigma$. For $B(z)=z^{m+1}$ recentered from a real point $r\in(0,1)$ to $0$, $|C(0)|=r^m$ and $\sigma=r^{m+1}$, attaining equality in both~\eqref{eq:ram-beta} and~\eqref{eq:ram-prod}.
-\end{proof}
-
-\begin{lemma}[Two-sided parameter bounds for the half-disc map]\label{lem:q-bounds}
-For $x\in(0,1)$, retain $A=8-3x^2$, $s=A/8$, $t=s-1/2$, $T_0:=s/x^2-1/2$, $w=s/x-1/2$, and $\sigma$ from Lemma~\ref{lem:rat-pos}, and set $q:=(1-\sqrt{\sigma})/(1+\sqrt{\sigma})$. Then
-\begin{equation}\label{eq:q-two-sided}
-\frac{x}{6}\le q\le\frac{7x}{25}\qquad(0<x<1).
-\end{equation}
-\end{lemma}
-
-\begin{proof}
-Recall the half-disc map $U(z):=1/z-z/T_0^2$ from the proof of Theorem~\ref{thm:linear} (with $T_0$ in place of $T$), so $\sigma=(U(t)-U(w))/(U(t)+U(w))$. Put $z_0:=U(w)/U(t)=(1-\sigma)/(1+\sigma)=2q/(1+q^2)$, so $q\ge z_0/2$. Since $0<t<w<T_0$,
-\[
-z_0=\frac{t}{w}\cdot\frac{T_0-w}{T_0-t}\cdot\frac{T_0+w}{T_0+t}\ge\frac{t}{w}\cdot\frac{T_0-w}{T_0-t}.
-\]
-Substituting $T_0-w=s(1-x)/x^2$ and $T_0-t=s(1-x^2)/x^2$ gives $(T_0-w)/(T_0-t)=1/(1+x)$, while $t/w=x(A-4)/(A-4x)$. Because $3(A-4)-(1+x)(A-4x)=(1-x)(4-2x^2)+x^3>0$ on $(0,1)$, we have $z_0\ge x/3$ and hence $q\ge x/6$.
-
-For the upper bound, $q\le 7x/25$ is equivalent to $\sigma\ge [(25-7x)/(25+7x)]^2$. Subtracting the right-hand side from $\sigma$ and clearing the strictly positive denominators on $(0,1)$ leaves a numerator proportional to
-\[
-x\bigl(2709x^7+5733x^6-4911x^5-18343x^4+8332x^3+12932x^2-8800x+2400\bigr).
-\]
-Substituting $x=y/(1+y)$ ($y>0$) and multiplying by $(1+y)^8$ yields the exact polynomial
-\[
-2400y+8000y^2+10532y^3+24992y^4+52305y^5+37772y^6+2870y^7+52y^8,
-\]
-whose coefficients are all strictly positive, so the numerator never vanishes on $(0,1)$. Evaluating the difference $\sigma-[(25-7x)/(25+7x)]^2$ at $x=1/2$ gives the positive value $555692/29127285>0$, proving $q\le 7x/25$ throughout $(0,1)$.
-\end{proof}
-
-\begin{proof}[Proof of Theorem~\ref{thm:ramified}]
-For $h\in(0,1)$ with $x:=\sqrt{h}$, let $V\subset C_h\subset C_0$ be the half-disc preimage component in the proof of Theorem~\ref{thm:linear}, with marked height $X\ge J(w)$ and critical heights $x_j$. As in that proof, composing $W=s_h v/P-1/2$, which maps $V$ properly onto the half-disc, with conformal maps of $\D$ onto $V$ and of the half-disc onto $\D$ gives a normalized finite Blaschke product $B:\D\to\D$. Since $W$ is a M\"obius function of $P$ and the other two maps are conformal, the critical points of $B$ correspond to those of $P$ in $V$, with the same multiplicities, so each has multiplicity at least~$m$. By Lemma~\ref{lem:ramified-blaschke}, $|C(0)|\le \sigma^{m/(m+1)}$; setting $a:=\operatorname{artanh} q$ gives $\sqrt{\sigma}=(1-q)/(1+q)=e^{-2a}$ and hence $|C(0)|\le e^{-2\lambda a}$, where $\lambda=2m/(m+1)\in[1,2)$. By Schwarz--Pick and superadditivity of $\operatorname{artanh}$ as in~\eqref{eq:height-sum},
-\[
-\sum_{c\in V}\frac{x_c}{X}\ge\frac{1-|C(0)|}{1+|C(0)|}\ge\tanh(\lambda a).
-\]
-Since $\lambda-1\in[0,1)$ and $\tanh$ is concave on $[0,\infty)$, we have $\tanh((\lambda-1)a)\ge(\lambda-1)\tanh a=(\lambda-1)q$; by the tangent-hyperbolic addition formula,
-\[
-\tanh(\lambda a)=\frac{\tanh a+\tanh((\lambda-1)a)}{1+\tanh a\tanh((\lambda-1)a)}\ge\frac{\lambda q}{1+(\lambda-1)q^2}.
-\]
-Applying Lemma~\ref{lem:q-bounds} ($q^2\le \frac{49}{625}h$) together with the rational lower bound $[2J(w)/s^2]q>(12/25)(1-h)$ from Lemma~\ref{lem:rat-pos} upgrades~\eqref{eq:Mh} to
-\[
-M(h)=d\sum_{c\in C_h}\frac{\rho^2}{|c|^2}>\frac{12}{25}(1-h)\cdot\frac{\lambda}{1+\frac{49}{625}(\lambda-1)h}\qquad(0<h<1).
-\]
-By the layer-cake identity of Theorem~\ref{thm:linear}, $d\sum_{c\in C_0}|P(c)/c|^2\ge\int_0^1 2h\,M(h)\,dh$. With respect to the probability density $6h(1-h)\,dh$ on $[0,1]$, the mean of $h$ is $1/2$; applying Jensen's inequality to the convex function $h\mapsto [1+\frac{49}{625}(\lambda-1)h]^{-1}$ yields
-\[
-d\sum_{c\in C_0}\left|\frac{P(c)}{c}\right|^2>\frac{4}{25}\cdot\frac{\lambda}{1+\frac{49}{1250}(\lambda-1)}=A_m.
-\]
-Since $C_0$ contains at most $d-1$ critical copies, $D(P)>\sqrt{A_m}/d$. Because $A_m$ increases strictly with $\lambda$ (hence with $m$), for $m\ge 4$ ($\lambda\ge 8/5$) we have $A_m\ge A_4=1600/6397>1/4$, giving $D(P)>1/(2d)$.
-\end{proof}
-
-\section{Effective large-degree linear improvements}\label{sec:effective}
-
-While Theorem~\ref{thm:asymp} establishes $\lim_{d\to\infty} d\,D_{\min}(d)=1$ via compactness (with an ineffective threshold), refining Lemma~\ref{lem:blaschke} with explicit finite-disc curvature barriers yields both parts of Theorem~\ref{thm:effective} completely effectively.
-
-\subsection{Sixth-power curvature comparison and \texorpdfstring{$D>11/(20d)$ for $d\ge 10^{75}$}{D > 11/(20d) for d >= 10\^{}75}}
-
-\begin{lemma}[Sixth-power Blaschke curvature comparison]\label{lem:sixth-power}
-Let $B:\D\to\D$ be a finite Blaschke product of degree $\ge 2$ with $B'(0)\ne 0$, hyperbolic derivative $\beta(z)=(1-|z|^2)|B'(z)|/(1-|B(z)|^2)$, and critical Blaschke product $C$. Suppose every zero $u_j$ of $C$ satisfies $1-|u_j|^2\le 10^{-65}$. Write $U_0:=-\log|C(0)|$ and $f(v):=v/\sinh v$. With $k:=17/16$ and $\alpha:=19/20$,
-\begin{equation}\label{eq:sixth-power}
-\beta(0)\ge\frac{f(k\sqrt{\alpha}\,U_0)}{1+3\cdot 10^{-4}}.
-\end{equation}
-\end{lemma}
-
-\begin{proof}
-Take $r_0\in(0,1)$ with $1-r_0^2=10^{-60}$, so $C$ is zero-free on $\{|z|\le r_0\}$ and $U:=-\log|C|$ is positive harmonic there. Put $T:=\frac{1}{4}(1-|z|^2)^2\Delta$, $Y:=f(kU)^2$, $A_0:=1-\alpha+\alpha Y$, and $m:=f(kU)^\alpha$. Because all zeros of $C$ lie outside $\{|z|<R\}$ with $1-R^2=10^{-65}$ (so $U$ is positive harmonic on $\{|z|<R\}\supset\{|z|\le r_0\}$), half-plane Schwarz--Pick on the $R$-disc bounds $(1-|z|^2)^2|\nabla U|^2/(4U^2)\le [R(1-|z|^2)/(R^2-|z|^2)]^2\le(1-10^{-5})^{-2}\le 1+4\cdot 10^{-5}$; combined with $T\log\beta=\beta^2-1$ and $U^2(\log f(kU))''=Y-1$, this gives $T\log(\beta/m)\le \beta^2-A_0+e$ with $e:=4\cdot 10^{-5}$.
-
-Set $w:=\log(\beta/m)$ and $\tilde{v}:=1-e^{-6w}$. On $\{\tilde{v}\le 0\}$, put $y:=e^w\le 1$; dropping the nonpositive gradient-square term in $T\tilde{v}$ gives $T\tilde{v}\le 6y^{-6}(y^2 Y^\alpha-A_0+e)$. Minimizing $1-\alpha+\alpha Y-y^2 Y^\alpha$ over $Y\in[0,1]$ yields its minimum $(1-\alpha)(1-y^{40})\ge(1-\alpha)(1-y^6)$ at $Y=y^{40}$. Hence on $\{\tilde{v}\le 0\}$,
-\[
-T\tilde{v}\le\bigl(6(1-\alpha)-6e\bigr)\tilde{v}+6e\le c\,\tilde{v}+6e,\qquad c:=\frac{149}{500}.
-\]
-By Lemma~\ref{lem:blaschke}, $\beta\ge\operatorname{sech} U$, which with $\alpha k-1=3/320$ implies $m/\beta\le 64$ on $\{|z|\le r_0\}$ (for $U\le 1$, $m\le 1$ and $\cosh 1<2$; for $U\ge 1$, $\cosh U\le\frac35 e^U$ and $\sinh(kU)\ge\frac25 e^{kU}$ give $m/\beta\le\frac{3k}{2}U e^{-3U/320}<64$), so $\tilde{v}\ge -64^6$.
-
-Define the radial barrier $G(r):=10^{-3}+64^6[(1-r_0^2)/(1-r^2)]^p$ with $p:=6/25$. Since $T(1-r^2)^{-p}=p(1+pr^2)(1-r^2)^{-p}$ and $p(1+p)=186/625<c$, we have $TG\le c(G-10^{-3})$. On $|z|=r_0$, $\tilde{v}+G\ge 0$, and at any negative interior minimum we would have $\tilde{v}<0$ and $T(\tilde{v}+G)\le c(\tilde{v}+G)+6e-c\cdot 10^{-3}<0$, impossible. Thus $\tilde{v}(0)+G(0)\ge 0$. Since $64^6<7\cdot 10^{10}$ and $10^{-60\cdot 6/25}=10^{-14.4}$, we get $G(0)<0.0017$ and hence $m(0)/\beta(0)\le(1+G(0))^{1/6}<1+3\cdot 10^{-4}$.
-
-Finally, $\psi(t):=\log(\sinh(\sqrt{t})/\sqrt{t})$ is concave on $t\ge 0$ with $\psi(0)=0$: the derivative of $(\coth u-1/u)/u$ is nonpositive because $u\sinh(2u)/2+u^2-\cosh(2u)+1=\sum_{j\ge 3}(j/2-1)2^{2j}u^{2j}/(2j)!\ge 0$. Concavity gives $\psi(\alpha t)\ge\alpha\psi(t)$, i.e., $f(v)^\alpha\ge f(\sqrt{\alpha}\,v)$, proving~\eqref{eq:sixth-power}.
-\end{proof}
-
-\begin{proof}[Proof of Theorem~\ref{thm:effective}(a)]
-Assume $dD\le 1$ (otherwise $D>1/d>11/(20d)$ immediately). On the band $h\in[1/20,19/20]$ ($x=\sqrt{h}\in[1/\sqrt{20},\sqrt{19/20}]$), let $B$ be the half-disc auxiliary finite Blaschke product from the proof of Theorem~\ref{thm:linear}, with marked height $X\ge J(w)>w-t=s(1-x)/x\ge (5/8)(1-\sqrt{19/20})>1/64$, critical heights $x_j$, pseudohyperbolic target distance $\sigma$, and $q=(1-\sqrt{\sigma})/(1+\sqrt{\sigma})$. By Corollary~\ref{cor:kernel} and $dD\le 1$, $|P(c)|>\rho/20$ forces $|c|>d\rho/20$, giving $x_j\le 200/d$ and hence $y_j:=x_j/X\le 12800/d$. By Schwarz--Pick, $|u_j|\ge(1-y_j)/(1+y_j)$, so $1-|u_j|^2\le 4y_j\le 51200/d$.
-
-By Lemma~\ref{lem:q-bounds}, $x/6\le q\le 7x/25<7/25$ on $[1/20,19/20]$; since $x\ge 1/\sqrt{20}>1/5$, we have $q>1/30$, $1-\sigma=4q/(1+q)^2\ge q>1/30$, $\ell:=2\operatorname{artanh}\sigma=\log((1+\sigma)/(1-\sigma))\le\log(2/q)<\log 60<6$, and (by Lemma~\ref{lem:blaschke}) $U_0=-\log|C(0)|\ge 2\operatorname{artanh}(q)>1/15>1/160$. Writing $l:=2\operatorname{artanh}|z|$ for hyperbolic source distance, every critical point has $l(u_j)>\log(d/51200)>160>12$ for $d\ge 10^{75}$, so the lifted radial path exits $\{l\le 12\}$ before reaching its critical endpoint. For every $l\le 12$, the disc automorphism identity preserves $1-|u_j'|^2\le e^{12}(1-|u_j|^2)\le e^{12}\cdot 51200/d<10^{-65}$ (as $e^{12}<190000$ and $190000\cdot 51200<10^{10}$).
-
-By Harnack's inequality on the zero-free disc $\{|z|<R_*\}$ (where $R_*:=1-25600/d$, since $|u_j|\ge(1-y_j)/(1+y_j)\ge 1-2y_j\ge R_*$), $U(z)\le U_0 e^l/(1-25600e^{12}/d)$ for $l\le 12$, where $25600e^{12}/d<10^{-4}$; with $K:=259/250$ we have $(k\sqrt{\alpha})^2=5491/5120<[K(1-10^{-4})]^2$. Applying Lemma~\ref{lem:sixth-power} at every recentered point along the lifted inverse path up to its first crossing of $l=12$ gives $\beta(z)\ge f(KU_0 e^l)/(1+3\cdot 10^{-4})$. Integrating this lower speed against source arclength (which dominates $|dl|$) up to $l=12$, where $G_1(v):=2\operatorname{artanh}(e^{-v})$ satisfies $G_1'(v)=-1/\sinh v$ and $G_1(KU_0 e^{12})<10^{-8}$ (as $KU_0 e^{12}>40$), yields
-\[
-G_1(KU_0)\le(1+3\cdot 10^{-4})\ell+G_1(KU_0 e^{12})<\ell+\delta,\qquad \delta:=\frac{181}{100000}.
-\]
-Viewing $q$ as a function of $\ell$, we have $(\log q)'=-(1+\sigma)/(2\sqrt{\sigma})$; since $q\le 7/25$ gives $\sqrt{\sigma}\ge 9/16>1/4$, $|(\log q)'|\le 17/8$ on $[\ell,\ell+\delta]$. Thus $q':=e^{-17\delta/8}q>(996/1000)q$ satisfies $KU_0>4\operatorname{artanh}(q')\ge 4q'$. Since $y_j<10^{-3}$, factorwise Schwarz--Pick gives $U_0\le 2\sum_j\operatorname{artanh}(y_j)\le 2(10001/10000)\sum_j y_j$, whence
-\[
-\sum_{c\in V}\frac{x_c}{X}>\frac{2\cdot(996/1000)}{(259/250)(10001/10000)}\,q>\frac{48}{25}\,q.
-\]
-Substituting this upgraded factor into~\eqref{eq:Mh} gives $M(h)>\frac{48}{25}\cdot\frac{12}{25}(1-h)$ throughout $h\in[1/20,19/20]$. Integrating the layer-cake identity of Theorem~\ref{thm:linear} over $[1/20,19/20]$ retains fraction $1971/2000$ of the full integral $\int_0^1 2h(1-h)\,dh=1/3$, yielding
-\[
-d(d-1)D^2\ge d\sum_{c\in C_0}\left|\frac{P(c)}{c}\right|^2>\frac{1971}{2000}\cdot\frac{48}{25}\cdot\frac{4}{25}=\frac{378432}{1250000}>\Bigl(\frac{11}{20}\Bigr)^2,
-\]
-and therefore $D(P)>11/(20d)$.
-\end{proof}
-
-\subsection{Adjustable-exponent curvature comparison and Theorem~\ref{thm:effective}(b)}
-
-\begin{lemma}[Adjustable-exponent Blaschke comparison]\label{lem:adj-exp}
-Let $B:\D\to\D$ be a finite Blaschke product of degree $\ge 2$ with $B'(0)\ne 0$, hyperbolic derivative $\beta$, critical Blaschke product $C$, $U:=-\log|C|$, and $f(u):=u/\sinh u$. Suppose every zero $u_j$ of $C$ satisfies $1-|u_j|^2\le E$, and let $\varepsilon\in(0,1/100]$ satisfy $\sqrt{E}\le\varepsilon/8$. Then
-\begin{equation}\label{eq:adj-exp}
-\beta(0)\ge\frac{f\bigl((1+2\varepsilon)U(0)\bigr)}{1+(16/\varepsilon)E^{\varepsilon/8}}.
-\end{equation}
-\end{lemma}
-
-\begin{proof}
-Set $\alpha:=1-\varepsilon$, $k:=1+2\varepsilon$, and $g:=f(kU)^\alpha$. On the closed subdisc $\{1-|z|^2\ge\sqrt{E}\}$, writing $R:=\sqrt{1-E}$, we have $|z|^2\le 1-\sqrt{E}<1-E=R^2$, so $U$ is positive harmonic and half-plane Schwarz--Pick on the $R$-disc gives $(1-|z|^2)^2|\nabla U|^2/(4U^2)\le [R(1-|z|^2)/(R^2-|z|^2)]^2\le 1+4\sqrt{E}$ (using $(1-b)^{-2}\le 1+4b$ for $0\le b\le 1/4$). With $T:=\frac{1}{4}(1-|z|^2)^2\Delta$, $Y:=f(kU)^2$, and $A_0:=1-\alpha+\alpha Y$, we obtain $T\log(\beta/g)\le \beta^2-A_0+4\sqrt{E}$.
-
-Put $V_0:=1-g/\beta$. On $\{V_0\le 0\}$, write $y:=\beta/g\le 1$: then $TV_0\le y^{-1}T\log y\le yY^\alpha-y^{-1}A_0+4\sqrt{E}\,y^{-1}$, and since $y\le 1$ and $Y^\alpha\le 1-\alpha+\alpha Y=A_0$ by Young's inequality, we have $yY^\alpha\le A_0$, giving $TV_0\le(A_0-4\sqrt{E})V_0+4\sqrt{E}\le(\varepsilon/2)V_0+4\sqrt{E}$ (since $A_0\ge 1-\alpha=\varepsilon$ and $4\sqrt{E}\le\varepsilon/2$). By Lemma~\ref{lem:blaschke}, $\beta\ge\operatorname{sech} U$. For $U\le 1$, $g/\beta\le\cosh 1<2$; for $U\ge 1$, $\sinh(kU)\ge e^{kU}/3$ and $\alpha k-1=\varepsilon-2\varepsilon^2\ge\varepsilon/2$ give $g/\beta\le 4Ue^{-\varepsilon U/2}\le 8/\varepsilon$. Thus $V_0\ge -8/\varepsilon$ on $\{1-|z|^2=\sqrt{E}\}$.
-
-Introduce $G(r):=(8\sqrt{E}/\varepsilon)+(8/\varepsilon)[\sqrt{E}/(1-r^2)]^p$ with $p:=\varepsilon/4$. Since $p(1+p)\le\varepsilon/2$, we have $TG\le(\varepsilon/2)(G-8\sqrt{E}/\varepsilon)$, while $V_0+G\ge 0$ on the boundary $1-r^2=\sqrt{E}$. At any negative interior minimum, $T(V_0+G)\le(\varepsilon/2)(V_0+G)<0$, impossible. Evaluating $V_0(0)+G(0)\ge 0$ gives $g(0)/\beta(0)\le 1+(16/\varepsilon)E^{\varepsilon/8}$; since $g\ge f(kU)$ (as $f\le 1$ and $\alpha<1$), \eqref{eq:adj-exp} follows.
-\end{proof}
-
-\begin{proof}[Proof of Theorem~\ref{thm:effective}(b)]
-Fix $\varepsilon\in(0,1/100]$ and $d\ge(1/\varepsilon)^{100/\varepsilon}$; assume $dD\le 1$ (else $dD>1>\sqrt{L(\varepsilon)}$ immediately). On the band $h\in[\varepsilon,1-\varepsilon]$ ($x=\sqrt{h}$), the proof of Theorem~\ref{thm:linear} gives $X\ge w-t=s(1-x)/x\ge 5\varepsilon/16$, while Corollary~\ref{cor:kernel} and $|P(c)|>h\rho\ge\varepsilon\rho$ give $x_j\le 1/(2\varepsilon^2 d)$. Thus $y_j:=x_j/X\le 2/(\varepsilon^3 d)$ and $1-|u_j|^2\le 8/(\varepsilon^3 d)$ uniformly on $[\varepsilon,1-\varepsilon]$.
-
-With $l:=2\operatorname{artanh}|z|$ as above, stop the lifted radial path at its first exit from the hyperbolic ball $\{l\le S\}$ of radius $S:=4\log(1/\varepsilon)$ (all critical points satisfy $|u_j|\ge 1-4/(\varepsilon^3 d)$ while every point of $\{l\le S\}$ satisfies $1-|z|\ge e^{-S}=\varepsilon^4>4/(\varepsilon^3 d)$, so the critical endpoint lies strictly outside). At any $z$ with $l\le S$, recentering gives squared radial deficit at most $E_z\le e^S\cdot 8/(\varepsilon^3 d)\le \varepsilon^{-8}/d$, so $E_z^{\varepsilon/8}\le\varepsilon^{(100-8\varepsilon)/8}\le\varepsilon^{12}$ and $\sqrt{E_z}\le\varepsilon/8$. Hence Lemma~\ref{lem:adj-exp} applies throughout $\{l\le S\}$ with denominator at most $1+\varepsilon^8$. Harnack on the zero-free disc $\{|z|<1-4/(\varepsilon^3 d)\}$ gives $U(z)\le U_0 e^l/(1-4/(\varepsilon^7 d))\le U_0 e^l/(1-\varepsilon^2)$, so setting $K:=(1+2\varepsilon)/(1-\varepsilon^2)\le 1+3\varepsilon$ gives $\beta(z)\ge f(KU_0 e^l)/(1+\varepsilon^8)$.
-
-With $\ell:=2\operatorname{artanh}\sigma$ and $G_1(v):=2\operatorname{artanh}(e^{-v})$, integrating along the lift to $\{l=S\}$ gives
-\[
-G_1(KU_0)\le(1+\varepsilon^8)\ell+G_1(KU_0 e^S).
-\]
-By Lemma~\ref{lem:q-bounds}, $q\ge x/6\ge\sqrt{\varepsilon}/6$, so $\ell\le\log(2/q)\le\log(12/\sqrt{\varepsilon})\le 1/\varepsilon$ and $U_0\ge 2\operatorname{artanh}(q)\ge\sqrt{\varepsilon}/3$; thus $KU_0 e^S\ge\frac{1}{3}\varepsilon^{-7/2}\ge 8\log(1/\varepsilon)$ and $G_1(KU_0 e^S)\le 3\varepsilon^8$, yielding $G_1(KU_0)\le\ell+\delta$ with $\delta:=2\varepsilon^7$.
-
-Set $\sigma':=\tanh((\ell+\delta)/2)$ and $q':=(1-\sqrt{\sigma'})/(1+\sqrt{\sigma'})$, so $e^{-KU_0}\le\sigma'$. Since $\sigma'-\sigma\le\delta/2$ and $(1-\sigma')/(1-\sigma)\ge e^{-\delta}$ (as $\frac{d}{dy}\log(1-\tanh(y/2))\ge -1$), we get
-\[
-\frac{q'}{q}\ge\frac{e^{-\delta}}{(1+\sqrt{\delta/2})^2}\ge 1-\delta-2\sqrt{\delta/2}\ge 1-\varepsilon^2.
-\]
-Hence $KU_0\ge 4\operatorname{artanh}(q')\ge 4(1-\varepsilon^2)^3 q(1+q^2/3)$, while $y_j\le 2/(\varepsilon^3 d)\le\varepsilon/2$ gives $U_0\le 2(1+\varepsilon^2)\sum_j y_j$. Using $1/K\ge 1-3\varepsilon$ and $(1-3\varepsilon)(1-\varepsilon^2)^4\ge 1-4\varepsilon$ gives
-\[
-\sum_{c\in V}\frac{x_c}{X}\ge 2(1-4\varepsilon)q\Bigl(1+\frac{q^2}{3}\Bigr).
-\]
-Since $q^2/3\ge h/108$ by Lemma~\ref{lem:q-bounds}, inserting this into~\eqref{eq:Mh} yields
-\[
-M(h)>\frac{24}{25}(1-4\varepsilon)(1-h)\Bigl(1+\frac{h}{108}\Bigr)\qquad(\varepsilon\le h\le 1-\varepsilon).
-\]
-Integrating $2h\,M(h)$ over $[\varepsilon,1-\varepsilon]$ retains fraction $1-6\varepsilon^2+4\varepsilon^3$ of $\int_0^1 2h(1-h)\,dh=1/3$, and by symmetry $h\leftrightarrow 1-h$ the weighted average of $h$ on $[\varepsilon,1-\varepsilon]$ with respect to $h(1-h)$ is exactly $1/2$, contributing $1+\frac{1}{216}=\frac{217}{216}$. Thus
-\[
-d(d-1)D^2\ge d\sum_{c\in C_0}\left|\frac{P(c)}{c}\right|^2>\frac{8}{25}\cdot\frac{217}{216}(1-4\varepsilon)(1-6\varepsilon^2+4\varepsilon^3)=L(\varepsilon),
-\]
-proving $dD>\sqrt{L(\varepsilon)}$. Taking $\varepsilon=1/1000$ gives $(1/\varepsilon)^{100/\varepsilon}=10^{300\,000}$ and $(1-4/1000)(1-6\cdot 10^{-6})>216/217$, whence $L(1/1000)>8/25$ and $D>2\sqrt{2}/(5d)$. Taking $\varepsilon:=200\log\log d/\log d$ for sufficiently large $d$ satisfies $\varepsilon\le 1/100$ and $(100/\varepsilon)\log(1/\varepsilon)\le\frac12\log d$; since $(1-4\varepsilon)(1-6\varepsilon^2+4\varepsilon^3)>(1-3\varepsilon)^2$ on $(0,1/100]$ and $3\cdot 200\sqrt{217/675}<350$, we obtain $d\,D_{\min}(d)>\sqrt{\frac{8}{25}\cdot\frac{217}{216}}-350\frac{\log\log d}{\log d}$.
-\end{proof}
-
 \section{Discussion}\label{sec:discussion}
 
-Before this work, the dual Smale mean value conjecture of Ng~\cite{Ng2007} and Dubinin and Sugawa~\cite{DubininSugawa2009} for general polynomials was proved in the published literature only for degrees $d\le 7$~\cite{Tischler1989,DubininSugawa2009,HKK2019,HKK2025} (with concurrent preprints of Be\v{s}evi\'c~\cite{Besevic2026deg,Besevic2026degII,Besevic2026degIII,Besevic2026degIV,Besevic2026degV,Besevic2026degVI} reporting computer-assisted and Lean~4 proofs for $d=8,9,10$), while the best unconditional lower bounds in general degree remained of order $1/d^2$~\cite{Dubinin2010,JatarNg2026,Besevic2026bounds}. The focused core of this paper settles the asymptotic regime and the all-degree scaling: the conjecture holds for every polynomial of sufficiently large degree $d\ge d_0$, with equality exactly when all critical points coincide (Theorem~\ref{thm:large}; so $D_{\min}(d)=1/d$ for these~$d$), its asymptotic constant is~$1$ with rigidity (Theorem~\ref{thm:asymp}), and $D(P,a)>2/(5d)$ holds in every degree $d\ge 2$ (Theorem~\ref{thm:linear}). In Sections~\ref{sec:annulus}--\ref{sec:effective}, we prove three further analytic results: the sharp bound $1/d$ on a centered critical circle ($d\ge 2$; proved independently in~\cite{Besevic2026circle}) and in a narrow enough annulus (radius ratio at most $1.01$ for $d\ge 8$, or at most any fixed $M<\sqrt{2}$ for $d\ge d_1(M)$, Theorem~\ref{thm:annulus}); a sharp ramified Blaschke bound giving $D(P,a)>1/(2d)$ whenever every critical point has multiplicity at least~$4$ in $P'$ (Theorem~\ref{thm:ramified}); and compactness-free effective large-degree improvements $11/(20d)$ ($d\ge 10^{75}$) and $2\sqrt{2}/(5d)$ ($d\ge 10^{300\,000}$) (Theorem~\ref{thm:effective}).
+Theorems~\ref{thm:large}--\ref{thm:linear} settle the asymptotic regime and the all-degree scaling of the dual Smale mean value conjecture of Ng~\cite{Ng2007} and Dubinin and Sugawa~\cite{DubininSugawa2009}: the conjecture holds for every polynomial of sufficiently large degree $d\ge d_0$, with equality exactly when all critical points coincide (so $D_{\min}(d)=1/d$ for these~$d$), its asymptotic constant is~$1$, and $D(P,a)>2/(5d)$ holds in every degree $d\ge 2$. The expanded companion~\cite{Gexp} adds the sharp bound when all critical points lie on a circle centered at~$a$ (proved independently by Be\v{s}evi\'c~\cite{Besevic2026circle}) or, for $d\ge 8$, in a thin annulus centered at~$a$~\cite[Theorem~1.4]{Gexp}, an improved all-degree bound under high critical-point multiplicity~\cite[Theorem~1.5]{Gexp}, and compactness-free effective large-degree improvements~\cite[Theorem~1.6]{Gexp}.
 
-\textbf{Open Problem 10.1 (An explicit threshold).} Theorem~\ref{thm:large} gives no value of $d_0$, because its proof argues by compactness. Without compactness we have explicit thresholds only for bounds weaker than $1/d$, such as $11/(20d)$ ($d\ge 10^{75}$) and $2\sqrt{2}/(5d)$ ($d\ge 10^{300\,000}$) (Theorem~\ref{thm:effective}), or for restricted critical points (Theorem~\ref{thm:annulus}). An explicit degree beyond which $D(P,a)\ge 1/d$ holds for every polynomial is still missing.
+\textbf{Open Problem 7.1 (An explicit threshold).} Theorem~\ref{thm:large} gives no value of $d_0$, because its proof argues by compactness. Without compactness we have explicit thresholds only for bounds weaker than $1/d$, such as $11/(20d)$ ($d\ge 10^{75}$) and $2\sqrt{2}/(5d)$ ($d\ge 10^{300\,000}$)~\cite[Theorem~1.6]{Gexp}, or for restricted critical points~\cite[Theorem~1.4]{Gexp}. An explicit degree beyond which $D(P,a)\ge 1/d$ holds for every polynomial is still missing.
 
-\textbf{Open Problem 10.2 (The constant in every degree).} Our best explicit bound valid in all degrees at once is $2/(5d)$, although the sharp bound holds for $d\le 7$ (published) and $d\ge d_0$. If every critical point has multiplicity at least~$4$ in $P'$, it improves to $1/(2d)$ (Theorem~\ref{thm:ramified}). Does $D(P,a)>1/(2d)$ hold for every complex polynomial in every degree $d\ge 2$?
+\textbf{Open Problem 7.2 (The constant in every degree).} Our best explicit bound valid in all degrees at once is $2/(5d)$, although the sharp bound holds for $d\le 7$ (published) and $d\ge d_0$. If every critical point has multiplicity at least~$4$ in $P'$, it improves to $1/(2d)$~\cite[Theorem~1.5]{Gexp}. Does $D(P,a)>1/(2d)$ hold for every complex polynomial in every degree $d\ge 2$?
 
-\textbf{Open Problem 10.3 (The finite window).} In the published literature the first open degree is $d=8$; counting Be\v{s}evi\'c's preprints~\cite{Besevic2026deg,Besevic2026degII,Besevic2026degIII,Besevic2026degIV,Besevic2026degV,Besevic2026degVI} it is $d=11$. How far the open degrees reach is unknown, since $d_0$ is not explicit.
+\textbf{Open Problem 7.3 (The finite window).} In the published literature the first open degree is $d=8$; counting Be\v{s}evi\'c's preprints~\cite{Besevic2026deg,Besevic2026degII,Besevic2026degIII,Besevic2026degIV,Besevic2026degV,Besevic2026degVI} it is $d=11$. How far the open degrees reach is unknown, since $d_0$ is not explicit.
 
 \section*{Acknowledgments}
-This work was done overwhelmingly by AI models, steered by the author in a continuous critical dialogue, variously with Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author takes full responsibility for the paper.
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
 
 \begin{thebibliography}{99}\raggedright\def\UrlBreaks{\do\/\do\?\do\&\do\-\do\=}\def\UrlBigBreaks{}\def\UrlNoBreaks{\do\(\do\[\do\{\do\<\do\:}
-\bibitem{Gshort} D.~Goel, \emph{The asymptotic dual Smale constant equals 1}, Hexagon (2026), \url{https://hexagonmath.org/2611.01386} and Zenodo \url{https://doi.org/10.5281/zenodo.24644423} (Palomar: \url{https://palomar-registry.org/entry?id=PALOMAR-2026-12-03-000012&version=1})
 \bibitem{LeanMVP} T.~Adamczewski, \emph{Smale's mean value conjecture ($K=1$): disproof}, GitHub repository, 2026, \url{https://github.com/tadamcz/mean-value-problem}
 \bibitem{AdamczewskiColbrook} T.~Adamczewski and M.~J.~Colbrook, \emph{From boundary geometry to counterexamples in Smale's mean value problem}, arXiv:2610.36158v1, 2026.
 \bibitem{ACF1984} H.~W.~Alt, L.~A.~Caffarelli, and A.~Friedman, \emph{Variational problems with two phases and their free boundaries}, Trans. Amer. Math. Soc. \textbf{282} (1984), no.~2, 431--461.
@@ -1335,6 +1021,7 @@ This work was done overwhelmingly by AI models, steered by the author in a conti
 \bibitem{DubininSugawa2009} V.~N.~Dubinin and T.~Sugawa, \emph{Dual mean value problem for complex polynomials}, Proc. Japan Acad. Ser. A Math. Sci. \textbf{85} (2009), no.~9, 135--137.
 \bibitem{Eremenko2007} A.~Eremenko, \emph{A Markov-type inequality for arbitrary plane continua}, Proc. Amer. Math. Soc. \textbf{135} (2007), no.~5, 1505--1510.
 \bibitem{GoelSmale4} D.~Goel, \emph{Smale's mean value constant (1981) equals 4}, arXiv:2611.17373, Hexagon (2026), \url{https://hexagonmath.org/2611.00282} and Zenodo (first version, November~10, 2026) \url{https://doi.org/10.5281/zenodo.24069885} (Palomar: \url{https://palomar-registry.org/entry?id=PALOMAR-2026-11-12-000015&version=1})
+\bibitem{Gexp} D.~Goel, \emph{Expanded Version of ``The asymptotic dual Smale constant equals 1''}, Hexagon (2026), \url{https://hexagonmath.org/2611.01385} and Zenodo \url{https://doi.org/10.5281/zenodo.24644414} (Palomar: \url{https://palomar-registry.org/entry?id=PALOMAR-2026-12-03-000012&version=1})
 \bibitem{HKK2019} A.~Hinkkanen, I.~R.~Kayumov, and D.~M.~Khammatova, \emph{Dual Smale's mean value conjecture}, Proc. Amer. Math. Soc. \textbf{147} (2019), no.~12, 5227--5237.
 \bibitem{HKK2025} A.~Hinkkanen, I.~R.~Kayumov, and D.~M.~Khammatova, \emph{Dual Smale's mean value conjecture for $n=7$}, Constr. Approx. \textbf{61} (2025), no.~3, 603--613.
 \bibitem{JatarNg2026} A.~Jatar and T.~W.~Ng, \emph{Smale's mean value conjecture and its dual conjecture for complex polynomials}, arXiv:2608.27047v1, August~27, 2026 (version~2 dated November~30, 2026).
